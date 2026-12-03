@@ -21,6 +21,7 @@ export * from '@taiga-ui/kit/components/drawer';
 export * from '@taiga-ui/kit/components/files';
 export * from '@taiga-ui/kit/components/filter';
 export * from '@taiga-ui/kit/components/fullscreen';
+export * from '@taiga-ui/kit/components/gallery-slider';
 export * from '@taiga-ui/kit/components/input-chip';
 export * from '@taiga-ui/kit/components/input-color';
 export * from '@taiga-ui/kit/components/input-date';

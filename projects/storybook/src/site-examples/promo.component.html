@@ -1,0 +1,267 @@
+@switch (variant()) {
+    @case ('figma') {
+        <section
+            aria-label="Промобаннеры"
+            class="figma-banner"
+        >
+            <div class="figma-banner-card">
+                <h3>{{ slides[index()].title }}</h3>
+                <p>{{ slides[index()].text }}</p>
+                <a
+                    href="https://cu.ru/"
+                    size="m"
+                    tuiButton
+                >
+                    Подробнее
+                </a>
+            </div>
+            <div class="figma-banner-controls">
+                <button
+                    appearance="outline"
+                    aria-label="Предыдущий баннер"
+                    iconStart="@otus.outline.arrow-left"
+                    size="s"
+                    tuiButton
+                    type="button"
+                    (click)="selectPrevious()"
+                ></button>
+                <div
+                    aria-label="Выбор баннера"
+                    role="group"
+                    class="figma-banner-dots"
+                >
+                    @for (slide of slides; track slide.title) {
+                        <button
+                            type="button"
+                            [attr.aria-current]="index() === $index ? 'true' : null"
+                            [attr.aria-label]="'Баннер ' + ($index + 1)"
+                            (click)="index.set($index)"
+                        ></button>
+                    }
+                </div>
+                <button
+                    appearance="outline"
+                    aria-label="Следующий баннер"
+                    iconStart="@otus.outline.arrow-right"
+                    size="s"
+                    tuiButton
+                    type="button"
+                    (click)="selectNext()"
+                ></button>
+            </div>
+        </section>
+    }
+    @case ('double') {
+        <section class="double">
+            <img
+                alt=""
+                src="https://static.centraluniversity.ru/app/site/assets/features/master/tech-school/enter.jpg"
+            />
+            <div class="panel">
+                <h3>
+                    <span>Поступи</span>
+                    <span>с грантом</span>
+                    <span>до 75% в ЦУ</span>
+                </h3>
+                <p>Узнайте больше о программах Центрального университета.</p>
+                <div class="actions">
+                    <a
+                        href="https://cu.ru/"
+                        size="l"
+                        tuiButton
+                    >
+                        Подать заявку
+                    </a>
+                    <a
+                        appearance="outline"
+                        href="https://cu.ru/bachelor"
+                        size="l"
+                        tuiButton
+                    >
+                        Подробнее
+                    </a>
+                </div>
+            </div>
+        </section>
+    }
+    @case ('single') {
+        <section class="single">
+            <div>
+                <h3>
+                    Сотрудничество
+                    <br />
+                    с Центральным университетом
+                </h3>
+                <p>Предложите свою идею для совместного проекта.</p>
+                <a
+                    href="mailto:olymp@centraluniversity.ru"
+                    tuiLink
+                >
+                    olymp&#64;centraluniversity.ru
+                </a>
+            </div>
+            <img
+                alt=""
+                src="assets/images/illustration.jpg"
+            />
+        </section>
+    }
+    @case ('block') {
+        <section class="block">
+            <img
+                alt=""
+                src="assets/images/road-illustration.jpg"
+            />
+            <div>
+                <h3>
+                    Студенческие
+                    <br />
+                    направления
+                </h3>
+                <a
+                    href="https://cu.ru/"
+                    size="m"
+                    tuiButton
+                >
+                    Узнать подробнее
+                </a>
+            </div>
+        </section>
+    }
+    @case ('stretch') {
+        @if (!dismissed()) {
+            <section
+                aria-label="Грантовый конкурс"
+                class="stretch"
+            >
+                <h3>Конкурс грантов открыт</h3>
+                @if (withAction()) {
+                    <a
+                        appearance="primary"
+                        href="https://cu.ru/"
+                        size="s"
+                        tuiButton
+                    >
+                        Узнать подробнее
+                    </a>
+                }
+                <button
+                    appearance="flat"
+                    iconStart="@otus.outline.x-lined"
+                    size="s"
+                    tuiIconButton
+                    type="button"
+                    class="dismiss"
+                    (click)="dismissed.set(true)"
+                >
+                    Закрыть баннер
+                </button>
+            </section>
+        }
+    }
+    @case ('bento') {
+        <section
+            aria-label="Школа дизайна"
+            class="bento"
+        >
+            <div
+                aria-label="Материалы школы дизайна"
+                role="region"
+                tabindex="0"
+                class="bento-track"
+            >
+                <div class="bento-intro">
+                    <h3>Присоединяйся к Школе дизайна ЦУ в Телеграме</h3>
+                    <p>Пишем о том, как и зачем мы учим дизайну</p>
+                </div>
+                <div class="bento-tile">
+                    <h4>Преподаватели</h4>
+                    <p>Рассказываем о преподавателях Школы дизайна и их опыте.</p>
+                </div>
+                <div class="bento-tile">
+                    <h4>Проекты</h4>
+                    <p>Показываем, что получается у студентов.</p>
+                </div>
+                <div class="bento-tile">
+                    <h4>Обучение</h4>
+                    <p>Делимся материалами и подходами.</p>
+                </div>
+            </div>
+            <a
+                href="https://cu.ru/"
+                size="m"
+                tuiButton
+            >
+                Узнать о Школе дизайна
+            </a>
+        </section>
+    }
+    @case ('loading') {
+        <section
+            aria-label="Загрузка баннеров"
+            role="status"
+            class="loading"
+        >
+            <div tuiSkeleton></div>
+        </section>
+    }
+    @case ('carousel') {
+        <section
+            aria-label="Промобаннеры"
+            class="promo-carousel"
+        >
+            <tui-carousel
+                [max]="slides.length - 1"
+                [min]="0"
+                [(index)]="index"
+            >
+                <ng-container *tuiItem="let slide">
+                    <ng-container
+                        [ngTemplateOutlet]="banner"
+                        [ngTemplateOutletContext]="{$implicit: slides[slide]}"
+                    />
+                </ng-container>
+            </tui-carousel>
+            <div
+                aria-label="Выбор баннера"
+                role="group"
+                class="carousel-tabs"
+            >
+                @for (slide of slides; track slide.title) {
+                    <button
+                        appearance="flat"
+                        size="s"
+                        tuiButton
+                        type="button"
+                        [attr.aria-current]="index() === $index ? 'true' : null"
+                        (click)="index.set($index)"
+                    >
+                        {{ slide.title }}
+                    </button>
+                }
+            </div>
+        </section>
+    }
+}
+<ng-template
+    #banner
+    let-slide
+>
+    <div class="carousel-slide">
+        <div>
+            <h3>{{ slide.title }}</h3>
+            <p>{{ slide.text }}</p>
+            <a
+                href="https://cu.ru/"
+                size="m"
+                tuiButton
+            >
+                Подробнее
+            </a>
+        </div>
+        <img
+            alt=""
+            [src]="slide.image"
+        />
+    </div>
+</ng-template>

@@ -1,0 +1,118 @@
+@if (items().length) {
+    <div
+        #viewport
+        class="t-viewport"
+        (keydown)="onKeyboard($event)"
+        (scrollend)="onScrollEnd()"
+    >
+        @for (item of items(); track $index) {
+            <div
+                #slide
+                class="t-slide"
+                [class.t-active]="$index === active()"
+            >
+                <div
+                    class="t-media"
+                    [attr.aria-hidden]="$index !== active()"
+                    [attr.inert]="$index !== active() ? '' : null"
+                >
+                    @if (failed().has(item)) {
+                        <p
+                            class="t-message"
+                            [attr.role]="$index === active() ? 'status' : null"
+                        >
+                            Не удалось загрузить «{{ item.title }}»
+                        </p>
+                    } @else if (item.type === 'video') {
+                        <video
+                            #video
+                            playsinline
+                            preload="metadata"
+                            [attr.aria-label]="item.title"
+                            [attr.poster]="item.poster"
+                            [controls]="!autoplay() || reducedMotion()"
+                            [muted]="autoplay()"
+                            [src]="item.src"
+                            (ended)="stopProgress(video, $index); selectNext($index)"
+                            (error)="markFailed(item)"
+                            (pause)="stopProgress(video, $index)"
+                            (playing)="startProgress(video, $index)"
+                            (timeupdate)="updateProgress(video, $index)"
+                            (waiting)="stopProgress(video, $index)"
+                        >
+                            @if (item.captions) {
+                                <track
+                                    kind="captions"
+                                    [src]="item.captions"
+                                    [srclang]="item.captionsLanguage || 'ru'"
+                                />
+                            }
+                        </video>
+                    } @else {
+                        <img
+                            [alt]="item.alt"
+                            [src]="item.src"
+                            (error)="markFailed(item)"
+                        />
+                    }
+                </div>
+                <div class="t-mobile-caption">
+                    <ng-container
+                        [ngTemplateOutlet]="caption"
+                        [ngTemplateOutletContext]="{$implicit: $index}"
+                    />
+                </div>
+            </div>
+        }
+    </div>
+    <div
+        aria-label="Выбор слайда"
+        role="group"
+        class="t-captions"
+        (keydown)="onKeyboard($event)"
+    >
+        @for (item of items(); track $index) {
+            <ng-container
+                [ngTemplateOutlet]="caption"
+                [ngTemplateOutletContext]="{$implicit: $index}"
+            />
+        }
+    </div>
+    @if (autoplay() && !reducedMotion() && videos().length) {
+        <button
+            appearance="flat"
+            size="s"
+            tuiButton
+            type="button"
+            class="t-playback"
+            (click)="paused.set(!paused())"
+        >
+            {{ paused() ? 'Продолжить видео' : 'Приостановить видео' }}
+        </button>
+    }
+} @else {
+    <p class="t-message">Нет доступных материалов</p>
+}
+
+<ng-template
+    #caption
+    let-index
+>
+    <button
+        appearance="gallery-caption"
+        size="m"
+        tuiButton
+        type="button"
+        class="t-caption"
+        [attr.aria-current]="index === active() ? 'true' : null"
+        [tabIndex]="index === active() ? 0 : -1"
+        (click)="select(index)"
+    >
+        <span
+            aria-hidden="true"
+            class="t-progress"
+            [style.--t-progress]="index === active() ? currentProgress() : 0"
+        ></span>
+        {{ items()[index]?.title }}
+    </button>
+</ng-template>

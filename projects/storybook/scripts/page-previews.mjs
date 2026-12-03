@@ -25,7 +25,14 @@ export function pagePreviews(template, page) {
             const contents = tabContents(template, node);
 
             if (contents.includes('<tui-doc-demo')) {
-                previews.push({name: 'API Preview', exportName: 'ApiPreview', template: contents});
+                previews.push({
+                    name: 'API Preview',
+                    exportName: 'ApiPreview',
+                    template: contents
+                        .replaceAll('<tui-doc-demo', '<tui-doc-demo embedded="true" sticky="false"')
+                        .replace(/(<table\s+tuiDocAPI)/, '<div id="api">$1')
+                        .replace(/(<\/table>)/, '$1</div>'),
+                });
             }
         }
 

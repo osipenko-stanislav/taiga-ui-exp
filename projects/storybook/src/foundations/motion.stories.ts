@@ -4,7 +4,8 @@ import {TuiFoundationsStory} from './foundations.component';
 
 const meta = {
     id: 'foundations-motion',
-    title: 'Основы/Effects/Motion',
+    title: 'Основы/Эффекты/Движение',
+    tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'motion'},
     parameters: {controls: {disable: true}},

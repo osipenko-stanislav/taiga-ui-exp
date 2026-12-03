@@ -4,7 +4,8 @@ import {TuiFoundationsStory} from './foundations.component';
 
 const meta = {
     id: 'foundations-dimensions',
-    title: 'Основы/Layout/Sizes and radii',
+    title: 'Основы/Размеры/Размеры и радиусы',
+    tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'dimensions'},
     parameters: {controls: {disable: true}},

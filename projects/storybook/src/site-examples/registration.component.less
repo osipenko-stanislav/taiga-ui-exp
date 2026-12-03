@@ -1,0 +1,59 @@
+.registration {
+    max-inline-size: calc(var(--otus-dimension-240) * 2);
+    margin-inline: auto;
+}
+.deadline {
+    display: block;
+    inline-size: fit-content;
+    margin-inline: auto;
+    padding: var(--otus-dimension-4) var(--otus-dimension-8);
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-s);
+    font: var(--tui-typography-ui-s);
+}
+h2 {
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+    font: var(--tui-typography-heading-h1);
+}
+p {
+    margin: 0;
+}
+.intro {
+    margin-block: var(--otus-dimension-24) var(--otus-dimension-32);
+    text-align: center;
+    color: var(--tui-text-secondary);
+}
+form,
+.actions,
+.consents {
+    display: grid;
+    gap: var(--otus-dimension-8);
+}
+.name {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--otus-dimension-8);
+}
+.consents {
+    margin-block: var(--otus-dimension-24);
+    gap: var(--otus-dimension-16);
+}
+.consents > div {
+    display: flex;
+    align-items: start;
+    gap: var(--otus-dimension-12);
+    font: var(--tui-typography-body-s);
+}
+.error {
+    color: var(--tui-text-negative);
+}
+@media (max-width: 36rem) {
+    h2 {
+        font: var(--tui-typography-heading-h3);
+    }
+    .name {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

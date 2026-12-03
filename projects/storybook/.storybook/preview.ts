@@ -9,7 +9,8 @@ import {
 } from '@storybook/angular';
 import {provideTaiga, TUI_BUTTON_MOTION} from '@taiga-ui/core';
 import {TUI_POPOUT_CONFIG} from '@taiga-ui/experimental';
-import {tuiLanguageSwitcher} from '@taiga-ui/i18n';
+import {TUI_DEFAULT_LANGUAGE, tuiLanguageSwitcher} from '@taiga-ui/i18n';
+import {TUI_RUSSIAN_LANGUAGE} from '@taiga-ui/i18n/languages/russian';
 import {provideHighlightOptions} from 'ngx-highlightjs';
 
 import {loadStorybookLanguage} from '../src/example/languages';
@@ -31,6 +32,7 @@ const preview: Preview = {
                 }),
                 provideRouter(STORYBOOK_ROUTES, withDisabledInitialNavigation()),
                 provideTaiga({mode: 'light'}),
+                {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_RUSSIAN_LANGUAGE},
                 {
                     provide: TUI_BUTTON_MOTION,
                     useFactory: () => inject(TuiStorybookButtonMotion).mode,

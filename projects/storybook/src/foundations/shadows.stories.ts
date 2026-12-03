@@ -4,7 +4,8 @@ import {TuiFoundationsStory} from './foundations.component';
 
 const meta = {
     id: 'foundations-shadows',
-    title: 'Основы/Effects/Shadow tokens',
+    title: 'Основы/Эффекты/Токены теней',
+    tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'shadows'},
     parameters: {controls: {disable: true}},

@@ -1,0 +1,58 @@
+<div>
+    <div
+        #track
+        aria-label="Этапы процесса"
+        role="region"
+        tabindex="0"
+        class="track"
+    >
+        <ol>
+            @for (step of empty() ? [] : steps; track step) {
+                @let currentStep = currentIndex();
+                <li
+                    [attr.aria-current]="$index === currentStep ? 'step' : null"
+                    [class.done]="currentStep !== null && $index < currentStep"
+                >
+                    <strong>{{ step }}</strong>
+                    @if ($index === currentStep && showSubtitle()) {
+                        <span>{{ choice() ? 'Дата выбрана' : 'Выберите дату' }}</span>
+                    } @else if ($index === currentStep) {
+                        <span class="visually-hidden">Текущий этап</span>
+                    } @else if (currentStep !== null && $index < currentStep) {
+                        <span class="visually-hidden">Завершён</span>
+                    } @else {
+                        <span class="visually-hidden">Предстоящий</span>
+                    }
+                </li>
+            }
+            @if (!empty() && endMarker() !== 'none') {
+                <li
+                    aria-hidden="true"
+                    class="end-marker"
+                    [class.done]="endMarker() === 'filled'"
+                ></li>
+            }
+        </ol>
+    </div>
+    @if (withAccordion()) {
+        <tui-accordion>
+            <button [tuiAccordion]="false">Бизнес-игра · Выбор даты</button>
+            <tui-expand>
+                <div class="details">
+                    <p>
+                        {{ choice() ? 'Вы выбрали 22 ноября, 14:45 (мск).' : 'Выберите дату участия в бизнес-игре.' }}
+                    </p>
+                    <button
+                        size="m"
+                        tuiButton
+                        type="button"
+                        (click)="choice.set(!choice())"
+                    >
+                        {{ choice() ? 'Отменить выбор' : 'Выбрать 22 ноября' }}
+                    </button>
+                    <span role="status">{{ choice() ? 'Дата выбрана' : '' }}</span>
+                </div>
+            </tui-expand>
+        </tui-accordion>
+    }
+</div>

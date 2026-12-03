@@ -4,7 +4,8 @@ import {TuiFoundationsStory} from './foundations.component';
 
 const meta = {
     id: 'foundations-icons',
-    title: 'Основы/Icons',
+    title: 'Основы/Иконки',
+    tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'icons'},
     parameters: {controls: {disable: true}},

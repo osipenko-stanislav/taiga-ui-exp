@@ -18,10 +18,6 @@ export class TuiPageShell {
     public readonly description = input.required<string>();
     public readonly figmaUrl = input<string | null>(null);
     public readonly related = input<ReadonlyArray<{title: string; href: string}>>([]);
-    public readonly sections = input<ReadonlyArray<'overview' | 'api' | 'variations'>>([
-        'overview',
-        'variations',
-    ]);
 
     protected async copyLink(): Promise<void> {
         const url = this.document.defaultView?.location.href;

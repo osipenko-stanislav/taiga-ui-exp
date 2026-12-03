@@ -14,7 +14,7 @@
     cursor: pointer;
     outline: none;
     color: inherit;
-    margin-inline-start: var(--tui-tab-margin, 1.5rem);
+    margin-inline-start: var(--tui-tab-margin, var(--otus-dimension-24));
 
     &:disabled {
         opacity: var(--tui-disabled-opacity);
@@ -82,7 +82,7 @@ tui-tabs:where(*&) {
     &[data-size='m'] {
         font: var(--tui-typography-body-s);
 
-        --tui-tab-margin: 1rem;
+        --tui-tab-margin: var(--otus-dimension-16);
     }
 
     &[data-size='l']:not([data-vertical]) {

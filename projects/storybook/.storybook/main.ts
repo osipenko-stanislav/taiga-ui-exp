@@ -5,13 +5,23 @@ const storyRedirects = `<script>
     const pageUrl = new URL(window.location.href);
     const redirects = {
         'documentation-styles-colors-otus-tokens--table': 'documentation-styles-colors-taiga-to-otus-mapping--table',
-        'navigation-student-navigation-otus-experimental--desktop': 'navigation-otus-experiment--student'
+        'navigation-student-navigation-otus-experimental--desktop': 'navigation-otus-experiment--student',
+        'components-buttons-button--docs': 'components-button--docs'
     };
     const storyPath = pageUrl.searchParams.get('path');
-    const oldId = storyPath?.startsWith('/story/') ? storyPath.slice(7) : pageUrl.searchParams.get('id');
+    const isStoryPath = storyPath?.startsWith('/story/');
+    const isDocsPath = storyPath?.startsWith('/docs/');
+    const oldId = isStoryPath
+        ? storyPath.slice(7)
+        : isDocsPath
+          ? storyPath.slice(6)
+          : pageUrl.searchParams.get('id');
     const newId = Object.hasOwn(redirects, oldId) ? redirects[oldId] : null;
     if (newId) {
-        pageUrl.searchParams.set(storyPath ? 'path' : 'id', storyPath ? '/story/' + newId : newId);
+        pageUrl.searchParams.set(
+            storyPath ? 'path' : 'id',
+            isStoryPath ? '/story/' + newId : isDocsPath ? '/docs/' + newId : newId,
+        );
         window.location.replace(pageUrl.href);
     }
 </script>`;
@@ -23,6 +33,7 @@ const config: StorybookConfig = {
     staticDirs: [
         {from: '../../icons/src', to: '/assets/taiga-ui/icons'},
         {from: '../../demo/src/assets', to: '/assets'},
+        {from: '../src/site-examples/assets', to: '/assets/univer-site'},
     ],
     core: {disableTelemetry: true},
     managerHead: (head) => `${head}${storyRedirects}`,
@@ -36,6 +47,8 @@ const config: StorybookConfig = {
             issuer: /\.ts$/,
             type: 'asset/source',
         });
+
+        configuration.module.rules.push({resourceQuery: /otus-source/, type: 'asset/source'});
 
         return configuration;
     },

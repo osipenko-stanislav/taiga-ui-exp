@@ -1,0 +1,154 @@
+@if (showHeader()) {
+    <header
+        class="header"
+        [attr.tuiTheme]="dark() ? 'dark' : null"
+    >
+        <a
+            href="https://cu.ru/"
+            tuiLink
+        >
+            Центральный университет
+        </a>
+        @if (!mobile()) {
+            <nav
+                aria-label="Основное меню"
+                class="desktop-menu"
+            >
+                <tui-items-with-more>
+                    @for (link of links; track link.href) {
+                        <a
+                            *tuiItem
+                            appearance="flat"
+                            size="s"
+                            tuiButton
+                            [href]="link.href"
+                        >
+                            {{ link.title }}
+                        </a>
+                    }
+                    <ng-template
+                        let-lastIndex
+                        tuiMore
+                    >
+                        <button
+                            appearance="flat"
+                            size="s"
+                            tuiButton
+                            tuiDropdownAuto
+                            type="button"
+                            [tuiDropdown]="more"
+                        >
+                            Ещё
+                        </button>
+                        <ng-template #more>
+                            <tui-data-list>
+                                @for (link of links; track link.href) {
+                                    @if ($index > lastIndex) {
+                                        <a
+                                            tuiOption
+                                            [href]="link.href"
+                                        >
+                                            {{ link.title }}
+                                        </a>
+                                    }
+                                }
+                            </tui-data-list>
+                        </ng-template>
+                    </ng-template>
+                </tui-items-with-more>
+            </nav>
+        }
+        <div class="actions">
+            <button
+                appearance="flat"
+                size="s"
+                tuiButton
+                type="button"
+                (click)="dark.set(!dark())"
+            >
+                {{ dark() ? 'Светлая тема' : 'Тёмная тема' }}
+            </button>
+            <button
+                appearance="flat"
+                size="s"
+                tuiButton
+                type="button"
+                [attr.aria-expanded]="notificationsOpen()"
+                (click)="notificationsOpen.set(!notificationsOpen())"
+            >
+                Уведомления
+            </button>
+            @if (mobile()) {
+                <button
+                    appearance="flat"
+                    size="s"
+                    tuiButton
+                    type="button"
+                    [attr.aria-expanded]="menuOpen()"
+                    (click)="menuOpen.set(!menuOpen())"
+                >
+                    Меню
+                </button>
+            }
+        </div>
+        @if (mobile() && menuOpen()) {
+            <nav
+                aria-label="Основное меню"
+                class="mobile-menu"
+            >
+                <ng-container [ngTemplateOutlet]="linksContent" />
+            </nav>
+        }
+        @if (notificationsOpen()) {
+            <p
+                role="status"
+                class="notice"
+            >
+                Новых уведомлений нет
+            </p>
+        }
+    </header>
+} @else {
+    <div class="actions">
+        <button
+            tuiButton
+            type="button"
+            (click)="dialogOpen.set(true)"
+        >
+            Открыть диалог
+        </button>
+        <button
+            appearance="outline"
+            tuiButton
+            type="button"
+            (click)="openAsService()"
+        >
+            Открыть диалог через сервис
+        </button>
+    </div>
+}
+<ng-template #linksContent>
+    @for (link of links; track link.href) {
+        <a
+            tuiLink
+            [href]="link.href"
+        >
+            {{ link.title }}
+        </a>
+    }
+</ng-template>
+<ng-template
+    [tuiDialogOptions]="dialogOptions()"
+    [(tuiDialog)]="dialogOpen"
+>
+    <ng-container [ngTemplateOutlet]="request" />
+</ng-template>
+<ng-template #request>
+    <p>Посмотрите условия поступления и выберите образовательную программу.</p>
+    <a
+        href="https://cu.ru/bachelor"
+        tuiButton
+    >
+        Условия поступления
+    </a>
+</ng-template>

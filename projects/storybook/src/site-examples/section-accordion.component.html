@@ -1,0 +1,23 @@
+@if (loading()) {
+    <div
+        aria-label="Загрузка раздела"
+        role="status"
+        tuiSkeleton
+        class="skeleton"
+    ></div>
+} @else {
+    <tui-accordion [size]="size()">
+        <button [tuiAccordion]="expanded()">
+            <span
+                aria-hidden="true"
+                class="number"
+            >
+                01
+            </span>
+            Как поступить в магистратуру
+        </button>
+        <tui-expand>
+            <p>Подайте документы через портал и дождитесь результатов вступительных испытаний.</p>
+        </tui-expand>
+    </tui-accordion>
+}

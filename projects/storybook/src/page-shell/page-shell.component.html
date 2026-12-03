@@ -47,29 +47,15 @@
         </div>
     </div>
 
-    <aside
-        aria-label="Навигация по странице"
-        class="t-page-shell__aside"
-    >
-        <nav>
-            <p class="t-page-shell__aside-title">На этой странице</p>
-            @if (sections().includes('overview')) {
-                <a href="#overview">Обзор</a>
-            }
-            @if (sections().includes('api')) {
-                <a href="#api">API и настройки</a>
-            }
-            @if (sections().includes('variations')) {
-                <a href="#variations">Вариации</a>
+    @if (related().length) {
+        <nav
+            aria-label="Смотрите также"
+            class="t-page-shell__related"
+        >
+            <p class="t-page-shell__related-title">Смотрите также</p>
+            @for (item of related(); track item.href) {
+                <a [href]="item.href">{{ item.title }}</a>
             }
         </nav>
-        @if (related().length) {
-            <nav>
-                <p class="t-page-shell__aside-title">Смотрите также</p>
-                @for (item of related(); track item.href) {
-                    <a [href]="item.href">{{ item.title }}</a>
-                }
-            </nav>
-        }
-    </aside>
+    }
 </div>

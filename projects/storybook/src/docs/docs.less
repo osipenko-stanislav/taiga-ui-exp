@@ -10,14 +10,12 @@
 .t-otus-docs-page {
     box-sizing: border-box;
     min-block-size: 100vh;
-    padding: 2.5rem 3rem 5rem;
+    padding: 2rem 2.25rem 4rem;
     background: var(--tui-background-base);
     color: var(--tui-text-primary);
     font: var(--tui-typography-body-m);
     .t-page-shell {
-        max-width: 88rem;
-        grid-template-columns: minmax(0, 1fr) 12rem;
-        gap: 2.5rem;
+        max-width: 80rem;
     }
     .t-page-shell__header {
         padding: 0 0 2rem;
@@ -33,12 +31,12 @@
         margin-top: 1rem;
     }
     h1 {
-        font: var(--tui-typography-heading-h2);
+        font: var(--tui-typography-heading-h3);
         margin: 0;
         color: var(--tui-text-primary);
     }
     h2 {
-        font: var(--tui-typography-heading-h4);
+        font: var(--tui-typography-heading-h5);
         margin: 0 0 1rem;
         border: 0;
         color: var(--tui-text-primary);
@@ -50,23 +48,26 @@
     .t-page-shell__content {
         padding: 0;
     }
-    .t-page-shell__aside {
-        padding-top: 0.25rem;
-        top: 2rem;
+    .t-page-shell__related {
+        margin-block-start: 2rem;
     }
-    .t-page-shell__aside-title {
+    .t-page-shell__related-title {
         text-transform: none;
         letter-spacing: normal;
     }
     .t-page-shell__actions {
         flex-wrap: nowrap;
     }
+    .t-page-shell__actions .t-page-shell__action {
+        inline-size: 2.5rem;
+        padding: 0;
+    }
     section {
         scroll-margin-top: 1.5rem;
     }
     section + section {
-        margin-top: 3rem;
-        padding-top: 2rem;
+        margin-top: 2.25rem;
+        padding-top: 1.5rem;
         border-top: 1px solid var(--tui-border-normal);
     }
     #overview {
@@ -92,6 +93,44 @@
         opacity: 0.5;
         cursor: default;
     }
+    tui-doc-demo {
+        min-inline-size: 0;
+        margin: 0;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+    }
+    tui-doc-demo .t-settings,
+    tui-doc-demo .t-resizer {
+        display: none;
+    }
+    tui-doc-demo .t-wrapper {
+        min-block-size: auto;
+        padding: 0;
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+    }
+    tui-doc-demo .t-content {
+        padding: 1.25rem 0;
+        overflow: visible;
+    }
+    tui-doc-demo + table,
+    tui-doc-demo ~ #api,
+    tui-doc-demo ~ #api table {
+        margin-block: 0;
+    }
+    tui-doc-demo ~ #api {
+        display: block;
+    }
+    tui-doc-demo ~ #api table {
+        max-block-size: none;
+        overflow: visible;
+    }
+    tui-doc-demo .t-footer {
+        display: none;
+    }
     a:focus-visible,
     button:focus-visible {
         outline: 2px solid var(--tui-border-focus);
@@ -113,34 +152,57 @@
         padding: 0;
         border: 0;
     }
-    .t-page-shell__aside a[aria-current] {
-        font-weight: 600;
-        color: var(--tui-text-primary);
-    }
 }
 .t-otus-docs-page__hint {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1rem;
     color: var(--tui-text-secondary);
 }
 .t-otus-docs-page__playground {
-    border: 1px solid var(--tui-border-normal);
-    border-radius: var(--tui-radius-l);
-    overflow: clip;
+    overflow: visible;
 }
 .t-otus-docs-page__preview {
-    background: var(--tui-background-base-alt);
+    background: transparent;
 }
 .t-otus-docs-page__controls {
     padding: 1.25rem;
 }
 .t-otus-docs-page__matrix {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem 2rem;
+    margin-top: 1.25rem;
 }
 .t-otus-docs-page__matrix article {
-    min-width: 0;
+    flex: 1 1 20rem;
+    min-inline-size: 16rem;
+}
+.t-otus-docs-page__story {
+    min-inline-size: 0;
+}
+.t-otus-docs-page__story .docs-story {
+    min-block-size: 0;
+    padding: 0;
+    background: transparent;
+}
+.t-otus-docs-page__story .sbdocs-preview,
+.t-otus-docs-page__story .docs-story > div {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+.t-otus-docs-page__source {
+    margin-top: 0.5rem;
+}
+.t-otus-docs-page__source summary {
+    display: inline-block;
+    color: var(--tui-text-secondary);
+    cursor: pointer;
+    font-size: 0.8125rem;
+}
+.t-otus-docs-page__source pre {
+    max-block-size: 20rem;
+    overflow: auto;
 }
 .t-otus-docs-page__copy-status {
     position: absolute;
@@ -148,31 +210,4 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-}
-@media (max-width: 60rem) {
-    .t-otus-docs-page .t-page-shell {
-        display: flex;
-        flex-direction: column;
-    }
-    .t-otus-docs-page .t-page-shell__aside {
-        display: block;
-        position: static;
-        order: -1;
-    }
-    .t-otus-docs-page .t-page-shell__aside nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
-    }
-    .t-otus-docs-page .t-page-shell__aside-title {
-        flex-basis: 100%;
-    }
-    .t-otus-docs-page .t-page-shell__aside nav + nav {
-        display: none;
-    }
-}
-@media (max-width: 40rem) {
-    .t-otus-docs-page__matrix {
-        grid-template-columns: 1fr;
-    }
 }

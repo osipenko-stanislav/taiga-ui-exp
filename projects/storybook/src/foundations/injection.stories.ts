@@ -5,6 +5,7 @@ import {TuiFoundationsStory} from './foundations.component';
 const meta = {
     id: 'foundations-injection',
     title: 'Основы/Настройка/Injection tokens',
+    tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'injection'},
     parameters: {controls: {disable: true}},

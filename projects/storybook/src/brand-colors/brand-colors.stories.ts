@@ -4,7 +4,8 @@ import {TuiOtusBrandColors} from './brand-colors.component';
 
 const meta = {
     id: 'documentation-styles-otus-global-colors',
-    title: 'Основы/Colors/Otus global colors',
+    title: 'Основы/Цвета/Глобальные цвета OTUS',
+    tags: ['autodocs'],
     component: TuiOtusBrandColors,
     parameters: {controls: {disable: true}},
 } satisfies Meta<TuiOtusBrandColors>;

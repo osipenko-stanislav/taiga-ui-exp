@@ -23,9 +23,9 @@
     .transition(~'background, box-shadow', @tui-duration-fast);
 
     display: inline-block;
-    inline-size: 3rem;
-    block-size: 1.5rem;
-    border-radius: 2rem;
+    inline-size: var(--otus-dimension-48);
+    block-size: var(--otus-dimension-24);
+    border-radius: var(--tui-radius-xl);
     overflow: hidden;
     cursor: pointer;
     margin: 0;
@@ -33,8 +33,8 @@
     color: #fff !important;
 
     &[data-size='s'] {
-        block-size: 1rem;
-        inline-size: 2rem;
+        block-size: var(--otus-dimension-16);
+        inline-size: var(--otus-dimension-32);
 
         &::before {
             inline-size: 1rem;

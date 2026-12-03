@@ -6,6 +6,7 @@ const meta = {
     id: 'documentation-styles-colors-taiga-to-otus-mapping',
     title: 'Основы/Цвета/Маппинг цветов',
     component: TuiOtusColorMapping,
+    tags: ['autodocs'],
     parameters: {controls: {disable: true}},
 } satisfies Meta<TuiOtusColorMapping>;
 

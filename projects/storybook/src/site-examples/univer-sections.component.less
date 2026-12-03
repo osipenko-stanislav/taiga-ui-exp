@@ -1,0 +1,422 @@
+:host {
+    display: block;
+    color: var(--tui-text-primary);
+    font: var(--tui-typography-body-m);
+}
+
+.section {
+    min-inline-size: 0;
+}
+h2 {
+    margin: 0 0 var(--otus-dimension-32);
+    max-inline-size: 22ch;
+    text-wrap: balance;
+    font: var(--tui-typography-heading-h1);
+}
+h3 {
+    margin: 0;
+    font: var(--tui-typography-heading-h5);
+}
+p {
+    margin: var(--otus-dimension-8) 0 0;
+    max-inline-size: 60ch;
+    color: var(--tui-text-secondary);
+}
+img {
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+em {
+    color: var(--tui-text-action);
+    font-style: normal;
+}
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--otus-dimension-24);
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--otus-dimension-8);
+    margin-block-start: var(--otus-dimension-24);
+}
+.centered {
+    justify-content: center;
+    text-align: center;
+}
+.centered :is(h2, p),
+.hero-media :is(h2, p) {
+    margin-inline: auto;
+}
+.hero {
+    align-items: center;
+    min-block-size: min(70svh, 50rem);
+    padding: var(--otus-dimension-32);
+    background: var(--tui-background-base-alt);
+}
+.hero-copy h2 {
+    margin: var(--otus-dimension-16) 0;
+}
+.hero-figure {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--tui-radius-l);
+}
+.hero-media {
+    text-align: center;
+}
+.hero-media .actions {
+    justify-content: center;
+}
+.hero-media .cover {
+    margin-block-start: var(--otus-dimension-32);
+    aspect-ratio: 16 / 7;
+    border-radius: var(--tui-radius-l);
+}
+.hero-background {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    min-block-size: min(75svh, 50rem);
+    padding: var(--otus-dimension-32);
+    text-align: center;
+}
+.hero-background img,
+.hero-background::before {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+}
+.hero-background img {
+    z-index: -2;
+}
+.hero-background::before {
+    z-index: -1;
+    content: '';
+    background: var(--tui-service-backdrop);
+}
+.hero-background h2 {
+    color: var(--otus-color-graphite-black-graphite-black-00);
+}
+.hero-background em {
+    color: inherit;
+}
+.filters {
+    margin-block-end: var(--otus-dimension-32);
+}
+.news-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr 2fr;
+    gap: var(--otus-dimension-24);
+    padding-block: var(--otus-dimension-24);
+    border-block-start: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+.news-section {
+    padding: var(--otus-dimension-32);
+    border-radius: var(--tui-radius-l);
+    background: var(--tui-background-base-alt);
+}
+.news-section .news-row:last-of-type {
+    border-block-end: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+.news-section .news-row h3 {
+    font: var(--tui-typography-heading-h5);
+}
+.news-row img {
+    aspect-ratio: 3 / 2;
+    border-radius: var(--tui-radius-s);
+}
+.news-row :is(time, span) {
+    font: var(--tui-typography-body-s);
+}
+.scroller,
+.roadmap {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(min(80vw, var(--otus-dimension-240)), 1fr);
+    gap: var(--otus-dimension-12);
+    overflow-x: auto;
+    scroll-snap-type: inline mandatory;
+}
+.scroller > *,
+.roadmap > * {
+    scroll-snap-align: start;
+}
+.team-card {
+    background: var(--tui-background-base-alt);
+    border-radius: var(--tui-radius-l);
+    overflow: hidden;
+}
+.team-card img {
+    aspect-ratio: 2 / 1;
+}
+.team-card > div,
+.roadmap li,
+.content-grid article,
+.contact article {
+    padding: var(--otus-dimension-24);
+}
+.team-card div > span,
+.roadmap li > a {
+    margin-block-start: var(--otus-dimension-16);
+}
+.roadmap {
+    padding: 0;
+    list-style: none;
+}
+.roadmap li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--otus-dimension-8);
+    border-inline-start: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.content-grid header {
+    grid-column: 2;
+    padding-inline: var(--otus-dimension-24);
+}
+.content-grid article {
+    min-block-size: var(--otus-dimension-160);
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    display: grid;
+    align-content: space-between;
+}
+.split-panel {
+    align-self: end;
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-m);
+    padding: var(--otus-dimension-24);
+    text-align: center;
+}
+.beam-in {
+    border-inline-start: var(--otus-dimension-1) solid var(--tui-border-normal);
+    padding-inline-start: var(--otus-dimension-24);
+}
+.beam-in p {
+    margin-block-end: var(--otus-dimension-24);
+}
+.stairs > h2 {
+    margin-inline-start: auto;
+}
+.stairs article {
+    padding-block: var(--otus-dimension-24);
+    border-block-start: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+.lecturer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--otus-dimension-12);
+}
+.lecturer img {
+    border-radius: var(--tui-radius-s);
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(var(--otus-dimension-96), 18vw, var(--otus-dimension-256));
+    gap: var(--otus-dimension-4);
+}
+.gallery-grid img {
+    grid-column: span 4;
+    height: 100%;
+    border-radius: var(--tui-radius-s);
+}
+.gallery-grid img:first-child {
+    grid-row: span 2;
+}
+.gallery-grid img:last-child {
+    grid-column: span 8;
+}
+.gallery-grid.alternate img:first-child {
+    grid-row: span 1;
+}
+.gallery-grid.alternate img:nth-child(2) {
+    grid-row: span 2;
+}
+.partners {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--otus-dimension-32);
+    padding: var(--otus-dimension-48);
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-l);
+}
+.partners-section .pair {
+    align-items: end;
+}
+.partners-section .partners {
+    min-block-size: var(--otus-dimension-160);
+    margin-block-start: var(--otus-dimension-32);
+    background: var(--tui-background-base-alt);
+}
+.partners-section .partners a {
+    min-inline-size: var(--otus-dimension-96);
+    padding: var(--otus-dimension-12) var(--otus-dimension-16);
+    border-radius: var(--tui-radius-s);
+    color: var(--tui-text-primary);
+    text-align: center;
+    text-decoration: none;
+}
+.partners-section .partners a:hover {
+    background: var(--tui-background-neutral-1);
+}
+.faq-section tui-accordion {
+    display: block;
+    margin-block-start: var(--otus-dimension-32);
+}
+.faq-section tui-accordion button {
+    min-block-size: var(--otus-dimension-56);
+}
+.map-section .map {
+    align-items: stretch;
+    margin-block-start: var(--otus-dimension-32);
+}
+.map-section .places button {
+    inline-size: 100%;
+    border: 0;
+    border-block-end: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: 0;
+    background: transparent;
+}
+.map-section .places button:hover,
+.map-section .places button[aria-pressed='true'] {
+    background: var(--tui-background-neutral-1);
+}
+.number {
+    margin-inline-end: var(--otus-dimension-16);
+    color: var(--tui-text-action);
+}
+tui-expand {
+    padding-inline: var(--otus-dimension-16);
+}
+.places {
+    display: grid;
+    justify-items: start;
+    gap: var(--otus-dimension-8);
+    margin-block-start: var(--otus-dimension-16);
+}
+.places button {
+    max-inline-size: 100%;
+    block-size: auto;
+    min-block-size: var(--tui-height-m);
+    white-space: normal;
+    text-align: start;
+}
+.map img {
+    border-radius: var(--tui-radius-m);
+}
+.contact {
+    gap: var(--otus-dimension-4);
+}
+.contact article {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--otus-dimension-64);
+    min-block-size: var(--otus-dimension-240);
+    background: var(--tui-background-base-alt);
+    border-radius: var(--tui-radius-l);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+.contact address {
+    font-style: normal;
+}
+.footer {
+    padding: var(--otus-dimension-32);
+    background: var(--tui-background-base-alt);
+}
+.footer-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+    gap: var(--otus-dimension-24);
+    align-items: end;
+    padding-block: var(--otus-dimension-24);
+}
+.footer-row + .footer-row {
+    border-block-start: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+.footer nav {
+    display: grid;
+    justify-items: start;
+    gap: var(--otus-dimension-12);
+}
+.footer .actions {
+    justify-content: end;
+    margin: 0;
+}
+.brand {
+    display: block;
+    inline-size: var(--otus-dimension-72);
+    block-size: var(--otus-dimension-48);
+    background: currentColor;
+    mask: url('/assets/univer-site/univer.svg') center / contain no-repeat;
+}
+
+@media (max-width: 48rem) {
+    h2 {
+        font: var(--tui-typography-heading-h3);
+        margin-block-end: var(--otus-dimension-24);
+    }
+    h3 {
+        font: var(--tui-typography-heading-h6);
+    }
+    .pair,
+    .footer-row,
+    .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .content-grid header {
+        grid-column: auto;
+    }
+    .hero,
+    .hero-background,
+    .footer {
+        padding: var(--otus-dimension-16);
+    }
+    .hero-background {
+        min-block-size: var(--otus-dimension-384);
+    }
+    .news-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--otus-dimension-8);
+    }
+    .news-section {
+        padding: var(--otus-dimension-16);
+    }
+    .news-row img,
+    .news-row div {
+        grid-column: span 2;
+    }
+    .gallery-grid {
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: 65%;
+        grid-auto-rows: var(--otus-dimension-240);
+        overflow-x: auto;
+        scroll-snap-type: inline mandatory;
+    }
+    .gallery-grid img,
+    .gallery-grid img:last-child {
+        grid-column: auto;
+        scroll-snap-align: start;
+    }
+    .gallery-grid img:first-child,
+    .gallery-grid.alternate img:nth-child(2) {
+        grid-row: span 1;
+    }
+    .footer .actions {
+        justify-content: start;
+    }
+}

@@ -4,7 +4,8 @@ import {TuiControlTypography} from './control-typography.component';
 
 const meta = {
     id: 'documentation-styles-control-typography',
-    title: 'Основы/Typography/Control typography',
+    title: 'Основы/Типографика/Элементы управления',
+    tags: ['autodocs'],
     component: TuiControlTypography,
     parameters: {controls: {disable: true}},
 } satisfies Meta<TuiControlTypography>;

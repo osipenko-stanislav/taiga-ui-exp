@@ -11,7 +11,7 @@ test('Docs combines the live primary story, controls and meaningful variation gr
     const docs = page.frameLocator('#storybook-preview-iframe');
     await expect(docs.locator('.t-otus-docs-page h1')).toHaveText('Button');
     await expect(docs.locator('.t-otus-docs-page h1')).toHaveCount(1);
-    const primary = docs.locator('#overview .docs-story');
+    const primary = docs.locator('#overview .t-otus-docs-page__story');
     await expect(primary.locator('button[tuiButton]')).toHaveText('Continue');
     expect((await primary.boundingBox())!.height).toBeLessThan(250);
     await docs.locator('#api textarea').first().fill('Проверить');
@@ -26,23 +26,52 @@ test('Docs combines the live primary story, controls and meaningful variation gr
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
         '?path=%2Fdocs%2Fcomponents-button--docs',
     );
-    const states = docs.getByRole('link', {name: 'Состояния', exact: true});
-    await expect(states).toHaveAttribute('href', '#states');
-    await states.click();
-    await expect(states).toHaveAttribute('aria-current', 'location');
+    await expect(docs.getByRole('navigation', {name: 'На этой странице'})).toHaveCount(0);
+    await expect(docs.getByRole('navigation', {name: 'Смотрите также'})).toBeVisible();
     expect(errors.filter((error) => error !== 'The user aborted a request.')).toEqual([]);
 });
 
-test('mobile dark Docs retains navigation without page overflow', async ({page}) => {
+test('mobile dark Docs starts with the title without page overflow', async ({page}) => {
     await page.setViewportSize({width: 390, height: 844});
     await page.goto(
         '/iframe.html?viewMode=docs&id=components-button--docs&globals=theme:dark',
     );
     await expect(page.locator('.t-otus-docs-page')).toHaveAttribute('tuiTheme', 'dark');
-    await expect(page.getByRole('navigation', {name: 'На этой странице'})).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Button', level: 1})).toBeVisible();
+    await expect(page.getByRole('navigation', {name: 'На этой странице'})).toHaveCount(0);
     expect(
         await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
     ).toBe(true);
+});
+
+test('overview pages omit the table of contents and retain related links', async ({
+    page,
+}) => {
+    for (const [id, title] of [
+        ['начало-работы--all', 'Начало работы'],
+        ['обзор-системы--all', 'Обзор системы'],
+    ]) {
+        await page.goto(`/iframe.html?viewMode=story&id=${encodeURIComponent(id)}`);
+        const shell = page.locator('otus-page-shell');
+
+        await expect(shell.getByRole('heading', {name: title, level: 1})).toBeVisible();
+        await expect(shell.getByText('На этой странице', {exact: true})).toHaveCount(0);
+        await expect(
+            shell.getByRole('navigation', {name: 'Смотрите также'}),
+        ).toBeVisible();
+    }
+});
+
+test('legacy generated Button Docs route redirects to the canonical OTUS page', async ({
+    page,
+}) => {
+    await page.goto('/?path=/docs/components-buttons-button--docs');
+    await expect
+        .poll(() => new URL(page.url()).searchParams.get('path'))
+        .toBe('/docs/components-button--docs');
+    await expect(
+        page.frameLocator('#storybook-preview-iframe').locator('.t-otus-docs-page h1'),
+    ).toHaveText('Button');
 });

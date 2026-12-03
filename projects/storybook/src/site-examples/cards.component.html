@@ -1,0 +1,191 @@
+@switch (variant()) {
+    @case ('basic') {
+        <article
+            class="copy basic"
+            [attr.data-appearance]="appearance()"
+        >
+            <span class="metadata">01</span>
+            <h3>Как поступить в магистратуру</h3>
+            <p>Подайте документы через портал и дождитесь результатов испытаний.</p>
+        </article>
+    }
+    @case ('benefit') {
+        <article class="card copy">
+            <tui-icon icon="@otus.outline.star-01-lined" />
+            <h3>Практическое обучение</h3>
+            <p>Применяйте знания и навыки в реальных проектах.</p>
+        </article>
+    }
+    @case ('roadmap') {
+        <article class="card copy">
+            <span
+                appearance="neutral"
+                tuiBadge
+            >
+                Шаг 1
+            </span>
+            <h3>Как поступить в магистратуру</h3>
+            <p>Подайте документы через портал и дождитесь результатов испытаний.</p>
+            <a
+                appearance="outline"
+                href="https://cu.ru/"
+                size="m"
+                tuiButton
+            >
+                Подробнее
+            </a>
+        </article>
+    }
+    @case ('stretch') {
+        <a
+            href="https://cu.ru/"
+            class="card stretch"
+        >
+            <div class="copy">
+                <span class="metadata">01</span>
+                <h3>Программы обучения</h3>
+                <p>Выберите направление и узнайте подробности программы.</p>
+            </div>
+            <div class="copy">
+                <strong>Алексей Иванов</strong>
+                <p class="metadata">Руководитель программы</p>
+                <span
+                    appearance="neutral"
+                    tuiBadge
+                >
+                    Автор курса
+                </span>
+            </div>
+        </a>
+    }
+    @case ('event-title') {
+        <article class="card copy"><h3>День открытых дверей</h3></article>
+    }
+    @case ('event-summary') {
+        <article class="card copy event-summary">
+            <time
+                datetime="2026-10-20T18:00:00+03:00"
+                class="metadata event-date"
+            >
+                20 октября, 18:00
+            </time>
+            <h3>День открытых дверей</h3>
+            <p>Познакомьтесь с преподавателями и образовательными программами.</p>
+        </article>
+    }
+    @case ('event') {
+        <a
+            href="#event-program"
+            class="card event"
+        >
+            <ng-container [ngTemplateOutlet]="eventContent" />
+        </a>
+        <section id="event-program">
+            <h4>Программа мероприятия</h4>
+            Знакомство с преподавателями и образовательными программами.
+        </section>
+    }
+    @case ('actions') {
+        <article class="card event">
+            <ng-container [ngTemplateOutlet]="eventContent" />
+            <footer>
+                <button
+                    size="m"
+                    tuiButton
+                    type="button"
+                    (click)="registered.set(!registered())"
+                >
+                    {{ registered() ? 'Отменить запись' : 'Записаться' }}
+                </button>
+                <a
+                    href="#registration-program"
+                    tuiLink
+                >
+                    Программа
+                </a>
+                <span role="status">{{ registered() ? 'Вы записаны' : '' }}</span>
+            </footer>
+        </article>
+        <section id="registration-program">
+            <h4>Программа мероприятия</h4>
+            Знакомство с преподавателями и образовательными программами.
+        </section>
+    }
+    @case ('course') {
+        <article class="card course">
+            <div class="copy">
+                <h3>Бэкенд-разработка</h3>
+                <p>Практика, системное мышление и работа с реальными задачами.</p>
+                <footer>
+                    <span
+                        appearance="neutral"
+                        tuiBadge
+                    >
+                        Основной трек
+                    </span>
+                    <span
+                        appearance="accent"
+                        tuiBadge
+                    >
+                        Продвинутый трек
+                    </span>
+                </footer>
+            </div>
+            <img
+                alt=""
+                src="assets/images/illustration.jpg"
+                class="course-image"
+            />
+        </article>
+    }
+    @case ('profile') {
+        <article
+            class="card profile"
+            [class.profile-wide]="profileSize() === 'wide'"
+        >
+            <img
+                alt=""
+                src="assets/images/avatar.jpg"
+                class="portrait"
+            />
+            <div class="copy">
+                <h3>Алексей Иванов</h3>
+                @if (!profileTitleOnly()) {
+                    <p class="metadata">Преподаватель Центрального университета</p>
+                    <p>Опыт: 10 лет</p>
+                    <p>Математика · Программирование</p>
+                }
+            </div>
+        </article>
+    }
+}
+
+<ng-template #eventContent>
+    <img
+        alt=""
+        src="assets/images/card.jpg"
+        class="event-image"
+    />
+    <div class="copy">
+        <time
+            datetime="2026-10-20T18:00:00+03:00"
+            class="metadata event-date"
+        >
+            20 октября, 18:00
+        </time>
+        <div>
+            <h3>День открытых дверей</h3>
+            <p>Программа мероприятия и регистрация.</p>
+        </div>
+        <div class="event-meta">
+            <p>г. Москва, Гашека, 7</p>
+            <span
+                appearance="neutral"
+                size="s"
+                tuiBadge
+            >
+                Бакалавриат
+            </span>
+        </div>
+    </div>
+</ng-template>

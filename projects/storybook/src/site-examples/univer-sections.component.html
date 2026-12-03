@@ -1,0 +1,491 @@
+@switch (section()) {
+    @case ('hero') {
+        <section class="section hero pair">
+            <div class="hero-copy">
+                <span
+                    appearance="outline"
+                    tuiBadge
+                >
+                    38.03.05 «Бизнес-информатика»
+                </span>
+                <h2>Разработка</h2>
+                <p>
+                    Цель программы — подготовка специалистов, которые способны создавать продукты и развивать бизнес,
+                    опираясь на данные, пользовательские исследования и продвинутую аналитику.
+                </p>
+                <div class="actions">
+                    <a
+                        href="https://cu.ru/grants"
+                        tuiButton
+                    >
+                        Грант на обучение
+                    </a>
+                    <a
+                        appearance="outline"
+                        href="mailto:apply@centraluniversity.ru"
+                        tuiButton
+                    >
+                        Задать вопрос
+                    </a>
+                </div>
+            </div>
+            <img
+                alt=""
+                src="assets/images/illustration.jpg"
+                class="hero-figure"
+            />
+        </section>
+    }
+    @case ('hero-media') {
+        <section class="hero-media section">
+            <h2>Олимпиадная жизнь в ЦУ — твой старт к большим победам!</h2>
+            <p>Участие в совместных олимпиадах с ЦУ даст тебе преимущество при поступлении с грантом до 100%</p>
+            <div class="actions">
+                <a
+                    href="https://cu.ru/"
+                    tuiButton
+                >
+                    Олимпиады
+                </a>
+                <a
+                    appearance="outline"
+                    href="https://cu.ru/grants"
+                    tuiButton
+                >
+                    Грантовый конкурс
+                </a>
+            </div>
+            <img
+                alt="Вход в кампус Центрального университета"
+                src="https://static.centraluniversity.ru/app/site/assets/features/main/our-campus/1_modern_campus.jpeg"
+                class="cover"
+            />
+        </section>
+    }
+    @case ('hero-background') {
+        <section class="hero-background section">
+            <img
+                alt=""
+                src="https://static.centraluniversity.ru/app/site/assets/features/main/our-campus/1_modern_campus.jpeg"
+            />
+            <div class="hero-copy">
+                <h2>
+                    Университет, где цели и опыт студента всегда
+                    <em>в центре</em>
+                </h2>
+                <a
+                    href="https://cu.ru/bachelor"
+                    tuiButton
+                >
+                    Образовательные программы
+                </a>
+            </div>
+        </section>
+    }
+    @case ('heading') {
+        <header class="section centered">
+            <h2>Наш подход к обучению</h2>
+            <p>Создаём образовательные программы, в которых цели и опыт студента в центре.</p>
+        </header>
+    }
+    @case ('news') {
+        <section class="section news-section">
+            <h2>Новости</h2>
+            <div
+                aria-label="Категории новостей"
+                role="group"
+                class="actions filters"
+            >
+                @for (item of categories; track item) {
+                    <button
+                        size="s"
+                        tuiButton
+                        type="button"
+                        [appearance]="category() === item ? 'accent' : 'outline'"
+                        [attr.aria-pressed]="category() === item"
+                        (click)="category.set(item)"
+                    >
+                        {{ item }}
+                    </button>
+                }
+            </div>
+            @for (item of filteredNews(); track item.title) {
+                <article class="news-row">
+                    <time [attr.datetime]="item.date">17.02.2025</time>
+                    <span>{{ item.category }}</span>
+                    <img
+                        alt=""
+                        src="assets/univer-site/news.webp"
+                    />
+                    <div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                    </div>
+                </article>
+            } @empty {
+                <p role="status">В этой категории пока нет новостей</p>
+            }
+            <div class="actions centered">
+                <a
+                    appearance="outline"
+                    href="https://cu.ru/news"
+                    tuiButton
+                >
+                    Посмотреть все
+                </a>
+            </div>
+        </section>
+    }
+    @case ('team') {
+        <section class="section">
+            <h2>Академические руководители</h2>
+            <div
+                aria-label="Карточки преподавателей"
+                role="region"
+                tabindex="0"
+                class="scroller"
+            >
+                @for (course of team; track course) {
+                    <article class="team-card">
+                        <img
+                            alt=""
+                            src="assets/univer-site/team.webp"
+                        />
+                        <div>
+                            <h3>Мария Горденко</h3>
+                            <p>Руководитель курса «{{ course }}»</p>
+                            <p>МГУ, Алгомост, Dasha.ai, Ozon</p>
+                            <span
+                                size="s"
+                                tuiBadge
+                            >
+                                Разработка
+                            </span>
+                        </div>
+                    </article>
+                }
+            </div>
+            <div class="actions centered">
+                <a
+                    appearance="outline"
+                    href="https://cu.ru/"
+                    tuiButton
+                >
+                    Все преподаватели
+                </a>
+            </div>
+        </section>
+    }
+    @case ('roadmap') {
+        <section class="section">
+            <h2>Твой путь в Центральном университете</h2>
+            <ol class="roadmap">
+                @for (item of tracks; track item) {
+                    <li>
+                        <span
+                            appearance="outline"
+                            tuiBadge
+                        >
+                            {{ $index + 1 }} курс
+                        </span>
+                        <h3>{{ item }}</h3>
+                        <p>Выбери специальность и построй в ней глубокую экспертизу.</p>
+                        <a
+                            appearance="secondary"
+                            href="https://cu.ru/bachelor"
+                            size="s"
+                            tuiButton
+                        >
+                            Подробнее
+                        </a>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+    @case ('grid') {
+        <section class="section content-grid">
+            <header>
+                <h2>Наш подход к обучению</h2>
+                <p>Мы объединили научный и продуктовый подходы.</p>
+            </header>
+            @for (item of tracks; track item) {
+                <article>
+                    <h3>{{ item }}</h3>
+                    <p>Профессора помогут заложить фундамент, а практики из бизнеса — развить компетенции.</p>
+                </article>
+            }
+        </section>
+    }
+    @case ('split') {
+        <section class="section pair">
+            <header>
+                <h2>Какие навыки я получу</h2>
+                <p>
+                    Студенты получают компетенции, обязательные для сильного разработчика, и применяют их на практике в
+                    университете.
+                </p>
+            </header>
+            <div class="split-panel">
+                <a
+                    appearance="outline"
+                    href="https://cu.ru/bachelor"
+                    tuiButton
+                >
+                    Подробнее о программе
+                </a>
+            </div>
+        </section>
+    }
+    @case ('beam') {
+        <section class="section pair beam">
+            <h2>Будь в центре</h2>
+            <div class="beam-in">
+                <h3>Знаний</h3>
+                <p>Программы обучения от профессоров с международным опытом и практиков из лучших компаний России.</p>
+                <h3>Практики</h3>
+                <p>Учебные проекты и работа над задачами компаний.</p>
+                <h3>Сообщества</h3>
+                <p>Совместные проекты студентов и преподавателей.</p>
+            </div>
+        </section>
+    }
+    @case ('stairs') {
+        <section class="section stairs">
+            <h2>
+                Поэтому у нас
+                <em>четыре направления</em>
+                бакалавриата
+            </h2>
+            @for (item of tracks; track item) {
+                <article class="pair">
+                    <div>
+                        <h3>{{ item }}</h3>
+                        <a
+                            href="https://cu.ru/bachelor"
+                            tuiLink
+                        >
+                            О направлении
+                        </a>
+                    </div>
+                    <div class="lecturer">
+                        <img
+                            alt=""
+                            src="assets/univer-site/lecturer.webp"
+                        />
+                        <div>
+                            <h3>Александр Дьяконов</h3>
+                            <p>Руководитель направления «Искусственный интеллект»</p>
+                        </div>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+    @case ('gallery') {
+        <section class="section">
+            <div
+                aria-label="Фотографии кампуса"
+                role="region"
+                tabindex="0"
+                class="gallery-grid"
+                [class.alternate]="alternateGallery()"
+            >
+                @for (photo of photos; track $index) {
+                    <img
+                        [alt]="photo.alt"
+                        [src]="'assets/images/' + photo.file"
+                    />
+                }
+            </div>
+        </section>
+    }
+    @case ('partners') {
+        <section class="section partners-section">
+            <header class="pair">
+                <h2>Университет сильных партнёров</h2>
+                <p>
+                    В разработке наших программ участвуют действующие практики. Они знают, какие специалисты нужны
+                    рынку.
+                </p>
+            </header>
+            <div
+                aria-label="Партнёры"
+                class="partners"
+            >
+                <a
+                    href="https://www.tbank.ru/"
+                    tuiLink
+                >
+                    Т-Банк
+                </a>
+                <a
+                    href="https://www.ozon.ru/"
+                    tuiLink
+                >
+                    Ozon
+                </a>
+                <a
+                    href="https://www.avito.ru/"
+                    tuiLink
+                >
+                    Авито
+                </a>
+            </div>
+            <div class="actions centered">
+                <a
+                    appearance="outline"
+                    href="https://cu.ru/"
+                    tuiButton
+                >
+                    Посмотреть всех
+                </a>
+            </div>
+        </section>
+    }
+    @case ('faq') {
+        <section class="section faq-section">
+            <h2>Частые вопросы</h2>
+            <tui-accordion [closeOthers]="false">
+                @for (question of questions; track question.title) {
+                    <button [tuiAccordion]="openQuestions()">
+                        <span
+                            aria-hidden="true"
+                            class="number"
+                        >
+                            {{ $index + 1 }}
+                        </span>
+                        {{ question.title }}
+                    </button>
+                    <tui-expand>{{ question.answer }}</tui-expand>
+                }
+            </tui-accordion>
+        </section>
+    }
+    @case ('map') {
+        <section class="section map-section">
+            <h2>Мы здесь</h2>
+            <div class="pair map">
+                <div>
+                    <h3>Кампусы Центрального университета</h3>
+                    <p>Москва</p>
+                    <div
+                        aria-label="Адреса кампусов"
+                        role="group"
+                        class="places"
+                    >
+                        @for (place of campuses; track place.address) {
+                            <button
+                                appearance="outline"
+                                tuiButton
+                                type="button"
+                                [attr.aria-pressed]="campus() === $index"
+                                (click)="campus.set($index)"
+                            >
+                                {{ place.title }} · {{ place.address }}
+                            </button>
+                        }
+                    </div>
+                </div>
+                <a
+                    class="map-link"
+                    [href]="mapLink()"
+                >
+                    <img
+                        alt="Открыть адрес на карте"
+                        src="assets/univer-site/map.webp"
+                    />
+                </a>
+            </div>
+        </section>
+    }
+    @case ('contact') {
+        <section
+            aria-label="Контакты"
+            class="section pair contact"
+        >
+            <article>
+                <h3>Приёмная комиссия</h3>
+                <div>
+                    <address>Москва, ул. Гашека, д. 7, стр. 1</address>
+                    <a
+                        href="mailto:apply@centraluniversity.ru"
+                        tuiLink
+                    >
+                        apply&#64;centraluniversity.ru
+                    </a>
+                </div>
+            </article>
+            <article>
+                <h3>Чат с командой Центрального университета</h3>
+                <a
+                    href="https://t.me/hello_centraluniversity_bot"
+                    tuiLink
+                >
+                    &#64;hello_centraluniversity_bot
+                </a>
+            </article>
+        </section>
+    }
+    @case ('footer') {
+        <footer class="section footer">
+            <div class="footer-row">
+                <a
+                    aria-label="Центральный университет"
+                    href="https://cu.ru/"
+                    class="brand"
+                ></a>
+                <nav aria-label="Об университете">
+                    <a
+                        href="https://cu.ru/contacts"
+                        tuiLink
+                    >
+                        Контакты
+                    </a>
+                    <a
+                        href="https://cu.ru/sveden"
+                        tuiLink
+                    >
+                        Сведения об образовательной организации
+                    </a>
+                </nav>
+                <div class="actions">
+                    <a
+                        appearance="outline"
+                        href="https://t.me/centraluniversity"
+                        size="s"
+                        tuiButton
+                    >
+                        Telegram
+                    </a>
+                    <a
+                        appearance="outline"
+                        href="https://vk.com/centraluniversity"
+                        size="s"
+                        tuiButton
+                    >
+                        ВКонтакте
+                    </a>
+                </div>
+            </div>
+            <div class="footer-row">
+                <small>© ЦУ, 2023–2026</small>
+                <nav aria-label="Документы">
+                    <a
+                        href="https://cu.ru/sveden/document"
+                        tuiLink
+                    >
+                        Политика обработки персональных данных
+                    </a>
+                    <a
+                        href="https://cu.ru/sveden/document"
+                        tuiLink
+                    >
+                        Политика по противодействию коррупции
+                    </a>
+                </nav>
+                <small>Образовательные услуги оказывает АНО ВО «Центральный университет».</small>
+            </div>
+        </footer>
+    }
+}

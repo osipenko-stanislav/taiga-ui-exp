@@ -17,17 +17,17 @@
  * Icons, Appearance, Badge, Block
  */
 [tuiChip]:where(*&) {
-    --t-gap: 0.125rem;
-    --t-margin: -0.125rem;
-    --t-icon-size: 1rem;
-    --t-padding: 0.625rem;
+    --t-gap: var(--otus-dimension-2);
+    --t-margin: calc(-1 * var(--otus-dimension-2));
+    --t-icon-size: var(--otus-dimension-16);
+    --t-padding: var(--otus-dimension-10);
     --t-size: var(--tui-height-s);
 
     .button-base();
 
     font: var(--tui-typography-ui-s);
     border-radius: var(--tui-radius-m);
-    padding: 0.125rem var(--t-padding);
+    padding: var(--otus-dimension-2) var(--t-padding);
     block-size: var(--t-size);
     min-block-size: calc(var(--tui-lh) + 0.25rem);
     inline-size: fit-content;

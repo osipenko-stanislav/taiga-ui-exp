@@ -1,0 +1,40 @@
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--otus-dimension-12) var(--otus-dimension-24);
+    padding: var(--otus-dimension-16);
+    border-block-end: var(--otus-dimension-1) solid var(--tui-border-normal);
+    background: var(--tui-background-base);
+    color: var(--tui-text-primary);
+}
+
+nav,
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--otus-dimension-8) var(--otus-dimension-16);
+}
+
+.mobile-menu {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: start;
+}
+
+.desktop-menu {
+    flex: 1 1 0;
+    min-inline-size: 0;
+}
+
+tui-items-with-more {
+    inline-size: 100%;
+}
+
+.notice {
+    flex-basis: 100%;
+    margin: 0;
+    font: var(--tui-typography-body-s);
+}

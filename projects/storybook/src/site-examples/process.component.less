@@ -1,0 +1,91 @@
+@import '@taiga-ui/styles/utils';
+
+:host {
+    display: block;
+    min-inline-size: 0;
+    color: var(--tui-text-primary);
+    font: var(--tui-typography-body-m);
+}
+.track {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+.track:focus-visible {
+    outline: 2px solid var(--tui-border-focus);
+    outline-offset: -2px;
+}
+ol {
+    display: flex;
+    min-inline-size: 100%;
+    inline-size: max-content;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 var(--otus-dimension-8) var(--otus-dimension-8);
+    list-style: none;
+}
+li {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: end;
+    min-inline-size: 10rem;
+    min-block-size: var(--otus-dimension-56);
+    padding: 0 var(--otus-dimension-12) var(--otus-dimension-8);
+    border-block-end: var(--otus-dimension-1) dashed var(--tui-border-normal);
+    color: var(--tui-text-secondary);
+}
+li::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: calc(-1 * var(--otus-dimension-4));
+    border: var(--otus-dimension-1) solid currentColor;
+    border-radius: 50%;
+    background: var(--tui-background-base);
+    inline-size: var(--otus-dimension-8);
+    block-size: var(--otus-dimension-8);
+    box-sizing: border-box;
+}
+li.done,
+li[aria-current] {
+    color: var(--tui-text-action);
+}
+li.done {
+    border-block-end-style: solid;
+    border-color: currentColor;
+}
+li.done::after,
+li[aria-current]::after {
+    background: currentColor;
+}
+.end-marker {
+    flex: 0 0 var(--otus-dimension-8);
+    min-inline-size: 0;
+    padding-inline: 0;
+    border: 0;
+}
+strong {
+    font: var(--tui-typography-ui-s);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+li > span {
+    font: var(--tui-typography-body-s);
+}
+.visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.details {
+    padding: var(--otus-dimension-16);
+}
+.details > span {
+    margin-inline-start: var(--otus-dimension-8);
+}

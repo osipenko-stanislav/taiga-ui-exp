@@ -40,3 +40,13 @@ test('preview extraction retains API controls and template references', () => {
     assert.ok(previews[0].template.includes('#control'));
     assert.ok(!previews[0].template.includes('Documentation'));
 });
+
+test('embedded API demos disable sticky chrome and retain native controls in flow', () => {
+    const template =
+        '<tui-doc-page><ng-template pageTab><tui-doc-demo [control]="control"><button>Run</button></tui-doc-demo><table tuiDocAPI><tr></tr></table></ng-template></tui-doc-page>';
+    const [preview] = pagePreviews(template, {directory: '/demo/button', route: '/button'});
+    assert.ok(preview.template.includes('embedded="true"'));
+    assert.ok(preview.template.includes('sticky="false"'));
+    assert.ok(preview.template.includes('[control]="control"'));
+    assert.ok(preview.template.includes('id="api"'));
+});

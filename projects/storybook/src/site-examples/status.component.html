@@ -1,0 +1,94 @@
+<article class="status">
+    <div class="banner">
+        <div class="copy">
+            <div class="badges">
+                <span
+                    appearance="info"
+                    tuiBadge
+                >
+                    {{ registered() ? 'Запись подтверждена' : 'Анкета на проверке' }}
+                </span>
+                @if (!registered()) {
+                    <span
+                        appearance="warning"
+                        tuiBadge
+                    >
+                        Новая
+                    </span>
+                }
+            </div>
+            <h3>Анкета на проверке</h3>
+            <p>Практическое обучение для лидеров, которые хотят быстро ввести ИИ в личные и рабочие процессы.</p>
+            <time datetime="2026-11-22T14:45:00+03:00">22 ноября, 14:45 (мск)</time>
+            @if (variant() !== 'none') {
+                <div class="actions">
+                    <button
+                        size="m"
+                        tuiButton
+                        type="button"
+                        (click)="registered.set(!registered())"
+                    >
+                        {{ registered() ? 'Отменить запись' : 'Записаться' }}
+                    </button>
+                    @if (variant() === 'two' || variant() === 'step') {
+                        <button
+                            appearance="outline"
+                            size="m"
+                            tuiButton
+                            type="button"
+                            [attr.aria-expanded]="details()"
+                            (click)="details.set(!details())"
+                        >
+                            Подробнее
+                        </button>
+                    }
+                </div>
+                @if (details()) {
+                    <p>На встрече разберём рабочие сценарии и ответим на вопросы об обучении.</p>
+                }
+            }
+        </div>
+        <img
+            alt=""
+            src="assets/images/big-wallpaper.jpg"
+        />
+    </div>
+    @if (variant() === 'step' || variant() === 'details') {
+        <tui-accordion>
+            <button [tuiAccordion]="false">Анкета · Заполнена</button>
+            <tui-expand>
+                <div class="expanded">
+                    <p>
+                        {{
+                            editing()
+                                ? 'Анкета доступна для редактирования'
+                                : 'Анкета заполнена и отправлена на проверку'
+                        }}
+                    </p>
+                    @if (variant() === 'step') {
+                        <div class="actions">
+                            <button
+                                size="m"
+                                tuiButton
+                                type="button"
+                                [attr.aria-expanded]="editing()"
+                                (click)="editing.set(!editing())"
+                            >
+                                {{ editing() ? 'Закрыть анкету' : 'К анкете' }}
+                            </button>
+                            @if (editing()) {
+                                <tui-textfield>
+                                    <label tuiLabel>Имя</label>
+                                    <input
+                                        tuiInput
+                                        value="Алексей"
+                                    />
+                                </tui-textfield>
+                            }
+                        </div>
+                    }
+                </div>
+            </tui-expand>
+        </tui-accordion>
+    }
+</article>

@@ -1,0 +1,270 @@
+:host {
+    display: block;
+    min-inline-size: 0;
+    color: var(--tui-text-primary);
+    font: var(--tui-typography-body-m);
+}
+h3 {
+    margin: 0;
+    font: var(--tui-typography-heading-h1);
+    overflow-wrap: anywhere;
+}
+.figma-banner {
+    max-inline-size: 42rem;
+    margin-inline: auto;
+    padding: var(--otus-dimension-48) var(--otus-dimension-24);
+    border-radius: var(--tui-radius-l);
+    background: var(--tui-background-base-alt);
+}
+.figma-banner-card {
+    min-block-size: var(--otus-dimension-192);
+    padding: var(--otus-dimension-24);
+    border-radius: var(--tui-radius-m);
+    background: var(--tui-background-neutral-1);
+}
+.figma-banner-card h3 {
+    font: var(--tui-typography-heading-h4);
+}
+.figma-banner-card p {
+    max-inline-size: 34ch;
+    margin-block: var(--otus-dimension-12) var(--otus-dimension-24);
+}
+.figma-banner-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--otus-dimension-16);
+    margin-block-start: var(--otus-dimension-24);
+}
+.figma-banner-dots {
+    display: flex;
+    align-items: center;
+    gap: var(--otus-dimension-8);
+}
+.figma-banner-dots button {
+    inline-size: var(--otus-dimension-8);
+    block-size: var(--otus-dimension-8);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tui-text-secondary);
+}
+.figma-banner-dots button[aria-current='true'] {
+    inline-size: var(--otus-dimension-24);
+    border-radius: var(--tui-radius-s);
+    background: var(--tui-text-primary);
+}
+p {
+    color: var(--tui-text-secondary);
+}
+.double,
+.single,
+.carousel-slide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.double {
+    gap: var(--otus-dimension-4);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+}
+.double > img,
+.panel,
+.single,
+.block,
+.carousel-slide {
+    border-radius: var(--tui-radius-xl);
+}
+.double > img {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    aspect-ratio: 1.23;
+    object-fit: cover;
+}
+.panel {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: var(--otus-dimension-24);
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+.panel h3 span {
+    display: block;
+}
+.panel p {
+    margin-block: var(--otus-dimension-32) var(--otus-dimension-24);
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--otus-dimension-8);
+    margin-block-start: auto;
+}
+.single,
+.carousel-slide {
+    align-items: center;
+    gap: var(--otus-dimension-24);
+    padding: var(--otus-dimension-24);
+    background: var(--tui-background-base-alt);
+    box-sizing: border-box;
+}
+.single img,
+.carousel-slide img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+.block {
+    position: relative;
+    overflow: hidden;
+    min-block-size: 22rem;
+    display: grid;
+    align-items: end;
+}
+.block img {
+    position: absolute;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+.block div {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--otus-dimension-16);
+    padding: var(--otus-dimension-24);
+    background: var(--tui-background-base-alt);
+}
+.stretch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    grid-template-areas: 'blank message dismiss';
+    gap: var(--otus-dimension-16);
+    padding: var(--otus-dimension-8) var(--otus-dimension-16);
+    min-block-size: var(--otus-dimension-56);
+    box-sizing: border-box;
+    background: var(--tui-background-accent-2);
+    color: var(--tui-text-primary-on-accent-2);
+}
+.stretch h3 {
+    grid-area: message;
+    font: var(--tui-typography-ui-m);
+    font-weight: 600;
+}
+.stretch:has(a) {
+    grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    grid-template-areas: 'blank message action dismiss';
+}
+.stretch a {
+    grid-area: action;
+    justify-self: start;
+}
+.stretch .dismiss {
+    grid-area: dismiss;
+    justify-self: end;
+    color: inherit;
+}
+.promo-carousel tui-carousel {
+    display: block;
+}
+.carousel-slide {
+    inline-size: 100%;
+}
+.carousel-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--otus-dimension-8);
+}
+.carousel-tabs button[aria-current='true'] {
+    text-decoration: underline;
+}
+.loading div {
+    min-block-size: 22rem;
+    border-radius: var(--tui-radius-xl);
+}
+.bento {
+    min-inline-size: 0;
+}
+.bento-track {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--otus-dimension-16);
+    margin-block-end: var(--otus-dimension-24);
+}
+.bento-track:focus-visible {
+    outline: 2px solid var(--tui-border-focus);
+    outline-offset: -2px;
+}
+.bento-intro,
+.bento-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--otus-dimension-24);
+    min-block-size: 18rem;
+    box-sizing: border-box;
+}
+.bento-tile {
+    min-inline-size: 0;
+    border-radius: var(--tui-radius-l);
+    background: var(--tui-background-base-alt);
+}
+.bento h3 {
+    font: var(--tui-typography-heading-h3);
+}
+.bento h4 {
+    margin: 0;
+    font: var(--tui-typography-heading-h5);
+}
+@media (max-width: 60rem) {
+    .bento-track {
+        display: flex;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x mandatory;
+    }
+    .bento-track > div {
+        flex: 0 0 88%;
+        scroll-snap-align: start;
+    }
+}
+@media (max-width: 48rem) {
+    h3 {
+        font: var(--tui-typography-heading-h3);
+    }
+    .double,
+    .single,
+    .carousel-slide {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .double > img {
+        min-block-size: 0;
+        block-size: auto;
+    }
+    .panel {
+        min-block-size: var(--otus-dimension-320);
+    }
+    .panel p {
+        margin-block-start: var(--otus-dimension-12);
+    }
+    .panel .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .stretch {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: 'message dismiss';
+    }
+    .stretch:has(a) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: 'message dismiss' 'action action';
+        row-gap: var(--otus-dimension-8);
+    }
+    .bento > a {
+        display: flex;
+    }
+}

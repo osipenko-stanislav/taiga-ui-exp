@@ -1,0 +1,173 @@
+:host {
+    --t-gallery-surface: var(--otus-color-graphite-black-graphite-black-925);
+    --t-gallery-ink: var(--otus-color-graphite-black-graphite-black-00);
+    --t-gallery-progress: var(--tui-background-accent-2);
+
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--t-gallery-ink);
+    background: var(--t-gallery-surface);
+    font: var(--tui-typography-body-m);
+}
+
+.t-viewport {
+    position: relative;
+    block-size: min(100svh, 50rem);
+}
+
+.t-slide {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.t-active {
+    z-index: 1;
+    visibility: visible;
+    opacity: 1;
+}
+
+.t-media {
+    position: relative;
+    block-size: 100%;
+    overflow: hidden;
+}
+
+img,
+video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.t-media::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background: linear-gradient(transparent 35%, var(--tui-service-backdrop));
+}
+
+.t-captions {
+    position: absolute;
+    z-index: 2;
+    inset-inline: var(--otus-dimension-20);
+    inset-block-end: var(--otus-dimension-40);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--otus-dimension-32);
+    pointer-events: none;
+}
+
+.t-caption[tuiButton] {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: auto;
+    min-block-size: var(--otus-dimension-36);
+    padding: var(--otus-dimension-16) 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: color-mix(in srgb, var(--t-gallery-ink) 72%, var(--t-gallery-surface));
+    box-shadow: none;
+    font: var(--tui-typography-ui-l);
+    font-weight: 600;
+    text-align: start;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+}
+
+.t-caption[tuiButton][aria-current='true'],
+.t-caption[tuiButton]:hover {
+    color: var(--t-gallery-ink);
+}
+
+.t-caption[tuiButton]:focus-visible,
+.t-playback[tuiButton]:focus-visible {
+    outline: var(--otus-dimension-2) solid var(--t-gallery-ink);
+    outline-offset: var(--otus-dimension-2);
+}
+
+.t-progress {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--otus-dimension-2);
+    background: color-mix(in srgb, var(--t-gallery-ink) 26%, transparent);
+}
+
+.t-progress::after {
+    display: block;
+    content: '';
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--t-gallery-progress);
+    transform: scaleX(var(--t-progress, 0));
+    transform-origin: var(--tui-inline-start) center;
+}
+
+.t-playback[tuiButton] {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: var(--otus-dimension-16);
+    inset-inline-end: var(--otus-dimension-16);
+    background: var(--tui-service-backdrop);
+    color: var(--t-gallery-ink);
+}
+
+.t-mobile-caption {
+    display: none;
+}
+
+.t-message {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-block-size: 100%;
+    margin: 0;
+    padding: var(--tui-padding-l);
+}
+
+@media (max-width: 48rem) {
+    .t-viewport {
+        display: flex;
+        block-size: auto;
+        gap: var(--otus-dimension-10);
+        padding-inline: var(--otus-dimension-18) var(--otus-dimension-36);
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--otus-dimension-18) var(--otus-dimension-36);
+        scrollbar-width: none;
+    }
+
+    .t-slide {
+        position: relative;
+        flex: 0 0 100%;
+        visibility: visible;
+        opacity: 1;
+        scroll-snap-align: start;
+    }
+
+    .t-media {
+        block-size: var(--otus-dimension-240);
+        border-radius: var(--tui-radius-s);
+    }
+
+    .t-media::after,
+    .t-captions {
+        display: none;
+    }
+
+    .t-mobile-caption {
+        display: block;
+        padding-block-start: calc(var(--otus-dimension-20) + var(--otus-dimension-2));
+    }
+}

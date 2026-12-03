@@ -8,18 +8,36 @@ const categoryLabels = new Map([
     ['Tools', 'Основы'],
 ]);
 
+const pathLabels = new Map([
+    ['Buttons', 'Кнопки'],
+    ['Directives', 'Директивы'],
+    ['Inputs', 'Поля ввода'],
+    ['Modals', 'Модальные окна'],
+    ['Toggles', 'Переключатели'],
+    ['Pipes', 'Пайпы'],
+    ['Services', 'Сервисы'],
+    ['Utils', 'Утилиты'],
+]);
+
 const figmaByRoute = new Map();
 
 export function pageMetadata(page) {
     const [section, ...rest] = page.path;
     const category = categoryLabels.get(section) ?? 'Компоненты';
-    const path = rest.length ? rest : page.path;
-    const title = [category, ...path].join('/');
+    const path = rest[0] === 'Styles' ? rest.slice(1) : rest;
+    let normalizedPath = path[0] === 'Customization' ? ['Настройка', ...path.slice(1)] : path;
+
+    normalizedPath = normalizedPath.map((segment) => pathLabels.get(segment) ?? segment);
+
+    if (normalizedPath.at(-1) === 'FluidTypography') {
+        normalizedPath = ['Типографика', 'Адаптивная типографика'];
+    }
+    const title = [category, ...normalizedPath].join('/');
 
     return {
         category,
         title,
-        description: `Интерактивная документация ${path.at(-1) ?? 'компонента'}: пример, варианты и исходная разметка.`,
+        description: `Интерактивная документация ${normalizedPath.at(-1) ?? 'компонента'}: пример, варианты и исходная разметка.`,
         figmaUrl: figmaByRoute.get(page.route) ?? null,
         related: [],
     };

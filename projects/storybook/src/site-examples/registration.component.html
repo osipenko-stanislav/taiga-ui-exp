@@ -1,0 +1,141 @@
+@if (inDialog()) {
+    <button
+        tuiButton
+        type="button"
+        (click)="open.set(true)"
+    >
+        Открыть регистрацию
+    </button>
+    <ng-template
+        [tuiDialogOptions]="{label: 'Регистрация на грантовый конкурс'}"
+        [(tuiDialog)]="open"
+    >
+        <ng-container [ngTemplateOutlet]="registration" />
+    </ng-template>
+} @else {
+    <ng-container [ngTemplateOutlet]="registration" />
+}
+<ng-template #registration>
+    <section class="registration">
+        <span class="deadline">До 15 августа 2025</span>
+        @if (!inDialog()) {
+            <h2>Регистрация на грантовый конкурс</h2>
+        }
+        <p class="intro">Оставь свой e-mail, чтобы в числе первых узнать о старте отбора.</p>
+        @if (submitted()) {
+            <p role="status">Пример формы заполнен.</p>
+        } @else {
+            <form
+                [formGroup]="form"
+                (ngSubmit)="submit()"
+            >
+                <div class="name">
+                    <tui-textfield>
+                        <label tuiLabel>Имя</label>
+                        <input
+                            autocomplete="given-name"
+                            formControlName="firstName"
+                            tuiInput
+                        />
+                    </tui-textfield>
+                    <tui-textfield>
+                        <label tuiLabel>Фамилия</label>
+                        <input
+                            autocomplete="family-name"
+                            formControlName="lastName"
+                            tuiInput
+                        />
+                    </tui-textfield>
+                </div>
+                <tui-textfield>
+                    <label tuiLabel>Телефон</label>
+                    <input
+                        autocomplete="tel"
+                        formControlName="phone"
+                        tuiInput
+                        type="tel"
+                    />
+                </tui-textfield>
+                <tui-textfield>
+                    <label tuiLabel>Электронная почта</label>
+                    <input
+                        autocomplete="email"
+                        formControlName="email"
+                        tuiInput
+                        type="email"
+                    />
+                </tui-textfield>
+                <tui-textfield>
+                    <label tuiLabel>Выбери направление</label>
+                    <input
+                        formControlName="direction"
+                        tuiSelect
+                    />
+                    <tui-data-list-wrapper
+                        *tuiDropdown
+                        [items]="directions"
+                    />
+                </tui-textfield>
+                <div class="consents">
+                    <div>
+                        <input
+                            id="registration-consent"
+                            formControlName="consent"
+                            tuiCheckbox
+                            type="checkbox"
+                        />
+                        <label for="registration-consent">
+                            Я даю
+                            <a
+                                href="https://cu.ru/sveden/document"
+                                tuiLink
+                            >
+                                согласие на обработку персональных данных
+                            </a>
+                        </label>
+                    </div>
+                    <div>
+                        <input
+                            id="registration-marketing"
+                            formControlName="marketing"
+                            tuiCheckbox
+                            type="checkbox"
+                        />
+                        <label for="registration-marketing">Я даю согласие на маркетинговые рассылки</label>
+                    </div>
+                </div>
+                @if (attempted() && form.invalid) {
+                    <p
+                        role="alert"
+                        class="error"
+                    >
+                        Заполни обязательные поля и отметь согласие на обработку данных.
+                    </p>
+                }
+                <div class="actions">
+                    <button
+                        tuiButton
+                        type="submit"
+                    >
+                        Зарегистрироваться
+                    </button>
+                    <a
+                        appearance="secondary"
+                        href="https://cu.ru/grants"
+                        tuiButton
+                    >
+                        Условия конкурса
+                    </a>
+                    <button
+                        appearance="secondary"
+                        tuiButton
+                        type="button"
+                        (click)="addToCalendar()"
+                    >
+                        Добавить в календарь
+                    </button>
+                </div>
+            </form>
+        }
+    </section>
+</ng-template>

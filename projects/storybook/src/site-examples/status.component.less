@@ -1,0 +1,74 @@
+:host {
+    display: block;
+    color: var(--tui-text-primary);
+    font: var(--tui-typography-body-m);
+}
+.status {
+    overflow: hidden;
+    border-radius: var(--tui-radius-xl);
+}
+.banner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--otus-dimension-24);
+    padding: var(--otus-dimension-24);
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-xl);
+    background: var(--tui-background-base-alt);
+}
+.copy {
+    min-inline-size: 0;
+}
+.badges,
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--otus-dimension-8);
+}
+h3 {
+    margin: var(--otus-dimension-16) 0 0;
+    font: var(--tui-typography-heading-h1);
+    overflow-wrap: anywhere;
+}
+p {
+    margin: var(--otus-dimension-8) 0;
+    color: var(--tui-text-secondary);
+    max-inline-size: 50ch;
+}
+time {
+    display: block;
+    margin-block-start: var(--otus-dimension-20);
+    border-block-start: var(--otus-dimension-1) solid var(--tui-border-normal);
+    padding-block-start: var(--otus-dimension-20);
+    font: var(--tui-typography-ui-s);
+    font-weight: 600;
+}
+.actions {
+    margin-block-start: var(--otus-dimension-20);
+}
+img {
+    justify-self: center;
+    inline-size: min(100%, 28rem);
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+.expanded {
+    padding: var(--otus-dimension-16) var(--otus-dimension-24);
+}
+@media (max-width: 48rem) {
+    .banner {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--otus-dimension-16);
+    }
+    h3 {
+        font: var(--tui-typography-heading-h3);
+    }
+    img {
+        inline-size: 100%;
+    }
+    .actions > button {
+        flex: 1 1 auto;
+    }
+}

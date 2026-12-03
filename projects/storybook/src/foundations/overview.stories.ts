@@ -5,6 +5,7 @@ import {TuiFoundationsStory} from './foundations.component';
 const meta = {
     id: 'overview-catalog',
     title: 'Компоненты/Каталог',
+    tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'overview'},
     parameters: {controls: {disable: true}},

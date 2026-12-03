@@ -83,7 +83,7 @@ export class TuiJsonPipe implements PipeTransform {
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         '[attr.tuiTheme]': 'theme()',
-        '[class._sticky]': 'sticky()',
+        '[class._sticky]': 'sticky() && !embedded()',
         '(document:mouseup.zoneless)': 'onMouseUp()',
         '(window:resize)': 'onResize()',
     },
@@ -126,6 +126,7 @@ export class TuiDocDemo implements AfterViewInit {
     protected readonly texts = inject(TUI_DOC_DEMO_TEXTS);
 
     public readonly control = input<AbstractControl | null>(null);
+    public readonly embedded = input(false);
     public readonly sticky = input(true);
 
     public ngAfterViewInit(): void {

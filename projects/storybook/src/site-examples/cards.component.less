@@ -1,0 +1,156 @@
+:host {
+    display: block;
+    color: var(--tui-text-primary);
+    font: var(--tui-typography-body-m);
+}
+.card {
+    display: block;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: inherit;
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-m);
+    text-decoration: none;
+}
+a.card:hover {
+    border-color: var(--tui-text-secondary);
+}
+a.card:focus-visible {
+    outline: 2px solid var(--tui-border-focus);
+    outline-offset: 2px;
+}
+.event {
+    max-inline-size: calc(var(--otus-dimension-320) + var(--otus-dimension-36));
+}
+.event .copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--otus-dimension-16);
+    min-block-size: var(--otus-dimension-320);
+    box-sizing: border-box;
+}
+.event-summary {
+    padding: var(--otus-dimension-24);
+}
+.event-image {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+.copy {
+    padding: var(--otus-dimension-24);
+}
+h3 {
+    margin: 0;
+    font: var(--tui-typography-heading-h6);
+}
+p {
+    margin: var(--otus-dimension-8) 0;
+    color: var(--tui-text-secondary);
+}
+.metadata {
+    display: block;
+    margin-block-end: var(--otus-dimension-12);
+    font: var(--tui-typography-ui-s);
+    font-weight: 600;
+}
+.event-date {
+    margin-block-end: 0;
+    font: var(--tui-typography-ui-m);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.event-summary .event-date {
+    margin-block-end: var(--otus-dimension-24);
+}
+.event-summary p,
+.event-meta p {
+    margin-block-end: 0;
+}
+.event-meta {
+    display: grid;
+    justify-items: start;
+    gap: var(--otus-dimension-12);
+    margin-block-start: auto;
+}
+.event-meta p {
+    color: inherit;
+}
+footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--otus-dimension-8);
+}
+.event footer {
+    padding: 0 var(--otus-dimension-24) var(--otus-dimension-24);
+}
+.course {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    max-inline-size: 29rem;
+    min-block-size: 14rem;
+}
+.course .copy {
+    display: flex;
+    flex-direction: column;
+}
+.course footer {
+    margin-block-start: auto;
+    padding-block-start: var(--otus-dimension-16);
+}
+.course-image {
+    align-self: end;
+    inline-size: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+.profile {
+    max-inline-size: 44rem;
+}
+.portrait {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 22rem;
+    object-fit: cover;
+    object-position: center 30%;
+}
+.profile-wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--otus-dimension-240)), 1fr));
+    align-items: center;
+    max-inline-size: calc(2 * var(--otus-dimension-384));
+}
+section {
+    margin-block-start: var(--otus-dimension-12);
+}
+section:target {
+    outline: 2px solid var(--tui-border-focus);
+}
+@media (max-width: 32rem) {
+    .copy {
+        padding: var(--otus-dimension-16);
+    }
+    .event footer {
+        padding: 0 var(--otus-dimension-16) var(--otus-dimension-16);
+    }
+    .course {
+        min-block-size: 12rem;
+    }
+}
+
+.basic[data-appearance='border'] {
+    border: var(--otus-dimension-1) solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-m);
+}
+
+.basic[data-appearance='line'] {
+    border-block-end: var(--otus-dimension-1) solid var(--tui-border-normal);
+}
+
+.stretch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
