@@ -11,7 +11,7 @@ tui-textfield:where(*&) {
     --t-end: ~'0px';
     --t-start: ~'0px';
     --t-side: ~'0px';
-    --t-max: var(--otus-dimension-12);
+    --t-max: 0.75rem;
     --t-space: ~'clamp(0px, calc(var(--t-side) + var(--t-end)), var(--t-max))';
     --t-space-end: ~'calc(var(--t-end) + var(--t-side) + var(--t-padding) + var(--t-space))';
 
@@ -53,8 +53,8 @@ tui-textfield:where(*&) {
         &::before {
             z-index: 1;
             block-size: var(--t-height);
-            inline-size: var(--otus-dimension-24);
-            margin-inline-end: var(--otus-dimension-16);
+            inline-size: 1.5rem;
+            margin-inline-end: 1rem;
             pointer-events: none;
             // Compensating zoomed icons at high font-scaling
             max-block-size: calc(var(--t-height) * (1 - 0.2 * var(--t-zoom)));
@@ -62,9 +62,9 @@ tui-textfield:where(*&) {
 
         &::after {
             position: relative;
-            inline-size: calc(var(--otus-dimension-24) + 2 * var(--t-padding));
+            inline-size: calc(1.5rem + 2 * var(--t-padding));
             cursor: pointer;
-            margin-inline-start: calc(var(--otus-dimension-4) - var(--t-padding));
+            margin-inline-start: calc(0.25rem - var(--t-padding));
             margin-inline-end: calc(-1 * var(--t-padding));
             block-size: var(--t-height);
             // Compensating zoomed icons at high font-scaling
@@ -108,11 +108,11 @@ tui-textfield:where(*&) {
         font: var(--tui-typography-ui-s);
 
         &[data-icon-start] {
-            --t-start: var(--otus-dimension-24);
+            --t-start: 1.5rem;
         }
 
         &[data-icon-end] {
-            --t-end: var(--otus-dimension-24);
+            --t-end: 1.5rem;
         }
 
         &::before {
