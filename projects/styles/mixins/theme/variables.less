@@ -14,46 +14,77 @@
     --otus-floating-enter-seed: var(--otus-dimension-16);
     --otus-curve-floating-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
     // Fonts
-    --tui-typography-family-cu-serif: 'CU Serif', Georgia, serif;
-    --tui-typography-family-text: 'Graphik', system-ui, sans-serif;
-    --tui-typography-family-display: 'Graphik', system-ui, sans-serif;
+    --otus-typography-family-cu-serif: 'CU Serif', Georgia, serif;
+    --tui-typography-family-cu-serif: var(--otus-typography-family-cu-serif);
+    --otus-typography-family-text: 'Graphik', system-ui, sans-serif;
+    --tui-typography-family-text: var(--otus-typography-family-text);
+    --otus-typography-family-display: 'Graphik', system-ui, sans-serif;
+    --tui-typography-family-display: var(--otus-typography-family-display);
     --tui-font-offset: calc(var(--t-font-offset, 0) * 1px);
     --tui-font-scale: calc((22 + var(--t-font-offset, 0)) / 22);
     // Heading
-    --tui-typography-heading-h1: 600 calc(var(--tui-font-offset) + 3.125rem) / calc(56 / 50) var(--tui-typography-family-display);
-    --tui-typography-heading-h2: 600 calc(var(--tui-font-offset) + 2.75rem) / calc(48 / 44) var(--tui-typography-family-display);
-    --tui-typography-heading-h3: 600 calc(var(--tui-font-offset) + 2.25rem) / calc(40 / 36) var(--tui-typography-family-display);
-    --tui-typography-heading-h4: 600 calc(var(--tui-font-offset) + 1.75rem) / calc(32 / 28) var(--tui-typography-family-display);
-    --tui-typography-heading-h5: 600 calc(var(--tui-font-offset) + 1.5rem) / calc(28 / 24) var(--tui-typography-family-display);
-    --tui-typography-heading-h6: 600 calc(var(--tui-font-offset) + 1.25rem) / calc(24 / 20) var(--tui-typography-family-display);
+    --otus-typography-heading-h1: 600 calc(var(--tui-font-offset) + 3.125rem) / calc(56 / 50) var(--tui-typography-family-display);
+    --tui-typography-heading-h1: var(--otus-typography-heading-h1);
+    --otus-typography-heading-h2: 600 calc(var(--tui-font-offset) + 2.75rem) / calc(48 / 44) var(--tui-typography-family-display);
+    --tui-typography-heading-h2: var(--otus-typography-heading-h2);
+    --otus-typography-heading-h3: 600 calc(var(--tui-font-offset) + 2.25rem) / calc(40 / 36) var(--tui-typography-family-display);
+    --tui-typography-heading-h3: var(--otus-typography-heading-h3);
+    --otus-typography-heading-h4: 600 calc(var(--tui-font-offset) + 1.75rem) / calc(32 / 28) var(--tui-typography-family-display);
+    --tui-typography-heading-h4: var(--otus-typography-heading-h4);
+    --otus-typography-heading-h5: 600 calc(var(--tui-font-offset) + 1.5rem) / calc(28 / 24) var(--tui-typography-family-display);
+    --tui-typography-heading-h5: var(--otus-typography-heading-h5);
+    --otus-typography-heading-h6: 600 calc(var(--tui-font-offset) + 1.25rem) / calc(24 / 20) var(--tui-typography-family-display);
+    --tui-typography-heading-h6: var(--otus-typography-heading-h6);
     // Body
-    --tui-typography-body-l: normal calc(var(--tui-font-offset) + 1.0625rem) / calc(28 / 17) var(--tui-typography-family-text);
-    --tui-typography-body-m: normal calc(var(--tui-font-offset) + 1rem) / calc(24 / 16) var(--tui-typography-family-text);
-    --tui-typography-body-s: normal calc(var(--tui-font-offset) + 0.875rem) / calc(20 / 14) var(--tui-typography-family-text);
-    --tui-typography-body-xs: normal calc(var(--tui-font-offset) + 0.75rem) / calc(16 / 12) var(--tui-typography-family-text);
+    --otus-typography-body-l: normal calc(var(--tui-font-offset) + 1.0625rem) / calc(28 / 17) var(--tui-typography-family-text);
+    --tui-typography-body-l: var(--otus-typography-body-l);
+    --otus-typography-body-m: normal calc(var(--tui-font-offset) + 1rem) / calc(24 / 16) var(--tui-typography-family-text);
+    --tui-typography-body-m: var(--otus-typography-body-m);
+    --otus-typography-body-s: normal calc(var(--tui-font-offset) + 0.875rem) / calc(20 / 14) var(--tui-typography-family-text);
+    --tui-typography-body-s: var(--otus-typography-body-s);
+    --otus-typography-body-xs: normal calc(var(--tui-font-offset) + 0.75rem) / calc(16 / 12) var(--tui-typography-family-text);
+    --tui-typography-body-xs: var(--otus-typography-body-xs);
     // Reduced
-    --tui-typography-ui-l: normal calc(var(--tui-font-offset) + 1.0625rem) / calc(24 / 17) var(--tui-typography-family-text);
-    --tui-typography-ui-m: normal calc(var(--tui-font-offset) + 1rem) / calc(20 / 16) var(--tui-typography-family-text);
-    --tui-typography-ui-s: normal calc(var(--tui-font-offset) + 0.875rem) / calc(16 / 14) var(--tui-typography-family-text);
-    --tui-typography-ui-xs: normal calc(var(--tui-font-offset) + 0.75rem) / calc(15 / 12) var(--tui-typography-family-text);
-    --tui-typography-ui-2xs: normal calc(var(--tui-font-offset) + 0.6875rem) / calc(12 / 11) var(--tui-typography-family-text);
+    --otus-typography-ui-l: normal calc(var(--tui-font-offset) + 1.0625rem) / calc(24 / 17) var(--tui-typography-family-text);
+    --tui-typography-ui-l: var(--otus-typography-ui-l);
+    --otus-typography-ui-m: normal calc(var(--tui-font-offset) + 1rem) / calc(20 / 16) var(--tui-typography-family-text);
+    --tui-typography-ui-m: var(--otus-typography-ui-m);
+    --otus-typography-ui-s: normal calc(var(--tui-font-offset) + 0.875rem) / calc(16 / 14) var(--tui-typography-family-text);
+    --tui-typography-ui-s: var(--otus-typography-ui-s);
+    --otus-typography-ui-xs: normal calc(var(--tui-font-offset) + 0.75rem) / calc(15 / 12) var(--tui-typography-family-text);
+    --tui-typography-ui-xs: var(--otus-typography-ui-xs);
+    --otus-typography-ui-2xs: normal calc(var(--tui-font-offset) + 0.6875rem) / calc(12 / 11) var(--tui-typography-family-text);
+    --tui-typography-ui-2xs: var(--otus-typography-ui-2xs);
     // Radii
-    --tui-radius-xs: var(--otus-dimension-4);
-    --tui-radius-s: var(--otus-dimension-8);
-    --tui-radius-m: var(--otus-dimension-10);
-    --tui-radius-l: var(--otus-dimension-12);
-    --tui-radius-xl: var(--otus-dimension-24);
+    --otus-radius-xs: var(--otus-dimension-4);
+    --otus-radius-s: var(--otus-dimension-8);
+    --otus-radius-m: var(--otus-dimension-10);
+    --otus-radius-l: var(--otus-dimension-12);
+    --otus-radius-xl: var(--otus-dimension-24);
+    --tui-radius-xs: var(--otus-radius-xs);
+    --tui-radius-s: var(--otus-radius-s);
+    --tui-radius-m: var(--otus-radius-m);
+    --tui-radius-l: var(--otus-radius-l);
+    --tui-radius-xl: var(--otus-radius-xl);
     // Sizes
-    --tui-height-xs: var(--otus-dimension-24);
-    --tui-height-s: var(--otus-dimension-32);
-    --tui-height-m: var(--otus-dimension-44);
-    --tui-height-l: var(--otus-dimension-56);
+    --otus-height-xs: var(--otus-dimension-24);
+    --otus-height-s: var(--otus-dimension-32);
+    --otus-height-m: var(--otus-dimension-44);
+    --otus-height-l: var(--otus-dimension-56);
+    --tui-height-xs: var(--otus-height-xs);
+    --tui-height-s: var(--otus-height-s);
+    --tui-height-m: var(--otus-height-m);
+    --tui-height-l: var(--otus-height-l);
     // Input padding
-    --tui-padding-s: var(--otus-dimension-10);
-    --tui-padding-m: var(--otus-dimension-12);
-    --tui-padding-l: var(--otus-dimension-16);
+    --otus-padding-s: var(--otus-dimension-10);
+    --otus-padding-m: var(--otus-dimension-12);
+    --otus-padding-l: var(--otus-dimension-16);
+    --tui-padding-s: var(--otus-padding-s);
+    --tui-padding-m: var(--otus-padding-m);
+    --tui-padding-l: var(--otus-padding-l);
     // Misc
-    --tui-stroke-width: var(--otus-dimension-1-5);
+    --otus-stroke-width: var(--otus-dimension-1-5);
+    --tui-stroke-width: var(--otus-stroke-width);
     --tui-disabled-opacity: 0.56;
     --tui-lh: 1.4em;
     // logical

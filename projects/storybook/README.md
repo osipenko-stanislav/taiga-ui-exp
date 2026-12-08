@@ -12,11 +12,11 @@ these modes. Colors, fonts, typography, tracking, stroke and motion styles live 
 Documentation / Styles / Layout / Otus global dimensions documents the 38 Figma dimension primitives.
 `--otus-dimension-*` variables ship with the shared theme via `projects/styles/mixins/theme/otus-dimensions.less`.
 Values use exact rem conversions at a 16px root size; `--otus-dimension-1-5` is 1.5px and `--otus-dimension-infinite`
-preserves Figma's finite 100000px value. The shared theme links the 13 fixed TUI dimensions (radii, control heights,
-input padding and stroke width) to exact OTUS primitives, for example `--tui-height-m: var(--otus-dimension-44)`.
-Component references keep the existing `--tui-*` names. `--tui-lh` remains relative to font line height. Override
-primitive values where the theme aliases are declared (for example `:root`); CSS resolves inherited aliases at their
-declaration scope.
+preserves Figma's finite 100000px value. The shared theme maps radii, control heights and input padding through OTUS
+semantic roles, for example `--tui-height-m` → `--otus-height-m` → `--otus-dimension-44`. Stroke width follows the same
+pattern through `--otus-stroke-width`. Component references keep the existing `--tui-*` names. `--tui-lh` remains relative to font line height.
+Override primitives, semantic roles or TUI aliases where the theme aliases are declared (for example `:root` or a scoped
+theme boundary); CSS resolves inherited aliases at their declaration scope.
 
 Documentation / Styles / Typography / Control typography is a separate gallery of 35 live control text samples: buttons,
 field values and placeholders, labels, checkbox/radio/switch labels, badges, chips, segmented controls, links, tabs and
@@ -26,6 +26,8 @@ The shared font stylesheet registers CU Serif regular, italic, bold and condense
 `--tui-typography-family-cu-serif`. Graphik remains the default for text
 and headings. Buttons use the existing Body tokens with their component weight (Graphik Medium 500; XS/S: 14/20px, M/L:
 16/24px); no separate button typography tokens are defined.
+Font families and the Heading, Body and UI roles also have OTUS semantic counterparts: for example,
+`--tui-typography-body-m` resolves through `--otus-typography-body-m`. Set overrides at the theme boundary.
 
 Separate Nx application using Angular 19.2, Nx 22.1.1 and Storybook 10.0.0. Imports resolve to this repository's
 `projects/core`, `projects/kit` and `projects/cdk` through the inherited root TypeScript paths. No published Taiga
