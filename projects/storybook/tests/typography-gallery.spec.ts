@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 
 import {expect, test} from '@playwright/test';
 
-test('Universita keeps normal spacing when its container inherits Graphik tracking', async ({
+test('CU Serif keeps normal spacing when its container inherits Graphik tracking', async ({
     page,
 }) => {
     const styles = execFileSync(
@@ -20,14 +20,14 @@ test('Universita keeps normal spacing when its container inherits Graphik tracki
         <style>
             :root {
                 --tui-typography-heading-h4: 600 28px / 32px Graphik;
-                --t-typeface-font: 400 20px / 24px Universita;
+                --t-typeface-font: 400 20px / 24px 'CU Serif';
             }
             ${styles}
         </style>
         <h2>Graphik</h2>
         <div class="t-typeface-samples" style="letter-spacing: -1.25px">
-            <p class="t-typeface-heading">Universita heading</p>
-            <p class="t-typeface-body">Universita body</p>
+            <p class="t-typeface-heading">CU Serif heading</p>
+            <p class="t-typeface-body">CU Serif body</p>
         </div>
     `);
 
@@ -39,17 +39,18 @@ test('Universita keeps normal spacing when its container inherits Graphik tracki
     await expect(page.locator('.t-typeface-body')).toHaveCSS('letter-spacing', 'normal');
 });
 
-test('Universita typefaces load real faces for headings and body text', async ({
+test('CU Serif typefaces load real faces for headings and body text', async ({
     page,
 }) => {
     await page.goto(
         '/iframe.html?id=documentation-styles-typography--gallery&viewMode=story',
     );
 
-    for (const {name, family, style} of [
-        {name: 'Universita', family: 'Universita', style: 'normal'},
-        {name: 'Universita Italic', family: 'Universita', style: 'italic'},
-        {name: 'Universita Mono', family: '"Universita Mono"', style: 'normal'},
+    for (const {name, family, style, weight, stretch} of [
+        {name: 'CU Serif', family: 'CU Serif', style: 'normal', weight: '400', stretch: 'normal'},
+        {name: 'CU Serif Italic', family: 'CU Serif', style: 'italic', weight: '400', stretch: 'normal'},
+        {name: 'CU Serif Bold', family: 'CU Serif', style: 'normal', weight: '700', stretch: 'normal'},
+        {name: 'CU Serif Condensed', family: 'CU Serif', style: 'normal', weight: '400', stretch: 'condensed'},
     ]) {
         const section = page.getByRole('region', {name, exact: true});
         const headings = section.locator('.t-typeface-heading');
@@ -61,17 +62,25 @@ test('Universita typefaces load real faces for headings and body text', async ({
         for (const sample of [headings.first(), body.first()]) {
             await expect(sample).toHaveCSS('font-family', new RegExp(family));
             await expect(sample).toHaveCSS('font-style', style);
-            await expect(sample).toHaveCSS('font-weight', '400');
+            await expect(sample).toHaveCSS('font-weight', weight);
+            await expect(sample).toHaveCSS(
+                'font-stretch',
+                stretch === 'condensed' ? /condensed|75%/ : /normal|100%/,
+            );
             await expect(sample).toHaveCSS('letter-spacing', 'normal');
             const loaded = await sample.evaluate(async (element) => {
-                const {fontStyle, fontFamily} = getComputedStyle(element);
+                const {fontStyle, fontFamily, fontWeight} = getComputedStyle(element);
+                const stretch = getComputedStyle(element).fontStretch === '75%'
+                    ? 'condensed'
+                    : 'normal';
                 const faces = await document.fonts.load(
-                    `${fontStyle} 400 16px ${fontFamily}`,
+                    `${fontStyle} ${fontWeight} ${stretch} 16px ${fontFamily}`,
                     'Образование',
                 );
 
                 return (
-                    faces.length > 0 && faces.every((face) => face.status === 'loaded')
+                    faces.length > 0 &&
+                    faces.every((face) => face.status === 'loaded' && face.stretch === stretch)
                 );
             });
 

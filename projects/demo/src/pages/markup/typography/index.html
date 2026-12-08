@@ -98,18 +98,20 @@
             </section>
         </ng-template>
     }
-    <ng-template pageTab="Universita">
+    <ng-template pageTab="CU Serif">
         @for (typeface of typefaces; track typeface.name) {
             <section
                 class="t-typeface"
                 [attr.aria-label]="typeface.name"
             >
                 <h2>{{ typeface.name }}</h2>
-                <p class="t-description">Вес 400. Заголовки и наборный текст в существующей размерной шкале.</p>
+                <p class="t-description">Начертание CU Serif в существующей размерной шкале.</p>
                 <div
                     class="t-typeface-samples"
                     [style.font-family]="typeface.family"
                     [style.font-style]="typeface.style"
+                    [style.font-weight]="typeface.weight"
+                    [style.font-stretch]="typeface.stretch"
                 >
                     <h3 class="t-typeface-label">Заголовки</h3>
                     @for (font of groups.Headings; track font) {

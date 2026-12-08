@@ -2,7 +2,7 @@
 
 Published: <https://osipenko-stanislav.github.io/taiga-ui-exp/>.
 
-GitHub Pages rebuilds from `experiments/colors` and `main` using `storybook-pages.yml`. To build the same project path
+GitHub Pages rebuilds from `main` using `storybook-pages.yml`. To build the same project path
 locally, run `STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
 
 OTUS icon resolution and `otus-core` button motion are library defaults. The Storybook toolbar overrides the motion
@@ -21,10 +21,9 @@ declaration scope.
 Documentation / Styles / Typography / Control typography is a separate gallery of 35 live control text samples: buttons,
 field values and placeholders, labels, checkbox/radio/switch labels, badges, chips, segmented controls, links, tabs and
 data lists. The table reads the rendered font family, weight, size, line height and letter spacing directly from each
-sample. The Text styles gallery contains Heading, Body and UI tokens, plus Universita, Universita Italic and Universita
-Mono specimens for H1–H6 and Body L–XS. These static faces have weight 400; specimens disable synthetic bold and italic.
-The shared font stylesheet registers Universita normal/italic and Universita Mono, exposed through
-`--tui-typography-family-universita` and `--tui-typography-family-universita-mono`. Graphik remains the default for text
+sample. The Text styles gallery contains Heading, Body and UI tokens, plus CU Serif, CU Serif Italic, CU Serif Bold and CU Serif Condensed specimens for H1–H6 and Body L–XS. The gallery shows regular, italic, bold and condensed faces; specimens disable synthetic styles.
+The shared font stylesheet registers CU Serif regular, italic, bold and condensed, exposed through
+`--tui-typography-family-cu-serif`. Graphik remains the default for text
 and headings. Buttons use the existing Body tokens with their component weight (Graphik Medium 500; XS/S: 14/20px, M/L:
 16/24px); no separate button typography tokens are defined.
 

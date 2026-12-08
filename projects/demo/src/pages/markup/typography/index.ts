@@ -12,19 +12,32 @@ import {TuiTable} from '@taiga-ui/addon-table';
 export default class Page {
     protected readonly typefaces = [
         {
-            name: 'Universita',
-            family: 'var(--tui-typography-family-universita)',
+            name: 'CU Serif',
+            family: 'var(--tui-typography-family-cu-serif)',
             style: 'normal',
+            weight: 400,
+            stretch: 'normal',
         },
         {
-            name: 'Universita Italic',
-            family: 'var(--tui-typography-family-universita)',
+            name: 'CU Serif Italic',
+            family: 'var(--tui-typography-family-cu-serif)',
             style: 'italic',
+            weight: 400,
+            stretch: 'normal',
         },
         {
-            name: 'Universita Mono',
-            family: 'var(--tui-typography-family-universita-mono)',
+            name: 'CU Serif Bold',
+            family: 'var(--tui-typography-family-cu-serif)',
             style: 'normal',
+            weight: 700,
+            stretch: 'normal',
+        },
+        {
+            name: 'CU Serif Condensed',
+            family: 'var(--tui-typography-family-cu-serif)',
+            style: 'normal',
+            weight: 400,
+            stretch: 'condensed',
         },
     ] as const;
 
