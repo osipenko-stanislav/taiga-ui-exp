@@ -63,7 +63,7 @@ for (const width of [390, 1200]) {
             };
 
             return {
-                curve: shape.effect!.getKeyframes()[0]!.easing,
+                curve: (shape.effect as KeyframeEffect).getKeyframes()[0]!.easing,
                 start: sample(0),
                 circle: sample(0.625),
                 expanded: sample(0.98),

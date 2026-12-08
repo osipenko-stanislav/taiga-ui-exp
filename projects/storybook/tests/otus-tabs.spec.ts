@@ -418,7 +418,7 @@ for (const label of ['Разделы программы', 'Направлени�
             expect(movement.middle).toBeGreaterThan(Math.min(before, movement.end));
             expect(movement.middle).toBeLessThan(Math.max(before, movement.end));
             expect(movement.end).toBeCloseTo(
-                await target.evaluate((element) => element.offsetLeft),
+                await target.evaluate((element: HTMLElement) => element.offsetLeft),
                 0,
             );
         }

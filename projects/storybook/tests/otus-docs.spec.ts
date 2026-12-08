@@ -52,7 +52,7 @@ test('overview pages omit the table of contents and retain related links', async
     for (const [id, title] of [
         ['начало-работы--all', 'Начало работы'],
         ['обзор-системы--all', 'Обзор системы'],
-    ]) {
+    ] as const) {
         await page.goto(`/iframe.html?viewMode=story&id=${encodeURIComponent(id)}`);
         const shell = page.locator('otus-page-shell');
 

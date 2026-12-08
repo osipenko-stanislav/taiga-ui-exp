@@ -82,7 +82,7 @@ for (const story of ['navigation-tabs--example-1', 'navigation-tabs--example-2']
                 expect(positions.middle).toBeLessThan(
                     Math.max(positions.start, positions.end),
                 );
-                const expected = await target.evaluate((element) => ({
+                const expected = await target.evaluate((element: HTMLElement) => ({
                     left: element.offsetLeft,
                     width: element.offsetWidth,
                 }));
@@ -107,7 +107,7 @@ test('TabsWithMore preserves the selected line while opening More and exposes a 
     const selectedWidth = await tabs
         .locator('button._active')
         .first()
-        .evaluate((element) => element.offsetWidth);
+        .evaluate((element: HTMLElement) => element.offsetWidth);
 
     await more.click();
     await expect(more).toHaveClass(/_active/);
@@ -131,7 +131,10 @@ test('TabsWithMore preserves the selected line while opening More and exposes a 
                 Number.parseFloat(getComputedStyle(element, '::before').width),
             ),
         )
-        .toBeCloseTo(await selected.evaluate((element) => element.offsetWidth), 0);
+        .toBeCloseTo(
+            await selected.evaluate((element: HTMLElement) => element.offsetWidth),
+            0,
+        );
 });
 
 for (const direction of ['ltr', 'rtl']) {
@@ -212,7 +215,7 @@ for (const direction of ['ltr', 'rtl']) {
                     };
                 });
 
-                const expected = await target.evaluate((element) => ({
+                const expected = await target.evaluate((element: HTMLElement) => ({
                     top: element.offsetTop,
                     height: element.offsetHeight,
                 }));
@@ -257,14 +260,16 @@ test('vertical indicator follows keyboard selection and multiline resizing', asy
     await expect(buttons.nth(2)).toHaveClass(/_active/);
     const initialHeight = await buttons
         .nth(2)
-        .evaluate((element) => element.offsetHeight);
+        .evaluate((element: HTMLElement) => element.offsetHeight);
 
     await tabs.evaluate((element) => {
         element.style.width = '100px';
         element.style.minWidth = '100px';
     });
     await expect
-        .poll(async () => buttons.nth(2).evaluate((element) => element.offsetHeight))
+        .poll(async () =>
+            buttons.nth(2).evaluate((element: HTMLElement) => element.offsetHeight),
+        )
         .toBeGreaterThan(initialHeight);
     await expect
         .poll(async () =>
