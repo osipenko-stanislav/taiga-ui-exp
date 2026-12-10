@@ -11,7 +11,7 @@ interface SampleBase {
     readonly context?: string;
 }
 
-export type TuiControlTextSample = SampleBase &
+type TuiControlTextSample = SampleBase &
     (
         | {
               readonly kind:

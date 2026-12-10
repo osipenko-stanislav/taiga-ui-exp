@@ -77,7 +77,7 @@ export class TuiItemsWithMoreService extends Observable<number> {
         const {clientWidth} = this.el;
         const max = itemsLimit() > required() ? itemsLimit() - 1 : itemsLimit() - 2;
         const last = items.length - 1;
-        const mandatory = required() === -1 ? 0 : required;
+        const mandatory = required() === -1 ? 0 : required();
 
         for (let i = last - 1; i > 0; i--) {
             if (i === mandatory) {

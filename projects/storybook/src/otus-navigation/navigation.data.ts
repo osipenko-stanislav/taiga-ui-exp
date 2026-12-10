@@ -1,4 +1,4 @@
-export interface TuiOtusNavigationLink {
+interface TuiOtusNavigationLink {
     readonly title: string;
     readonly description: string;
     readonly icon: string;
@@ -16,7 +16,7 @@ export interface TuiOtusNavigationMenu {
     readonly groups: readonly TuiOtusNavigationGroup[];
 }
 
-export const STUDENT_NAVIGATION: readonly TuiOtusNavigationMenu[] = [
+const STUDENT_NAVIGATION: readonly TuiOtusNavigationMenu[] = [
     {
         id: 'navigator',
         title: 'Навигатор',
@@ -197,7 +197,7 @@ export const STUDENT_NAVIGATION: readonly TuiOtusNavigationMenu[] = [
     },
 ];
 
-export const STUDENT_UTILITIES: readonly TuiOtusNavigationMenu[] = [
+const STUDENT_UTILITIES: readonly TuiOtusNavigationMenu[] = [
     {id: 'search', title: 'Поиск', icon: '@otus.outline.search-lg-lined', groups: []},
     {
         id: 'days',
@@ -567,7 +567,7 @@ export const NAVIGATION_PRESETS = {
     },
 } satisfies Record<TuiOtusNavigationZone, TuiOtusNavigationPreset>;
 
-export interface TuiOtusToolGroup {
+interface TuiOtusToolGroup {
     readonly id: string;
     readonly title: string;
     readonly icon: string;

@@ -103,7 +103,12 @@ export class TuiButtonMotion {
             't-motion-hover',
             !disabled &&
                 (state === 'hover' ||
-                    (!state && (this.element.matches(':hover') || focused))),
+                    (!state &&
+                        (focused ||
+                            (this.doc.defaultView!.matchMedia(
+                                '(hover: hover) and (pointer: fine)',
+                            ).matches &&
+                                this.element.matches(':hover'))))),
         );
     }
 

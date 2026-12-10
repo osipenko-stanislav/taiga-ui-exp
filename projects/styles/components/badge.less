@@ -37,6 +37,10 @@
     font: var(--tui-typography-ui-s);
     zoom: 1;
 
+    &[data-appearance^='outline']:not([tuiStatus]) {
+        border-radius: var(--tui-radius-xs);
+    }
+
     @supports not (font-size: 1lh) {
         --tui-lh: 1.2em;
     }

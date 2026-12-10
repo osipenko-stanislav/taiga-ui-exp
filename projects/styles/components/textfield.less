@@ -372,4 +372,23 @@ tui-textfield:where(*&) {
             }
         });
     }
+
+    &[data-size='s']._with-label {
+        & > .t-template,
+        .t-filler,
+        [tuiInput] {
+            padding-block-start: 0;
+        }
+
+        &:is(
+                [data-focus='true'],
+                :has([tuiInput]:not(._empty, :placeholder-shown)),
+                :has([tuiInput][chrome-autofilled]),
+                :has([tuiInput]:-webkit-autofill),
+                [multi]:not(._empty)
+            )
+            [tuiLabel] {
+            opacity: 0;
+        }
+    }
 }

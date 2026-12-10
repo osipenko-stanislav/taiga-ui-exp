@@ -14,16 +14,16 @@ test('semantic dimensions preserve TUI aliases and scoped overrides', async ({pa
     const aliases = {
         'radius-xs': 4,
         'radius-s': 8,
-        'radius-m': 10,
-        'radius-l': 12,
+        'radius-m': 8,
+        'radius-l': 8,
         'radius-xl': 24,
         'height-xs': 24,
         'height-s': 32,
         'height-m': 44,
         'height-l': 56,
-        'padding-s': 10,
+        'padding-s': 8,
         'padding-m': 12,
-        'padding-l': 16,
+        'padding-l': 12,
         'stroke-width': 1.5,
     };
 
@@ -57,7 +57,7 @@ test('semantic dimensions preserve TUI aliases and scoped overrides', async ({pa
     );
 
     await scope.evaluate((element) => {
-        element.style.setProperty('--otus-dimension-10', '2rem');
+        element.style.setProperty('--otus-dimension-8', '2rem');
         element.style.setProperty('--otus-radius-l', '3rem');
         element.style.setProperty('--tui-height-l', '4rem');
         element.style.setProperty('--otus-stroke-width', '0.125rem');
@@ -181,16 +181,16 @@ for (const mode of ['otus-core', 'otus-brand']) {
         const aliases = {
             '--tui-radius-xs': 4,
             '--tui-radius-s': 8,
-            '--tui-radius-m': 10,
-            '--tui-radius-l': 12,
+            '--tui-radius-m': 8,
+            '--tui-radius-l': 8,
             '--tui-radius-xl': 24,
             '--tui-height-xs': 24,
             '--tui-height-s': 32,
             '--tui-height-m': 44,
             '--tui-height-l': 56,
-            '--tui-padding-s': 10,
+            '--tui-padding-s': 8,
             '--tui-padding-m': 12,
-            '--tui-padding-l': 16,
+            '--tui-padding-l': 12,
             '--tui-stroke-width': 1.5,
         };
 

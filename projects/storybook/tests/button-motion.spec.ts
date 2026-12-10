@@ -312,6 +312,31 @@ test('reduced motion keeps Brand text static', async ({page}) => {
     );
 });
 
+test('touch does not trigger hover animation', async ({browser}) => {
+    const context = await browser.newContext({
+        viewport: {width: 390, height: 844},
+        isMobile: true,
+        hasTouch: true,
+    });
+
+    const page = await context.newPage();
+
+    await page.goto(
+        '/iframe.html?id=components-button--playground&viewMode=story&globals=direction:otus-brand',
+    );
+    const button = page.getByRole('button', {name: 'Continue', exact: true});
+    const backdrop = button.locator('.t-motion-backdrop');
+
+    await expect(button).toBeVisible();
+    await button.tap();
+    await expect(backdrop).toHaveCSS('top', '0px');
+    await expect(button.locator('.t-motion-letter').first()).toHaveCSS(
+        'transform',
+        'none',
+    );
+    await context.close();
+});
+
 test('keyboard focus rolls the label without changing the normal Taiga color', async ({
     page,
 }) => {
