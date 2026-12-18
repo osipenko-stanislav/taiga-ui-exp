@@ -1,4 +1,4 @@
-<div class="t-otus-navigation t-otus-navigation_configurable">
+<div>
     @if (configurable()) {
         <section
             aria-label="Настройки навигации"
@@ -71,6 +71,7 @@
         <a
             href="#navigation-content"
             class="t-otus-navigation__skip"
+            (click)="focusContent($event, content)"
         >
             К содержимому
         </a>
@@ -80,6 +81,7 @@
                     aria-label="Центральный университет"
                     href="#navigation-content"
                     class="t-otus-navigation__logo"
+                    (click)="focusContent($event, content)"
                 >
                     <span aria-hidden="true"></span>
                 </a>
@@ -276,6 +278,7 @@
                 />
             }
             <main
+                #content
                 id="navigation-content"
                 tabindex="-1"
                 class="t-otus-navigation__content"

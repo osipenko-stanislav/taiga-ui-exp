@@ -148,7 +148,7 @@ export const OTUS_PAGE_METADATA: Readonly<
                 title: 'Навигация OTUS',
                 href: './?path=/story/navigation-otus-experiment--playground',
             },
-            {title: 'Токены', href: './?path=/story/основы-цвета-токены--tokens'},
+            {title: 'Токены', href: './?path=/story/foundations-colors--tokens'},
         ],
     },
 };

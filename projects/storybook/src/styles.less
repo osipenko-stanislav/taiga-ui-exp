@@ -19,3 +19,12 @@ body {
     background: var(--tui-background-base);
     color: var(--tui-text-primary);
 }
+
+// Navigation headers span 100vw. Keep wide demo controls scrollable inside the canvas.
+.t-story:has(> tui-example-story header[tuiNavigationHeader]) {
+    padding: 0;
+}
+
+.t-story > tui-example-story:has(header[tuiNavigationHeader]) {
+    overflow-x: auto;
+}

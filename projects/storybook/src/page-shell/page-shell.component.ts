@@ -12,7 +12,7 @@ import {TuiButton} from '@taiga-ui/core';
 export class TuiPageShell {
     private readonly document = inject(DOCUMENT);
 
-    protected readonly copied = signal(false);
+    protected readonly copyStatus = signal('Копировать ссылку');
     public readonly title = input.required<string>();
     public readonly version = input('OTUS · эксперимент');
     public readonly description = input.required<string>();
@@ -20,14 +20,23 @@ export class TuiPageShell {
     public readonly related = input<ReadonlyArray<{title: string; href: string}>>([]);
 
     protected async copyLink(): Promise<void> {
-        const url = this.document.defaultView?.location.href;
+        const url = new URL(this.document.location.href);
+        const id = url.searchParams.get('id');
 
-        if (!url || !navigator.clipboard) {
-            return;
+        if (id) {
+            url.pathname = url.pathname.replace(/iframe[.]html$/, '');
+            url.searchParams.delete('id');
+            url.searchParams.delete('viewMode');
+            url.searchParams.set('path', '/story/' + id);
         }
 
-        await navigator.clipboard.writeText(url);
-        this.copied.set(true);
-        window.setTimeout(() => this.copied.set(false), 1800);
+        try {
+            await navigator.clipboard.writeText(url.href);
+            this.copyStatus.set('Ссылка скопирована');
+        } catch {
+            this.copyStatus.set('Не удалось скопировать');
+        }
+
+        window.setTimeout(() => this.copyStatus.set('Копировать ссылку'), 3000);
     }
 }

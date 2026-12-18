@@ -14,7 +14,7 @@
                     type="button"
                     (click)="copyLink()"
                 >
-                    {{ copied() ? 'Ссылка скопирована' : 'Копировать ссылку' }}
+                    {{ copyStatus() }}
                 </button>
                 @if (figmaUrl(); as url) {
                     <a

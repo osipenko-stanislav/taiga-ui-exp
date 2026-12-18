@@ -43,6 +43,7 @@
         >
             <input
                 tuiSelect
+                [attr.aria-label]="name()"
                 [ngModel]="value() ?? 'null'"
                 (ngModelChange)="onValueChange($event === 'null' ? null : $event)"
             />
@@ -58,6 +59,7 @@
                 <input
                     tuiSwitch
                     type="checkbox"
+                    [attr.aria-label]="name()"
                     [id]="name()"
                     [ngModel]="value()"
                     (ngModelChange)="onValueChange($event)"
@@ -68,6 +70,7 @@
                 <tui-textfield class="t-input">
                     <input
                         tuiInput
+                        [attr.aria-label]="name()"
                         [id]="name()"
                         [ngModel]="value() || ''"
                         (ngModelChange)="onValueChange($event)"
@@ -82,6 +85,7 @@
                 >
                     <input
                         tuiInputNumber
+                        [attr.aria-label]="name()"
                         [id]="name()"
                         [max]="numberItem?.max() ?? null"
                         [min]="numberItem?.min() ?? null"

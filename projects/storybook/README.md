@@ -9,7 +9,7 @@ OTUS icon resolution and `otus-core` button motion are library defaults. The Sto
 signal only to demonstrate `otus-brand`; applications can provide `TUI_BUTTON_MOTION` with their own signal to switch
 these modes. Colors, fonts, typography, tracking, stroke and motion styles live in the shared library sources.
 
-Documentation / Styles / Layout / Otus global dimensions documents the 38 Figma dimension primitives.
+The OTUS dimensions gallery documents the 38 Figma dimension primitives.
 `--otus-dimension-*` variables ship with the shared theme via `projects/styles/mixins/theme/otus-dimensions.less`.
 Values use exact rem conversions at a 16px root size; `--otus-dimension-1-5` is 1.5px and `--otus-dimension-infinite`
 preserves Figma's finite 100000px value. The shared theme maps radii, control heights and input padding through OTUS
@@ -18,7 +18,7 @@ pattern through `--otus-stroke-width`. Component references keep the existing `-
 Override primitives, semantic roles or TUI aliases where the theme aliases are declared (for example `:root` or a scoped
 theme boundary); CSS resolves inherited aliases at their declaration scope.
 
-Documentation / Styles / Typography / Control typography is a separate gallery of 35 live control text samples: buttons,
+The control typography page is a separate gallery of 35 live control text samples: buttons,
 field values and placeholders, labels, checkbox/radio/switch labels, badges, chips, segmented controls, links, tabs and
 data lists. The table reads the rendered font family, weight, size, line height and letter spacing directly from each
 sample. The Text styles gallery contains Heading, Body and UI tokens, plus CU Serif, CU Serif Italic, CU Serif Bold and CU Serif Condensed specimens for H1–H6 and Body L–XS. The gallery shows regular, italic, bold and condensed faces; specimens disable synthetic styles.
@@ -60,9 +60,9 @@ Button, Textfield and Checkbox expose controls for their supported inputs and st
 loading, checked and indeterminate states where applicable. Values in the Textfield and Checkbox controls initialize the
 reactive forms; changes made in the canvas remain interactive until the corresponding control is changed again.
 
-Overview / Catalog links to 201 pages with 918 interface previews. Navigation is read directly from the demo's
-`pages.ts`, `demo-routes.ts` and `app.routes.ts`. Sidebar sections match the website: Documentation / Styles and
-Customization, Components, Form, Layout, Navigation, Charts and Tools, including their original subgroups.
+The sidebar groups stories under Начало работы, Обзор системы, Основы, Компоненты, Паттерны and Эксперименты.
+The catalog (overview-catalog--all) links to the generated demo pages. Navigation is read directly from the demo's
+`pages.ts`, `demo-routes.ts` and `app.routes.ts`. The sidebar uses localized groups and keeps stable story IDs for links.
 
 Numbered examples load the original standalone components on demand. API Preview stories retain the demo's live
 controls, template references, state and component styles. Generated API components extract the complete API tab while
@@ -70,7 +70,7 @@ omitting documentation-only source imports. The generator adds explicit zero-arg
 for Angular JIT compatibility. Typography, Colors and Shadows also include the original visual galleries. Pages with no
 interface preview or no implemented route are omitted.
 
-Documentation / Styles / Tokens provides searchable color, gradient, typography, dimension, shadow, motion, CSS
+Основы provides searchable color, gradient, typography, dimension, shadow, motion, CSS
 variable, injection token and icon references. Values and samples follow Light/Dark mode. Tokens not defined in the
 current theme are marked. Icons are paginated in groups of 100. Button, Textfield and Checkbox retain their existing
 Controls stories inside the corresponding website groups; their story identifiers remain stable.
@@ -94,7 +94,8 @@ includes every version-scoped inline style import from the library.
 The preview uses `TuiRoot`, `provideTaiga`, zoneless change detection and HTTP providers as in the demo. The global LESS
 entry includes the repository theme, fonts and component styles. Angular's Webpack compiler leaves interpolated inline
 styles containing `TUI_VERSION` unprocessed, so those styles are compiled globally under the same `data-tui-version`
-scope. SVG assets come from `projects/icons/src`; Nx prepares them before serving or building.
+scope. Nx prepares OTUS SVGs in `projects/icons/src` before serving or building.
+Storybook serves country flags separately from `@taiga-ui/design-tokens/icons/flags`.
 
 ```sh
 npm run build:storybook

@@ -1,5 +1,6 @@
 import {NgTemplateOutlet} from '@angular/common';
 import {
+    afterNextRender,
     afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
@@ -58,22 +59,30 @@ export class TuiGallerySlider {
     });
 
     constructor() {
-        inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.progressFrame));
+        const destroyRef = inject(DestroyRef);
+
+        destroyRef.onDestroy(() => cancelAnimationFrame(this.progressFrame));
+        afterNextRender(() => {
+            const media = matchMedia('(prefers-reduced-motion: reduce)');
+            const syncMotion = (): void => this.reducedMotion.set(media.matches);
+
+            syncMotion();
+            media.addEventListener('change', syncMotion);
+            destroyRef.onDestroy(() => media.removeEventListener('change', syncMotion));
+        });
 
         afterRenderEffect({
             mixedReadWrite: () => {
                 const active = this.active();
                 const viewport = this.viewport()?.nativeElement;
                 const slide = this.slides()[active]?.nativeElement;
-                const reducedMotion = matchMedia(
-                    '(prefers-reduced-motion: reduce)',
-                ).matches;
-
-                this.reducedMotion.set(reducedMotion);
+                const reducedMotion = this.reducedMotion();
 
                 for (const {nativeElement} of this.videos()) {
                     if (
-                        (this.paused() || !slide?.contains(nativeElement)) &&
+                        (this.paused() ||
+                            (this.autoplay() && reducedMotion) ||
+                            !slide?.contains(nativeElement)) &&
                         !nativeElement.paused
                     ) {
                         nativeElement.pause();

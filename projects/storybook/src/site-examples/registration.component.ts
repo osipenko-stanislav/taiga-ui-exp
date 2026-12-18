@@ -41,14 +41,27 @@ export class TuiSiteRegistration {
         'Дизайн',
     ];
     protected readonly form = new FormGroup({
-        firstName: new FormControl('', Validators.required),
-        lastName: new FormControl('', Validators.required),
-        phone: new FormControl('', Validators.required),
+        firstName: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
+        lastName: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
+        phone: new FormControl('', [
+            Validators.required,
+            Validators.pattern(/^\+?(?:[ ()-]*\d){7,15}$/),
+        ]),
         email: new FormControl('', [Validators.required, Validators.email]),
         direction: new FormControl('', Validators.required),
         consent: new FormControl(false, Validators.requiredTrue),
         marketing: new FormControl(false),
     });
+
+    protected openRegistration(): void {
+        if (this.submitted()) {
+            this.form.reset();
+            this.attempted.set(false);
+            this.submitted.set(false);
+        }
+
+        this.open.set(true);
+    }
 
     protected addToCalendar(): void {
         window.open(

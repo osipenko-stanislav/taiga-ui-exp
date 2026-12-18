@@ -463,7 +463,7 @@ test('the catalog exposes the experiment group and the old manager URL remains u
 
     for (const id of ['playground', ...presetNames]) {
         expect(index.entries[`navigation-otus-experiment--${id}`]?.title).toBe(
-            'Navigation/Otus experiment',
+            'Эксперименты/Навигация/OTUS',
         );
     }
 

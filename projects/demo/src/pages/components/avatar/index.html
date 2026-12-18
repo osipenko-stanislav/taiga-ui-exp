@@ -24,10 +24,12 @@
                     src === '@otus.outline.star-01-lined' || src === 'MW' ? src : '@otus.outline.user-01-lined'
                 "
             >
-                <img
-                    alt=""
-                    [src]="src"
-                />
+                @if (src.startsWith('https://')) {
+                    <img
+                        alt=""
+                        [src]="src"
+                    />
+                }
             </div>
         </tui-doc-demo>
 

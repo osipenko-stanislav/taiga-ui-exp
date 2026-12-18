@@ -31,6 +31,10 @@ const config: StorybookConfig = {
     addons: ['@storybook/addon-docs'],
     framework: {name: '@storybook/angular', options: {}},
     staticDirs: [
+        {
+            from: '../../../node_modules/@taiga-ui/design-tokens/icons/flags',
+            to: '/assets/taiga-ui/icons/flags',
+        },
         {from: '../../icons/src', to: '/assets/taiga-ui/icons'},
         {from: '../../demo/src/assets', to: '/assets'},
         {from: '../src/site-examples/assets', to: '/assets/univer-site'},
@@ -48,7 +52,10 @@ const config: StorybookConfig = {
             type: 'asset/source',
         });
 
-        configuration.module.rules.push({resourceQuery: /otus-source/, type: 'asset/source'});
+        configuration.module.rules.push({
+            resourceQuery: /otus-source/,
+            type: 'asset/source',
+        });
 
         return configuration;
     },

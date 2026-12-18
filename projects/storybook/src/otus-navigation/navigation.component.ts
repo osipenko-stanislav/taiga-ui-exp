@@ -195,6 +195,12 @@ export class TuiOtusNavigationStory {
     public readonly showLanguage = model(true);
     public readonly sidebarExpanded = model(true);
 
+    protected focusContent(event: MouseEvent, content: HTMLElement): void {
+        event.preventDefault();
+        content.focus();
+        content.scrollIntoView({block: 'nearest'});
+    }
+
     protected selectSection(section: string): void {
         this.selected.set(section);
         this.opened.set(null);
