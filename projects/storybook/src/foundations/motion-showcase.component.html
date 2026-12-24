@@ -1,0 +1,81 @@
+<div class="t-motion-showcase">
+    <article>
+        <h2>Button</h2>
+        <button
+            tuiButton
+            type="button"
+        >
+            Hover me
+        </button>
+    </article>
+
+    <article>
+        <h2>Tabs</h2>
+        <tui-tabs
+            aria-label="Motion tabs"
+            [(activeItemIndex)]="activeTab"
+        >
+            <button
+                tuiTab
+                type="button"
+            >
+                Overview
+            </button>
+            <button
+                tuiTab
+                type="button"
+            >
+                Details
+            </button>
+            <button
+                tuiTab
+                type="button"
+            >
+                History
+            </button>
+        </tui-tabs>
+        <p aria-live="polite">Selected tab: {{ activeTab() + 1 }}</p>
+    </article>
+
+    <article>
+        <h2>Accordion</h2>
+        <tui-accordion>
+            <button [(tuiAccordion)]="accordionOpen">Expand content</button>
+            <tui-expand>
+                <p>Content follows the accordion state.</p>
+            </tui-expand>
+        </tui-accordion>
+    </article>
+
+    <article>
+        <h2>Dialog</h2>
+        <button
+            tuiButton
+            type="button"
+            (click)="dialogOpen.set(true)"
+        >
+            Open dialog
+        </button>
+        <ng-template
+            let-id="id"
+            [tuiDialogOptions]="{label: 'Motion dialog', size: 's'}"
+            [(tuiDialog)]="dialogOpen"
+        >
+            <h3 [id]="id">Motion dialog</h3>
+            <p>Open and close this dialog to compare the transition.</p>
+            <button
+                tuiButton
+                type="button"
+                (click)="dialogOpen.set(false)"
+            >
+                Close
+            </button>
+        </ng-template>
+    </article>
+
+    <article>
+        <h2>Copy</h2>
+        <p>Copy a value and observe the feedback state.</p>
+        <tui-copy>motion-token-value</tui-copy>
+    </article>
+</div>

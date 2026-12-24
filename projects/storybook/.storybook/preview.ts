@@ -9,16 +9,20 @@ import {
 } from '@storybook/angular';
 import {provideTaiga, TUI_BUTTON_MOTION} from '@taiga-ui/core';
 import {TUI_POPOUT_CONFIG} from '@taiga-ui/experimental';
-import {TUI_DEFAULT_LANGUAGE, tuiLanguageSwitcher} from '@taiga-ui/i18n';
-import {TUI_RUSSIAN_LANGUAGE} from '@taiga-ui/i18n/languages/russian';
+import {
+    TUI_DEFAULT_LANGUAGE,
+    TUI_ENGLISH_LANGUAGE,
+    TUI_LANGUAGE_STORAGE_KEY,
+    tuiLanguageSwitcher,
+} from '@taiga-ui/i18n';
 import {provideHighlightOptions} from 'ngx-highlightjs';
 
+import {OtusDocsContainer} from '../src/docs/otus-docs-container';
+import {OtusDocsPage} from '../src/docs/otus-docs-page';
 import {loadStorybookLanguage} from '../src/example/languages';
 import {STORYBOOK_ROUTES} from '../src/example/routes';
 import {TuiStorybookButtonMotion} from '../src/root/button-motion.service';
 import {TuiStorybookRoot} from '../src/root/root.component';
-import {OtusDocsContainer} from '../src/docs/otus-docs-container';
-import {OtusDocsPage} from '../src/docs/otus-docs-page';
 
 const preview: Preview = {
     decorators: [
@@ -32,7 +36,11 @@ const preview: Preview = {
                 }),
                 provideRouter(STORYBOOK_ROUTES, withDisabledInitialNavigation()),
                 provideTaiga({mode: 'light'}),
-                {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_RUSSIAN_LANGUAGE},
+                {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_ENGLISH_LANGUAGE},
+                {
+                    provide: TUI_LANGUAGE_STORAGE_KEY,
+                    useValue: 'storybookLanguage',
+                },
                 {
                     provide: TUI_BUTTON_MOTION,
                     useFactory: () => inject(TuiStorybookButtonMotion).mode,
@@ -47,7 +55,7 @@ const preview: Preview = {
         componentWrapperDecorator(TuiStorybookRoot, ({globals}) => ({
             theme: globals.theme,
             brand: globals.brand,
-            direction: globals.direction,
+            motion: globals.motion,
             breakpoint:
                 globals.viewport?.value === 'otus-mobile'
                     ? 'otus-mobile'
@@ -57,7 +65,7 @@ const preview: Preview = {
     initialGlobals: {
         theme: 'light',
         brand: 'otus-tech',
-        direction: 'otus-core',
+        motion: 'medium',
         viewport: {value: 'otus-desktop', isRotated: false},
     },
     globalTypes: {
@@ -75,14 +83,16 @@ const preview: Preview = {
                 dynamicTitle: true,
             },
         },
-        direction: {
-            description: 'Направление',
+        motion: {
+            description: 'Интенсивность анимации Otus',
             toolbar: {
-                title: 'Направление',
-                icon: 'compass',
+                title: 'Motion',
+                icon: 'play',
                 items: [
-                    {value: 'otus-core', title: 'otus-core'},
-                    {value: 'otus-brand', title: 'otus-brand'},
+                    {value: 'minimal', title: 'Minimal'},
+                    {value: 'medium', title: 'Medium'},
+                    {value: 'expressive', title: 'Expressive'},
+                    {value: 'none', title: 'Reduced'},
                 ],
                 dynamicTitle: true,
             },

@@ -7,7 +7,7 @@
     "sourceRoot": "projects/{projectName}",
     "targets": {
         "build": {
-            "dependsOn": ["generate-colors"],
+            "dependsOn": ["generate-colors", "generate-motion"],
             "executor": "nx:run-commands",
             "options": {
                 "command": "cd {projectRoot} && npx cpy ./* '!project.json' '../../dist/{projectName}'"
@@ -18,6 +18,12 @@
             "executor": "nx:run-commands",
             "options": {
                 "command": "node projects/styles/scripts/generate-otus-colors.mjs"
+            }
+        },
+        "generate-motion": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "node projects/styles/scripts/generate-otus-motion.mjs"
             }
         },
         "publish": {

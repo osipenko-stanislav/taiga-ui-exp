@@ -1,6 +1,7 @@
-import {type Meta, type StoryObj} from '@storybook/angular';
+import {type Meta, moduleMetadata, type StoryObj} from '@storybook/angular';
 
 import {TuiFoundationsStory} from './foundations.component';
+import {TuiMotionShowcase} from './motion-showcase.component';
 
 const meta = {
     id: 'foundations-motion',
@@ -14,3 +15,10 @@ const meta = {
 export default meta;
 
 export const Tokens: StoryObj<TuiFoundationsStory> = {name: 'Motion'};
+
+export const Components: StoryObj<TuiFoundationsStory> = {
+    name: 'Components',
+    decorators: [moduleMetadata({imports: [TuiMotionShowcase]})],
+    render: () => ({template: '<tui-motion-showcase />'}),
+    parameters: {controls: {disable: true}},
+};

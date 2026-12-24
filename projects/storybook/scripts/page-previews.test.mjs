@@ -7,10 +7,10 @@ import {pagePreviews, previewSource} from './page-previews.mjs';
 
 test('typography gallery includes named typeface tabs without template wrappers', () => {
     const template =
-        '<tui-doc-page>@for (tab of tabs; track tab) {<ng-template [pageTab]="tab"><p>Graphik</p></ng-template>}<ng-template pageTab="CU Serif"><p>CU Serif</p></ng-template></tui-doc-page>';
+        '<tui-doc-page>@for (tab of tabs; track tab) {<ng-template [pageTab]="tab"><p>Medeo</p></ng-template>}<ng-template pageTab="CU Serif"><p>CU Serif</p></ng-template></tui-doc-page>';
     const [gallery] = pagePreviews(template, {directory: '/demo/typography', route: '/typography'});
 
-    assert.ok(gallery.template.includes('<p>Graphik</p>'));
+    assert.ok(gallery.template.includes('<p>Medeo</p>'));
     assert.ok(gallery.template.includes('<p>CU Serif</p>'));
     assert.ok(!gallery.template.includes('ng-template'));
 });
@@ -45,6 +45,7 @@ test('embedded API demos disable sticky chrome and retain native controls in flo
     const template =
         '<tui-doc-page><ng-template pageTab><tui-doc-demo [control]="control"><button>Run</button></tui-doc-demo><table tuiDocAPI><tr></tr></table></ng-template></tui-doc-page>';
     const [preview] = pagePreviews(template, {directory: '/demo/button', route: '/button'});
+
     assert.ok(preview.template.includes('embedded="true"'));
     assert.ok(preview.template.includes('sticky="false"'));
     assert.ok(preview.template.includes('[control]="control"'));

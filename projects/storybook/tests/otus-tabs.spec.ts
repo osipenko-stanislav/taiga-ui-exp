@@ -47,7 +47,9 @@ for (const direction of ['otus-core', 'otus-brand']) {
     test(`OTUS tabs reuse ${direction} motion without changing their geometry`, async ({
         page,
     }) => {
-        await page.goto(`${preview}&globals=direction:${direction}`);
+        await page.goto(
+            `${preview}&globals=motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
+        );
         const tabs = page.locator('tui-tabs[tuiOtusTabs]').first();
         const active = tabs.locator('button').first();
         const inactive = tabs.locator('button').nth(1);
@@ -92,23 +94,6 @@ for (const direction of ['otus-core', 'otus-brand']) {
         await expect(baseline).toHaveClass(/_underline/);
     });
 }
-
-test('switching direction updates existing tabs and preserves their selection', async ({
-    page,
-}) => {
-    await page.goto(`/?path=/story/${story}&globals=direction:otus-core`);
-    const frame = page.frameLocator('#storybook-preview-iframe');
-    const tab = frame.locator('tui-tabs[aria-label="Разделы программы"] button').nth(1);
-
-    await tab.click();
-    await tab.evaluate((element) => element.setAttribute('data-test-original', 'true'));
-    await page.getByRole('button', {name: 'otus-core', exact: true}).click();
-    await page.getByRole('button', {name: 'otus-brand', exact: true}).click();
-    await expect(tab).toHaveAttribute('data-button-motion', 'otus-brand');
-    await expect(tab).toHaveAttribute('data-test-original', 'true');
-    await expect(tab).toHaveClass(/_active/);
-    await expect(tab.locator('.t-motion-letter').first()).toBeAttached();
-});
 
 for (const theme of ['light', 'dark']) {
     test(`active tabs follow existing school aliases in ${theme}`, async ({page}) => {
@@ -208,7 +193,9 @@ for (const theme of ['light', 'dark']) {
         test(`Primary and Accent preserve selection in ${theme} ${direction}`, async ({
             page,
         }) => {
-            await page.goto(`${preview}&globals=theme:${theme};direction:${direction}`);
+            await page.goto(
+                `${preview}&globals=theme:${theme};motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
+            );
             const tabs = page.locator('tui-tabs[aria-label="Разделы программы"]');
             const selected = tabs.locator('button').nth(1);
             const appearance = page
@@ -279,7 +266,7 @@ for (const width of [390, 1200]) {
         page,
     }) => {
         await page.setViewportSize({width, height: 900});
-        await page.goto(`${preview}&globals=theme:dark;direction:otus-brand`);
+        await page.goto(`${preview}&globals=theme:dark;motion:expressive`);
         const group = page.locator('[tuiButtonGroup]');
         const tabs = group.locator('tui-tabs');
         const first = tabs.locator('button').first();
@@ -427,7 +414,7 @@ for (const label of ['Разделы программы', 'Направлени�
 
 test('reduced motion keeps labels readable without animated movement', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'});
-    await page.goto(`${preview}&globals=direction:otus-brand`);
+    await page.goto(`${preview}&globals=motion:expressive`);
     const active = page.locator('tui-tabs[tuiOtusTabs] button').first();
 
     await active.hover();

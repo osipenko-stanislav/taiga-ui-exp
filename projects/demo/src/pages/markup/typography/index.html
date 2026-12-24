@@ -29,8 +29,8 @@
                         </div>
                     </div>
                     <p class="t-description">
-                        В обоих образцах Graphik 400, размер 16 px и одинаковый текст. Отличается только высота строки:
-                        24 px у Body и 20 px у UI. Три строки занимают 72 и 60 px соответственно.
+                        В обоих образцах Medeo 400, размер 16 px и одинаковый текст. Отличается только высота строки: 24
+                        px у Body и 20 px у UI. Три строки занимают 72 и 60 px соответственно.
                     </p>
                 }
                 <div
@@ -109,9 +109,9 @@
                 <div
                     class="t-typeface-samples"
                     [style.font-family]="typeface.family"
+                    [style.font-stretch]="typeface.stretch"
                     [style.font-style]="typeface.style"
                     [style.font-weight]="typeface.weight"
-                    [style.font-stretch]="typeface.stretch"
                 >
                     <h3 class="t-typeface-label">Заголовки</h3>
                     @for (font of groups.Headings; track font) {

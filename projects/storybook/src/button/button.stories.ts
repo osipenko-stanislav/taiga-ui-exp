@@ -11,7 +11,7 @@ const meta = {
         docs: {
             description: {
                 component:
-                    'Кнопки: Graphik Medium, вес 500. XS и S: 14/20 px; M и L: 16/24 px. Заголовки: 600. Наборный текст: 400.',
+                    'Кнопки: Medeo Medium, вес 500. XS и S: 14/20 px; M и L: 16/24 px. Заголовки: 600. Наборный текст: 400.',
             },
         },
     },

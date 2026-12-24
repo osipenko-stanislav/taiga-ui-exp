@@ -108,7 +108,7 @@ test('semantic typography preserves fonts, scale and scoped overrides', async ({
                 .getPropertyValue('--otus-typography-family-text')
                 .trim(),
         ),
-    ).toContain('Graphik');
+    ).toContain('Medeo');
 
     await scope.evaluate((element) => {
         element.style.setProperty('--tui-typography-family-text', 'serif');
@@ -125,7 +125,9 @@ for (const mode of ['otus-core', 'otus-brand']) {
     test(`dimension primitives match Figma and ship in the ${mode} theme`, async ({
         page,
     }) => {
-        await page.goto(`${story}&globals=direction:${mode}`);
+        await page.goto(
+            `${story}&globals=motion:${mode === 'otus-brand' ? 'expressive' : 'medium'}`,
+        );
         await expect(page.locator('otus-dimensions tbody tr')).toHaveCount(values.length);
         const actual = await page.locator('tui-root').evaluate((root, pixels) => {
             const styles = getComputedStyle(root);
@@ -195,7 +197,7 @@ for (const mode of ['otus-core', 'otus-brand']) {
         };
 
         await page.goto(
-            `/iframe.html?id=documentation-styles-control-typography--gallery&viewMode=story&globals=direction:${mode}`,
+            `/iframe.html?id=documentation-styles-control-typography--gallery&viewMode=story&globals=motion:${mode === 'otus-brand' ? 'expressive' : 'medium'}`,
         );
         const button = page.locator('button[tuiButton][data-size="m"]').first();
 

@@ -7,7 +7,9 @@ for (const theme of ['light', 'dark']) {
         test(`medium cards retain native padding in ${theme}, ${direction}`, async ({
             page,
         }) => {
-            await page.goto(`${medium}&globals=theme:${theme};direction:${direction}`);
+            await page.goto(
+                `${medium}&globals=theme:${theme};motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
+            );
             const cards = page.locator('[tuiCardMedium]');
 
             await expect(cards).toHaveCount(3);

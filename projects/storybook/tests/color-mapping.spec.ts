@@ -10,7 +10,7 @@ const story =
 test('draft mapping compares schools and follows Storybook theme and school', async ({
     page,
 }) => {
-    await page.goto(`${story}&globals=theme:light;brand:otus-tech;direction:otus-brand`);
+    await page.goto(`${story}&globals=theme:light;brand:otus-tech;motion:expressive`);
     await expect(page.locator('.t-mapping-table tbody tr')).toHaveCount(
         OTUS_COLOR_MAPPING.mappings.length,
     );

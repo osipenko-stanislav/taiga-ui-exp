@@ -1,0 +1,125 @@
+// Adapters intentionally target public Taiga selectors and host elements only.
+// Component internals remain owned by Taiga and can change on library updates.
+
+[data-otus-motion] {
+    [tuiTab],
+    tui-segmented > a,
+    tui-segmented > button,
+    tui-segmented > label,
+    [tuiCheckbox],
+    [tuiRadio],
+    [tuiSwitch],
+    [tuiAccordion],
+    [tuiToast],
+    tui-file,
+    [tuiFile] {
+        transition-duration: var(--otus-motion-duration-active);
+        transition-timing-function: var(--otus-motion-curve-active);
+    }
+
+    tui-tabs::before,
+    tui-segmented::before {
+        transition-duration: var(--otus-motion-duration-active);
+        transition-timing-function: var(--otus-motion-curve-active);
+    }
+
+    tui-tabs::before {
+        transition-property: inline-size, inset-inline-start, block-size, inset-block-start;
+    }
+
+    tui-segmented::before {
+        transition-property: inset, inline-size;
+    }
+
+    [tuiCheckbox]::before,
+    [tuiRadio]::before,
+    [tuiSwitch]::before,
+    [tuiSwitch]::after {
+        transition-duration: var(--otus-motion-duration-active);
+        transition-timing-function: var(--otus-motion-curve-active);
+    }
+
+    [tuiProgressBar]::-webkit-progress-value {
+        transition-duration: var(--otus-motion-duration-active);
+        transition-timing-function: var(--otus-motion-curve-active);
+    }
+
+    [tuiProgressBar]::-moz-progress-bar {
+        transition-duration: var(--otus-motion-duration-active);
+        transition-timing-function: var(--otus-motion-curve-active);
+    }
+
+    [tuiToast],
+    tui-file,
+    [tuiFile] {
+        transition-property: background-color, border-color, color, opacity, transform;
+    }
+
+    [tuiAccordion] {
+        transition-property: background-color, color, box-shadow, opacity, transform;
+    }
+}
+
+[data-otus-motion='expressive'] {
+    [tuiAccordion],
+    [tuiToast],
+    tui-file,
+    [tuiFile] {
+        transition-timing-function: var(--otus-motion-curve-expressive);
+    }
+}
+
+// Minimal is a feedback profile. It does not animate geometry or content movement.
+[data-otus-motion='minimal'] {
+    [tuiTab],
+    tui-segmented > a,
+    tui-segmented > button,
+    tui-segmented > label,
+    [tuiAccordion],
+    tui-file,
+    [tuiFile] {
+        transition-property: background-color, border-color, box-shadow, color, opacity;
+    }
+
+    tui-tabs::before,
+    tui-segmented::before,
+    [tuiCheckbox]::before,
+    [tuiRadio]::before,
+    [tuiSwitch]::before,
+    [tuiSwitch]::after,
+    [tuiProgressBar]::-webkit-progress-value,
+    [tuiProgressBar]::-moz-progress-bar {
+        transition: none;
+    }
+
+    .t-motion-hover > .t-motion-backdrop {
+        inset: 0 !important;
+    }
+
+    .t-motion-button {
+        transition-property: color, opacity, border-color;
+
+        > .t-motion-backdrop {
+            transition-property: background-color, box-shadow !important;
+        }
+    }
+}
+
+// `none` is a real off state. It must not leave a zero-duration animation behind.
+[data-otus-motion='none'],
+[data-otus-motion='none'] *,
+[data-otus-motion='none'] *::before,
+[data-otus-motion='none'] *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-otus-motion],
+    [data-otus-motion] *,
+    [data-otus-motion] *::before,
+    [data-otus-motion] *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

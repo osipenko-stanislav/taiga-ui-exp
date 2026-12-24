@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-test('all button sizes use Graphik Medium while body and headings keep their weights', async ({
+test('all button sizes use Medeo Medium while body and headings keep their weights', async ({
     page,
 }) => {
     await page.goto(
@@ -26,7 +26,7 @@ test('all button sizes use Graphik Medium while body and headings keep their wei
         await page.evaluate(() =>
             Array.from(document.fonts).some(
                 (font) =>
-                    font.family === 'Graphik' &&
+                    font.family === 'Medeo' &&
                     font.weight === '500' &&
                     font.status === 'loaded',
             ),
@@ -49,7 +49,7 @@ test('Control Typography has live samples and reports their actual styles', asyn
 
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(
-        '/iframe.html?id=documentation-styles-control-typography--gallery&viewMode=story&globals=brand:otus-nature;direction:otus-brand',
+        '/iframe.html?id=documentation-styles-control-typography--gallery&viewMode=story&globals=brand:otus-nature;motion:expressive',
     );
     await expect(
         page.getByRole('heading', {name: 'Типографика контролов'}),
@@ -61,7 +61,7 @@ test('Control Typography has live samples and reports their actual styles', asyn
     for (const row of await rows.all()) {
         await expect(row.locator('.t-weight')).toHaveText(/^[1-9]00$/);
         await expect(row.locator('.t-size')).toHaveText(/px$/);
-        await expect(row.locator('.t-family')).toContainText('Graphik');
+        await expect(row.locator('.t-family')).toContainText('Medeo');
     }
 
     for (const size of ['xs', 's', 'm', 'l']) {

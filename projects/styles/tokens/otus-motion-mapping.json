@@ -1,0 +1,46 @@
+{
+    "schemaVersion": 1,
+    "source": "@taiga-ui/design-tokens/palette/animation.css",
+    "levels": {
+        "minimal": {
+            "duration": "--tui-duration-fastest",
+            "curve": "--tui-curve-productive-standard",
+            "distance": "0.125rem",
+            "stagger": "0ms"
+        },
+        "medium": {
+            "duration": "--tui-duration",
+            "curve": "--tui-curve-productive-entrance",
+            "curveExit": "--tui-curve-productive-exit",
+            "distance": "0.375rem",
+            "stagger": "0ms"
+        },
+        "expressive": {
+            "duration": "--tui-duration-slow",
+            "curve": "--tui-curve-expressive-entrance",
+            "curveExit": "--tui-curve-expressive-exit",
+            "distance": "0.75rem",
+            "stagger": "40ms"
+        },
+        "none": {
+            "duration": "0ms",
+            "curve": "linear",
+            "curveExit": "linear",
+            "distance": "0",
+            "stagger": "0ms"
+        }
+    },
+    "aliases": {
+        "feedback": "--otus-motion-curve-feedback",
+        "enter": "--otus-motion-curve-enter-active",
+        "exit": "--otus-motion-curve-exit-active",
+        "activeDuration": "--otus-motion-duration-active",
+        "activeDistance": "--otus-motion-distance-active",
+        "activeStagger": "--otus-motion-stagger-active"
+    },
+    "policy": {
+        "defaultLevel": "minimal",
+        "expressiveFeatures": ["text-roll", "morph", "spring", "stagger"],
+        "reducedMotionLevel": "none"
+    }
+}

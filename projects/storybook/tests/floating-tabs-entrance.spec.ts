@@ -9,7 +9,7 @@ for (const width of [390, 1200]) {
     }) => {
         await page.setViewportSize({width, height: 900});
         await page.goto(
-            `${preview}&globals=theme:dark;brand:otus-design;direction:otus-brand`,
+            `${preview}&globals=theme:dark;brand:otus-design;motion:expressive`,
         );
         const group = page.locator('.t-floating-group');
         const tabs = group.locator('tui-tabs');
@@ -161,7 +161,7 @@ test('the light-theme entrance keeps its native surface and shadow for two real 
     page,
 }) => {
     await page.goto(
-        '/?path=/story/navigation-tabs-otus-experimental--playground&globals=brand:otus-university;direction:otus-brand',
+        '/?path=/story/navigation-tabs-otus-experimental--playground&globals=brand:otus-university;motion:expressive',
     );
     const frame = page.frameLocator('#storybook-preview-iframe');
     const group = frame.locator('.t-floating-group');

@@ -47,17 +47,17 @@ export default class Page {
         Headings: {
             title: 'Заголовки',
             description:
-                'Graphik Semibold 600. Плотность букв настроена по размеру заголовка.',
+                'Medeo Semibold 600. Плотность букв настроена по размеру заголовка.',
         },
         Body: {
             title: 'Наборный текст · Regular content',
             description:
-                'Graphik Regular 400. Более свободный интерлиньяж для абзацев и длинного текста.',
+                'Medeo Regular 400. Более свободный интерлиньяж для абзацев и длинного текста.',
         },
         UI: {
             title: 'UI-текст · Reduced line height',
             description:
-                'Graphik Regular 400. Тот же размер шрифта, но более компактный интерлиньяж для интерфейса.',
+                'Medeo Regular 400. Тот же размер шрифта, но более компактный интерлиньяж для интерфейса.',
         },
     };
 

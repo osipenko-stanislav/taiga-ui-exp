@@ -5,7 +5,7 @@ for (const mode of ['otus-core', 'otus-brand']) {
         page,
     }) => {
         await page.goto(
-            `/iframe.html?id=components-accordion--api-preview&viewMode=story&globals=direction:${mode}`,
+            `/iframe.html?id=components-accordion--api-preview&viewMode=story&globals=motion:${mode === 'otus-brand' ? 'expressive' : 'medium'}`,
         );
         const rows = page.locator('tui-doc-demo tui-accordion > button[tuiAccordion]');
 
@@ -34,3 +34,16 @@ for (const mode of ['otus-core', 'otus-brand']) {
         }
     });
 }
+
+test('accordion opens and closes without motion in Reduced', async ({page}) => {
+    await page.goto(
+        '/iframe.html?id=components-accordion--api-preview&viewMode=story&globals=motion:none',
+    );
+    const row = page.locator('tui-doc-demo tui-accordion > button[tuiAccordion]').first();
+
+    await expect(row).toBeVisible();
+    await row.click();
+    await expect(row).toHaveAttribute('aria-expanded', 'true');
+    await row.click();
+    await expect(row).toHaveAttribute('aria-expanded', 'false');
+});

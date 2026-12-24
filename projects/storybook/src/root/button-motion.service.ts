@@ -1,12 +1,22 @@
 import {Injectable, signal} from '@angular/core';
 
+import {type OtusMotionLevel} from './motion-level';
+
 @Injectable({providedIn: 'root'})
 export class TuiStorybookButtonMotion {
-    private readonly direction = signal<'otus-brand' | 'otus-core'>('otus-core');
+    private readonly motionMode = signal<'none' | 'otus-brand' | 'otus-core'>(
+        'otus-core',
+    );
 
-    public readonly mode = this.direction.asReadonly();
+    public readonly mode = this.motionMode.asReadonly();
 
-    public setMode(mode: 'otus-brand' | 'otus-core'): void {
-        this.direction.set(mode);
+    public setLevel(level: OtusMotionLevel): void {
+        if (level === 'none') {
+            this.motionMode.set('none');
+
+            return;
+        }
+
+        this.motionMode.set(level === 'expressive' ? 'otus-brand' : 'otus-core');
     }
 }

@@ -49,9 +49,7 @@ test('examples and built-in controls load only the OTUS icon sets', async ({page
         'components-textfield--filled',
         'components-modals-dialog--example-1',
     ]) {
-        await page.goto(
-            `/iframe.html?id=${id}&viewMode=story&globals=direction:otus-brand`,
-        );
+        await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=motion:expressive`);
         await expect(page.locator('tui-root main > :first-child')).toBeAttached();
         await expect(page.locator('.sb-errordisplay')).not.toBeVisible();
 

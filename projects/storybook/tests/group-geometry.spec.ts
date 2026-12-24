@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test';
 for (const direction of ['otus-core', 'otus-brand']) {
     test(`collapsed group keeps its outline on hover in ${direction}`, async ({page}) => {
         await page.goto(
-            `/iframe.html?id=layout-group--example-2&viewMode=story&globals=direction:${direction}`,
+            `/iframe.html?id=layout-group--example-2&viewMode=story&globals=motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
         );
         const buttons = page.locator('[tuiGroup] > button');
 

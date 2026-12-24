@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 
 import {expect, test} from '@playwright/test';
 
-test('CU Serif keeps normal spacing when its container inherits Graphik tracking', async ({
+test('CU Serif keeps normal spacing when its container inherits Medeo tracking', async ({
     page,
 }) => {
     const styles = execFileSync(
@@ -19,12 +19,12 @@ test('CU Serif keeps normal spacing when its container inherits Graphik tracking
     await page.setContent(`
         <style>
             :root {
-                --tui-typography-heading-h4: 600 28px / 32px Graphik;
+                --tui-typography-heading-h4: 600 28px / 32px Medeo;
                 --t-typeface-font: 400 20px / 24px 'CU Serif';
             }
             ${styles}
         </style>
-        <h2>Graphik</h2>
+        <h2>Medeo</h2>
         <div class="t-typeface-samples" style="letter-spacing: -1.25px">
             <p class="t-typeface-heading">CU Serif heading</p>
             <p class="t-typeface-body">CU Serif body</p>
@@ -39,18 +39,40 @@ test('CU Serif keeps normal spacing when its container inherits Graphik tracking
     await expect(page.locator('.t-typeface-body')).toHaveCSS('letter-spacing', 'normal');
 });
 
-test('CU Serif typefaces load real faces for headings and body text', async ({
-    page,
-}) => {
+test('CU Serif typefaces load real faces for headings and body text', async ({page}) => {
     await page.goto(
         '/iframe.html?id=documentation-styles-typography--gallery&viewMode=story',
     );
 
     for (const {name, family, style, weight, stretch} of [
-        {name: 'CU Serif', family: 'CU Serif', style: 'normal', weight: '400', stretch: 'normal'},
-        {name: 'CU Serif Italic', family: 'CU Serif', style: 'italic', weight: '400', stretch: 'normal'},
-        {name: 'CU Serif Bold', family: 'CU Serif', style: 'normal', weight: '700', stretch: 'normal'},
-        {name: 'CU Serif Condensed', family: 'CU Serif', style: 'normal', weight: '400', stretch: 'condensed'},
+        {
+            name: 'CU Serif',
+            family: 'CU Serif',
+            style: 'normal',
+            weight: '400',
+            stretch: 'normal',
+        },
+        {
+            name: 'CU Serif Italic',
+            family: 'CU Serif',
+            style: 'italic',
+            weight: '400',
+            stretch: 'normal',
+        },
+        {
+            name: 'CU Serif Bold',
+            family: 'CU Serif',
+            style: 'normal',
+            weight: '700',
+            stretch: 'normal',
+        },
+        {
+            name: 'CU Serif Condensed',
+            family: 'CU Serif',
+            style: 'normal',
+            weight: '400',
+            stretch: 'condensed',
+        },
     ]) {
         const section = page.getByRole('region', {name, exact: true});
         const headings = section.locator('.t-typeface-heading');
@@ -70,9 +92,11 @@ test('CU Serif typefaces load real faces for headings and body text', async ({
             await expect(sample).toHaveCSS('letter-spacing', 'normal');
             const loaded = await sample.evaluate(async (element) => {
                 const {fontStyle, fontFamily, fontWeight} = getComputedStyle(element);
-                const stretch = getComputedStyle(element).fontStretch === '75%'
-                    ? 'condensed'
-                    : 'normal';
+                const stretch =
+                    getComputedStyle(element).fontStretch === '75%'
+                        ? 'condensed'
+                        : 'normal';
+
                 const faces = await document.fonts.load(
                     `${fontStyle} ${fontWeight} ${stretch} 16px ${fontFamily}`,
                     'Образование',
@@ -80,7 +104,9 @@ test('CU Serif typefaces load real faces for headings and body text', async ({
 
                 return (
                     faces.length > 0 &&
-                    faces.every((face) => face.status === 'loaded' && face.stretch === stretch)
+                    faces.every(
+                        (face) => face.status === 'loaded' && face.stretch === stretch,
+                    )
                 );
             });
 

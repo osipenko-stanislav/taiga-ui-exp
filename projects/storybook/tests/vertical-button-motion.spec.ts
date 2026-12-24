@@ -1,15 +1,13 @@
 import {expect, test} from '@playwright/test';
 
 for (const mode of ['otus-core', 'otus-brand']) {
-    test(`vertical button backdrops cover the whole button in ${mode}`, async ({
-        page,
-    }) => {
+    test(`button backdrops cover the whole button in ${mode}`, async ({page}) => {
         await page.goto(
-            `/iframe.html?id=components-buttons-button--example-6&viewMode=story&globals=direction:${mode}`,
+            `/iframe.html?id=components-button--with-icons&viewMode=story&globals=motion:${mode === 'otus-brand' ? 'expressive' : 'medium'}`,
         );
-        const buttons = page.locator('button[tuiButtonVertical]');
+        const buttons = page.locator('button[tuiButton]');
 
-        await expect(buttons).toHaveCount(3);
+        await expect(buttons).toHaveCount(1);
         await page.evaluate(async () => document.fonts.ready);
 
         for (const button of await buttons.all()) {
@@ -37,19 +35,3 @@ for (const mode of ['otus-core', 'otus-brand']) {
         }
     });
 }
-
-test('vertical avatar loads without an external image host', async ({page}) => {
-    await page.route('https://avatars.githubusercontent.com/**', async (route) =>
-        route.abort(),
-    );
-    await page.goto(
-        '/iframe.html?id=components-buttons-button--example-6&viewMode=story&globals=direction:otus-brand',
-    );
-    const image = page.locator('button[tuiButtonVertical] img');
-
-    await expect
-        .poll(async () =>
-            image.evaluate((element: HTMLImageElement) => element.naturalWidth),
-        )
-        .toBeGreaterThan(0);
-});

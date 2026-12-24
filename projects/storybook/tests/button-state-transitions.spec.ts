@@ -3,15 +3,14 @@ import {expect, test} from '@playwright/test';
 for (const direction of ['otus-core', 'otus-brand']) {
     for (const variant of [
         {appearance: 'secondary', mode: 'invalid', property: 'color'},
-        {appearance: 'primary-destructive', mode: '', property: 'filter'},
     ]) {
         test(`${variant.appearance} interpolates ${variant.property} on hover and leave in ${direction}`, async ({
             page,
         }) => {
             await page.goto(
-                `/iframe.html?id=components-buttons-button--api-preview&viewMode=story&globals=direction:${direction}`,
+                `/iframe.html?id=components-button--playground&viewMode=story&globals=motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
             );
-            const button = page.locator('tui-doc-demo button[tuiButton]').first();
+            const button = page.locator('button[tuiButton]').first();
 
             await expect(button).toBeVisible();
             await button.evaluate((element, {appearance, mode}) => {

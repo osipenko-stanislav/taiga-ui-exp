@@ -13,6 +13,7 @@ import {TUI_DARK_MODE, TuiRoot} from '@taiga-ui/core';
 import {CustomHost} from '../../../demo/src/pages/customization/portals/examples/1/portal';
 import {TuiColorMappingEditor} from '../color-mapping/color-mapping-editor.service';
 import {TuiStorybookButtonMotion} from './button-motion.service';
+import {type OtusMotionLevel} from './motion-level';
 
 @Component({
     selector: 'tui-storybook-root',
@@ -33,9 +34,11 @@ export class TuiStorybookRoot {
         this.darkMode.set(this.theme() === 'dark'),
     );
 
-    protected readonly syncButtonMotion = effect(() =>
-        this.buttonMotion.setMode(this.direction()),
-    );
+    protected readonly syncButtonMotion = effect(() => {
+        const level = this.motion();
+
+        this.buttonMotion.setLevel(level ?? 'medium');
+    });
 
     protected readonly syncColorDraft = afterRenderEffect(() => {
         const changes = this.colorEditor.previewEnabled()
@@ -75,6 +78,6 @@ export class TuiStorybookRoot {
         'otus-design' | 'otus-nature' | 'otus-tech' | 'otus-university'
     >('otus-tech');
 
-    public readonly direction = input<'otus-brand' | 'otus-core'>('otus-core');
+    public readonly motion = input<OtusMotionLevel | null>(null);
     public readonly breakpoint = input<'otus-desktop' | 'otus-mobile'>('otus-desktop');
 }

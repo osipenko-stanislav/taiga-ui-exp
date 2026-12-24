@@ -2,7 +2,7 @@ import {expect, test} from '@playwright/test';
 
 test.beforeEach(async ({page}) => {
     await page.goto(
-        '/iframe.html?id=documentation-styles-control-typography--gallery&viewMode=story&globals=direction:otus-brand',
+        '/iframe.html?id=documentation-styles-control-typography--gallery&viewMode=story&globals=motion:expressive',
     );
     await expect(
         page.getByRole('heading', {name: 'Типографика контролов'}),

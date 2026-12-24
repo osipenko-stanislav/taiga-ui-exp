@@ -9,7 +9,7 @@ for (const theme of ['light', 'dark'] as const) {
         for (const school of OTUS_COLOR_MAPPING.schoolAssignments) {
             for (const direction of ['otus-core', 'otus-brand']) {
                 await page.goto(
-                    `/iframe.html?id=components-buttons-button--example-2&viewMode=story&globals=theme:${theme};brand:${school.id};direction:${direction}`,
+                    `/iframe.html?id=components-buttons-button--example-2&viewMode=story&globals=theme:${theme};brand:${school.id};motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
                 );
                 const button = page
                     .locator('button[tuiButton][data-appearance="accent"]')

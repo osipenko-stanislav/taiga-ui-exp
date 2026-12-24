@@ -50,7 +50,7 @@ test('Stroke changes the rendered contour width in the Parameters example', asyn
     page,
 }) => {
     await page.goto(
-        '/iframe.html?id=components-icon--example-2&viewMode=story&globals=direction:otus-brand',
+        '/iframe.html?id=components-icon--example-2&viewMode=story&globals=motion:expressive',
     );
     const control = page.locator('input[tuiInputSlider]').nth(2);
     const icon = page.locator('tui-icon[style*="--tui-stroke-width"]');

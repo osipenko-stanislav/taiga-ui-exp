@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test';
 
 const preview =
-    '/iframe.html?id=navigation-otus-experiment--student&viewMode=story&globals=brand:otus-university;direction:otus-brand';
+    '/iframe.html?id=navigation-otus-experiment--student&viewMode=story&globals=brand:otus-university;motion:expressive';
 
 test.use({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
 

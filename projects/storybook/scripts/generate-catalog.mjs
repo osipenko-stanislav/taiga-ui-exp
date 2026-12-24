@@ -7,9 +7,10 @@ import {storyNameFromExport, toId} from 'storybook/internal/csf';
 import ts from 'typescript';
 
 import {generateOtusColors} from '../../styles/scripts/generate-otus-colors.mjs';
+import {generateOtusMotion} from '../../styles/scripts/generate-otus-motion.mjs';
+import {pageMetadata} from './catalog-metadata.mjs';
 import {readNavigation} from './catalog-navigation.mjs';
 import {pagePreviews, previewSource} from './page-previews.mjs';
-import {pageMetadata} from './catalog-metadata.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const storyRoot = path.join(root, 'projects/storybook/src');
@@ -17,6 +18,7 @@ const generatedRoot = path.join(storyRoot, 'generated');
 const pagesRoot = path.join(root, 'projects/demo/src/pages');
 const generatedFiles = new Set();
 const otusColorMapping = await generateOtusColors(root);
+const otusMotionMapping = await generateOtusMotion(root);
 const quote = (value) => JSON.stringify(value);
 const stylePageTitles = new Map([
     ['/breakpoints', ['Основы', 'Сетка/Брейкпоинты']],
@@ -277,6 +279,13 @@ const tokenSources = [
 const tokens = new Set();
 const dimensions = [];
 
+for (const token of Object.values(otusMotionMapping.aliases)) {
+    tokens.add(token);
+}
+
+tokens.add('--otus-button-bg');
+tokens.add('--otus-text-roll');
+
 for (const filename of tokenSources) {
     const source = await readFile(filename, 'utf8');
 
@@ -354,6 +363,8 @@ await writeGenerated(
 export const CATALOG = ${JSON.stringify(catalog, null, 4)} as const;
 
 export const OTUS_COLOR_MAPPING = ${JSON.stringify(otusColorMapping, null, 4)} as const;
+
+export const OTUS_MOTION_MAPPING = ${JSON.stringify(otusMotionMapping, null, 4)} as const;
 
 export const OTUS_DIMENSION_TOKENS = ${JSON.stringify(
         dimensions.sort((a, b) => a.px - b.px),

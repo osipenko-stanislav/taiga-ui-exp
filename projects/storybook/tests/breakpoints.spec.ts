@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test';
 test('OTUS presets resize the iframe independently of Brand mode', async ({page}) => {
     await page.setViewportSize({width: 1800, height: 1100});
     await page.goto(
-        '/?path=/story/components-buttons-button--api-preview&globals=direction:otus-brand',
+        '/?path=/story/components-buttons-button--api-preview&globals=motion:expressive',
     );
     const preview = page.frameLocator('#storybook-preview-iframe');
     const root = preview.locator('tui-root');
@@ -15,7 +15,7 @@ test('OTUS presets resize the iframe independently of Brand mode', async ({page}
         await expect(page.getByText('otus-tablet', {exact: true})).toHaveCount(0);
         await page.getByText(preset, {exact: true}).click();
         await expect(root).toHaveAttribute('data-breakpoint', preset);
-        await expect(root).toHaveAttribute('data-direction', 'otus-brand');
+        await expect(root).toHaveAttribute('data-otus-motion', 'expressive');
         await expect
             .poll(async () => preview.locator('body').evaluate(() => innerWidth))
             .toBe(width);
@@ -46,7 +46,7 @@ test('OTUS presets resize the iframe independently of Brand mode', async ({page}
             })
             .toBeLessThanOrEqual(1);
         await expect(root).toHaveAttribute('data-breakpoint', 'otus-desktop');
-        await expect(root).toHaveAttribute('data-direction', 'otus-brand');
+        await expect(root).toHaveAttribute('data-otus-motion', 'expressive');
         await expect
             .poll(async () => {
                 const canvasHeight = await page
@@ -64,5 +64,5 @@ test('OTUS presets resize the iframe independently of Brand mode', async ({page}
 
     await page.reload();
     await expect(root).toHaveAttribute('data-breakpoint', 'otus-desktop');
-    await expect(root).toHaveAttribute('data-direction', 'otus-brand');
+    await expect(root).toHaveAttribute('data-otus-motion', 'expressive');
 });

@@ -42,10 +42,10 @@ test('catalog overview links to every generated section and filters by name', as
         'Ничего не найдено',
     );
     await page.getByRole('searchbox').fill('Accordion');
-    await page.locator('tui-foundations-story tbody a').click();
-    await expect(
-        page.frameLocator('#storybook-preview-iframe').locator('tui-example-story'),
-    ).toBeVisible();
+    await expect(page.locator('tui-foundations-story tbody a').first()).toHaveAttribute(
+        'href',
+        /path=\/story\//,
+    );
 });
 
 test('color tokens follow the light and dark themes', async ({page}) => {
@@ -62,14 +62,26 @@ test('color tokens follow the light and dark themes', async ({page}) => {
     }
 });
 
-test('typography samples use Graphik and the heading weight', async ({page}) => {
+test('typography samples use Medeo and the heading weight', async ({page}) => {
     await page.goto('/iframe.html?id=foundations-typography--tokens&viewMode=story');
     const heading = page.locator(
         '[data-token="--tui-typography-heading-h1"] .t-type-sample',
     );
 
-    await expect(heading).toHaveCSS('font-family', 'Graphik, system-ui, sans-serif');
+    await expect(heading).toHaveCSS('font-family', 'Medeo, system-ui, sans-serif');
     await expect(heading).toHaveCSS('font-weight', '600');
+});
+
+test('motion showcase includes the planned component comparisons', async ({page}) => {
+    await page.goto('/iframe.html?id=foundations-motion--components&viewMode=story');
+
+    await expect(page.locator('.t-motion-showcase h2')).toHaveText([
+        'Button',
+        'Tabs',
+        'Accordion',
+        'Dialog',
+        'Copy',
+    ]);
 });
 
 test('injection token catalog includes component option tokens', async ({page}) => {

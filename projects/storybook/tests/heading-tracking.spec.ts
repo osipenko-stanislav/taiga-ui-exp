@@ -9,7 +9,7 @@ const HEADINGS = [
     {level: 6, size: '20px', tracking: '-0.1px'},
 ] as const;
 
-test('heading gallery uses tighter Graphik tracking without changing the font scale', async ({
+test('heading gallery uses tighter Medeo tracking without changing the font scale', async ({
     page,
 }) => {
     await page.goto(

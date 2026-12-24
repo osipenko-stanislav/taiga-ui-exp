@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test';
 
 const story =
-    '/iframe.html?id=navigation-otus-experiment--student&viewMode=story&globals=brand:otus-university;direction:otus-brand';
+    '/iframe.html?id=navigation-otus-experiment--student&viewMode=story&globals=brand:otus-university;motion:expressive';
 
 for (const width of [1024, 1440]) {
     test(`desktop islands fit and keep the gradient at ${width}px`, async ({page}) => {
@@ -438,7 +438,7 @@ test('hiding a utility closes its popup and preserves the selected section', asy
 
 test('the old student iframe link redirects with its globals intact', async ({page}) => {
     await page.goto(
-        '/iframe.html?id=navigation-student-navigation-otus-experimental--desktop&viewMode=story&globals=theme:dark;brand:otus-university;direction:otus-brand',
+        '/iframe.html?id=navigation-student-navigation-otus-experimental--desktop&viewMode=story&globals=theme:dark;brand:otus-university;motion:expressive',
     );
     await expect(page).toHaveURL(/id=navigation-otus-experiment--student/);
     await expect(page.getByRole('button', {name: 'Учеба', exact: true})).toBeVisible();
@@ -471,7 +471,7 @@ test('the catalog exposes the experiment group and the old manager URL remains u
         index.entries['navigation-student-navigation-otus-experimental--desktop'],
     ).toBeUndefined();
     await page.goto(
-        '/?path=/story/navigation-student-navigation-otus-experimental--desktop&globals=theme:dark;brand:otus-university;direction:otus-brand',
+        '/?path=/story/navigation-student-navigation-otus-experimental--desktop&globals=theme:dark;brand:otus-university;motion:expressive',
     );
     await expect(page).toHaveURL(/path=%2Fstory%2Fnavigation-otus-experiment--student/);
     await expect(
