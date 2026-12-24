@@ -40,7 +40,14 @@ const config: StorybookConfig = {
         {from: '../src/site-examples/assets', to: '/assets/univer-site'},
     ],
     core: {disableTelemetry: true},
-    managerHead: (head) => `${head}${storyRedirects}`,
+    managerHead: (head) =>
+        `${head}${storyRedirects}<style>
+            /* Carbon-style sidebar: one docs entry per component; hide variant stories.
+               Story leaves carry href, group/category nodes do not. */
+            #storybook-explorer-tree [href]:not([id$="--docs"]):not([id$="--all"]) {
+                display: none;
+            }
+        </style>`,
     previewHead: (head) =>
         `${head}${storyRedirects}<base href="${process.env['STORYBOOK_BASE_HREF'] ?? '/'}" />`,
     webpackFinal: (configuration) => {

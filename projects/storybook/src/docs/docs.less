@@ -199,12 +199,25 @@
 }
 .t-otus-docs-page__source {
     margin-top: 0.5rem;
+    min-inline-size: 0;
 }
-.t-otus-docs-page__source summary {
-    display: inline-block;
+.t-otus-docs-page__source-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--tui-text-secondary);
     cursor: pointer;
-    font-size: 0.8125rem;
+    font: var(--tui-typography-body-s);
+    &:hover {
+        color: var(--tui-text-primary);
+    }
+}
+.t-otus-docs-page__source [class*='docblock-source'],
+.t-otus-docs-page__source pre {
+    max-inline-size: 100%;
+    box-sizing: border-box;
 }
 .t-otus-docs-page__source pre {
     max-block-size: 20rem;

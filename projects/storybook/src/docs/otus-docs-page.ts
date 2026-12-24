@@ -37,6 +37,35 @@ function FigmaMark(): React.ReactElement {
     });
 }
 
+/**
+ * Native <details> relies on `::details-content { content-visibility: hidden }`,
+ * which newer Chromium versions fail to apply, leaving every code block expanded.
+ * Render the source conditionally from React state instead.
+ */
+function SourceBlock({
+    story,
+}: {
+    story: React.ComponentProps<typeof Source>['of'];
+}): React.ReactElement {
+    const [open, setOpen] = React.useState(false);
+
+    return h(
+        'div',
+        {className: 't-otus-docs-page__source'},
+        h(
+            'button',
+            {
+                type: 'button',
+                className: 't-otus-docs-page__source-toggle',
+                'aria-expanded': open,
+                onClick: () => setOpen((value) => !value),
+            },
+            open ? 'Скрыть код' : 'Показать код',
+        ),
+        open ? h(Source, {of: story.moduleExport}) : null,
+    );
+}
+
 export function OtusDocsPage(): React.ReactElement {
     const context = React.useContext(DocsContext);
     const {preparedMeta} = useOf('meta', ['meta']);
@@ -129,12 +158,7 @@ export function OtusDocsPage(): React.ReactElement {
                 __primary: main,
                 __forceInitialArgs: !main,
             }),
-            h(
-                'details',
-                {className: 't-otus-docs-page__source'},
-                h('summary', null, 'Показать код'),
-                h(Source, {of: story.moduleExport}),
-            ),
+            h(SourceBlock, {story}),
         );
 
     return h(
