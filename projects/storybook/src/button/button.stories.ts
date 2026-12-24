@@ -4,7 +4,7 @@ import {TuiButtonStory} from './button.component';
 
 const meta = {
     id: 'components-button',
-    title: 'Компоненты/Кнопки/Button',
+    title: 'Компоненты/Button',
     component: TuiButtonStory,
     tags: ['autodocs'],
     parameters: {

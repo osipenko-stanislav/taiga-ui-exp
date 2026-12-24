@@ -4,7 +4,7 @@ import {TuiTextfieldStory} from './textfield.component';
 
 const meta = {
     id: 'components-textfield',
-    title: 'Компоненты/Поля ввода/Input/Настройки',
+    title: 'Компоненты/Input',
     component: TuiTextfieldStory,
     tags: ['autodocs'],
     args: {

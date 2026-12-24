@@ -4,7 +4,7 @@ import {TuiCheckboxStory} from './checkbox.component';
 
 const meta = {
     id: 'components-checkbox',
-    title: 'Компоненты/Переключатели/Checkbox/Настройки',
+    title: 'Компоненты/Checkbox',
     component: TuiCheckboxStory,
     tags: ['autodocs'],
     args: {
