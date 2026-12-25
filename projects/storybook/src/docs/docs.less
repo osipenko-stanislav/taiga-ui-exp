@@ -157,8 +157,55 @@
     margin: 0 0 1rem;
     color: var(--tui-text-secondary);
 }
-.t-otus-docs-page__playground {
-    overflow: visible;
+.t-otus-docs-page__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.t-otus-docs-page__status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--tui-radius-s);
+    font: var(--tui-typography-ui-s);
+    letter-spacing: 0.02em;
+    &--stable {
+        background: var(--tui-background-neutral-1);
+        color: var(--tui-text-secondary);
+    }
+    &--experimental {
+        background: var(--tui-background-warning);
+        color: var(--tui-text-warning);
+    }
+}
+.t-otus-docs-page__guide-body {
+    max-width: 72ch;
+    margin: 0;
+    color: var(--tui-text-secondary);
+}
+.t-otus-docs-page__examples {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    article {
+        min-inline-size: 0;
+    }
+}
+.t-otus-docs-page__examples article {
+    padding: 1.25rem;
+    border: 1px solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-l);
+    background: var(--tui-background-base);
+    h3 {
+        margin: 0 0 0.75rem;
+    }
+    .t-otus-docs-page__story {
+        display: flex;
+        align-items: center;
+        min-block-size: 4.5rem;
+    }
 }
 .t-otus-docs-page__preview {
     background: transparent;

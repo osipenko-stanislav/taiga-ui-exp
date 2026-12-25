@@ -7,6 +7,10 @@ export const OTUS_PAGE_METADATA: Readonly<
             related: ReadonlyArray<{title: string; href: string}>;
             figmaUrl?: string | null;
             groups?: ReadonlyArray<{title: string; names: ReadonlyArray<string>}>;
+            status?: 'stable' | 'experimental';
+            sourceUrl?: string;
+            usageUrl?: string;
+            sections?: ReadonlyArray<{title: string; body: string}>;
         }
     >
 > = {
@@ -113,14 +117,67 @@ export const OTUS_PAGE_METADATA: Readonly<
         title: 'Button',
         description:
             'Кнопка запускает действие: отправляет форму, подтверждает выбор или открывает следующий шаг. Поддерживает разные размеры, оформление, иконки и состояние загрузки.',
+        status: 'stable',
+        sourceUrl:
+            'https://github.com/taiga-family/taiga-ui/tree/main/projects/components/button',
+        usageUrl: 'https://taiga-ui.dev/components/button',
         figmaUrl:
             'https://www.figma.com/design/EAeQbn3wkeqLwO5kxsFh7I/OTUS-Buttons?m=auto&t=6MRjfuPOHcxr6n1L-6',
+        sections: [
+            {
+                title: 'Когда использовать',
+                body: 'Используйте кнопку для действий, которые запускают переход, подтверждение или следующий шаг. Основное действие на странице — одна primary-кнопка; второстепенные действия — secondary или flat.',
+            },
+            {
+                title: 'Анатомия',
+                body: 'Кнопка состоит из контейнера, подписи и опциональных иконок. Минимальная кликабельная область — 44×44 px. Подпись — Medeo Medium: XS/S — 14/20 px, M/L — 16/24 px.',
+            },
+        ],
         related: [
             {title: 'Link', href: './?path=/docs/components-link--docs'},
             {
                 title: 'ButtonGroup',
                 href: './?path=/docs/components-buttons-buttongroup--docs',
             },
+        ],
+    },
+    'components-checkbox': {
+        title: 'Checkbox',
+        description:
+            'Чекбокс позволяет выбрать один или несколько вариантов из набора. Отдельный чекбокс подтверждает согласие или включение опции.',
+        status: 'stable',
+        sourceUrl:
+            'https://github.com/taiga-family/taiga-ui/tree/main/projects/kit/components/checkbox',
+        usageUrl: 'https://taiga-ui.dev/components/checkbox',
+        sections: [
+            {
+                title: 'Когда использовать',
+                body: 'Используйте чекбокс, когда пользователь выбирает ноль и более вариантов из группы. Для одного бинарного выбора предпочтителен переключатель (switch), а для единственного варианта из группы — радио-кнопка.',
+            },
+        ],
+        related: [{title: 'Input', href: './?path=/docs/components-textfield--docs'}],
+    },
+    'components-textfield': {
+        title: 'Input',
+        description:
+            'Поле ввода принимает текстовые значения: имя, поисковый запрос, данные формы. Поддерживает метку, плейсхолдер, иконки и состояния ошибки.',
+        status: 'stable',
+        sourceUrl:
+            'https://github.com/taiga-family/taiga-ui/tree/main/projects/core/components/textfield',
+        usageUrl: 'https://taiga-ui.dev/components/textfield',
+        sections: [
+            {
+                title: 'Когда использовать',
+                body: 'Используйте поле ввода, когда пользователь должен ввести или отредактировать короткий текст. Для многострочного текста используйте Textarea.',
+            },
+            {
+                title: 'Анатомия',
+                body: 'Поле состоит из метки, области ввода, плейсхолдера и опциональных иконок или кнопки очистки. Метка не исчезает при заполнении — она уезжает вверх.',
+            },
+        ],
+        related: [
+            {title: 'Checkbox', href: './?path=/docs/components-checkbox--docs'},
+            {title: 'Button', href: './?path=/docs/components-button--docs'},
         ],
     },
     'navigation-otus-experiment': {

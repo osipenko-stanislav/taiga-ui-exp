@@ -1,5 +1,12 @@
 import * as React from 'react';
-import {Controls, DocsContext, Source, Story, useOf} from '@storybook/addon-docs/blocks';
+import {
+    ArgTypes,
+    Controls,
+    DocsContext,
+    Source,
+    Story,
+    useOf,
+} from '@storybook/addon-docs/blocks';
 import {GLOBALS_UPDATED} from 'storybook/internal/core-events';
 
 import {OTUS_PAGE_METADATA} from './page-metadata';
@@ -119,6 +126,8 @@ export function OtusDocsPage(): React.ReactElement {
     );
     const metadataGroups: ReadonlyArray<{title: string; names: ReadonlyArray<string>}> =
         metadata.groups ?? [];
+    const sections: ReadonlyArray<{title: string; body: string}> =
+        metadata.sections ?? [];
     type StoryGroup = {id: string; title: string; stories: typeof stories};
     const groups: StoryGroup[] = metadataGroups.length
         ? metadataGroups
@@ -157,6 +166,10 @@ export function OtusDocsPage(): React.ReactElement {
             : null);
     const tocItems: ReadonlyArray<{href: string; label: string}> = [
         ...(primary ? [{href: '#overview', label: 'Обзор'}] : []),
+        ...sections.map((section, index) => ({
+            href: `#guide-${index}`,
+            label: section.title,
+        })),
         ...groups.map((group) => ({href: `#${group.id}`, label: group.title})),
         ...(hasControls ? [{href: '#api', label: 'Component API'}] : []),
         ...(metadata.related?.length ? [{href: '#related', label: 'Смотрите также'}] : []),
@@ -223,6 +236,19 @@ export function OtusDocsPage(): React.ReactElement {
                             'div',
                             {className: 't-otus-docs-page__title'},
                             h('h1', null, title),
+                            metadata.status
+                                ? h(
+                                      'span',
+                                      {
+                                          className:
+                                              't-otus-docs-page__status t-otus-docs-page__status--' +
+                                              metadata.status,
+                                      },
+                                      metadata.status === 'stable'
+                                          ? 'Stable'
+                                          : 'Experimental',
+                                  )
+                                : null,
                         ),
                         metadata.description
                             ? h(
@@ -235,6 +261,32 @@ export function OtusDocsPage(): React.ReactElement {
                     h(
                         'div',
                         {className: 't-page-shell__actions'},
+                        metadata.sourceUrl
+                            ? h(
+                                  'a',
+                                  {
+                                      className: 't-page-shell__action',
+                                      href: metadata.sourceUrl,
+                                      target: '_blank',
+                                      rel: 'noreferrer',
+                                      title: 'Исходный код',
+                                  },
+                                  'Source',
+                              )
+                            : null,
+                        metadata.usageUrl
+                            ? h(
+                                  'a',
+                                  {
+                                      className: 't-page-shell__action',
+                                      href: metadata.usageUrl,
+                                      target: '_blank',
+                                      rel: 'noreferrer',
+                                      title: 'Документация Taiga',
+                                  },
+                                  'Usage',
+                              )
+                            : null,
                         h(
                             'button',
                             {
@@ -322,17 +374,24 @@ export function OtusDocsPage(): React.ReactElement {
                               {id: 'overview'},
                               h('h2', null, 'Обзор'),
                               h(
-                                  'p',
-                                  {className: 't-otus-docs-page__hint'},
-                                  'Настройте свойства и проверьте поведение компонента.',
-                              ),
-                              h(
                                   'div',
                                   {className: 't-otus-docs-page__preview'},
                                   renderStory(primary, true),
                               ),
                           )
                         : null,
+                    ...(sections).map((section, index) =>
+                        h(
+                            'section',
+                            {id: `guide-${index}`, key: `guide-${index}`},
+                            h('h2', null, section.title),
+                            h(
+                                'p',
+                                {className: 't-otus-docs-page__guide-body'},
+                                section.body,
+                            ),
+                        ),
+                    ),
                     ...groups.map((group) =>
                         h(
                             'section',
@@ -340,7 +399,7 @@ export function OtusDocsPage(): React.ReactElement {
                             h('h2', null, group.title),
                             h(
                                 'div',
-                                {className: 't-otus-docs-page__matrix'},
+                                {className: 't-otus-docs-page__examples'},
                                 ...group.stories.map((story) =>
                                     h(
                                         'article',
@@ -365,7 +424,7 @@ export function OtusDocsPage(): React.ReactElement {
                               h(
                                   'div',
                                   {className: 't-otus-docs-page__controls'},
-                                  h(Controls, null),
+                                  h(ArgTypes, {of: primary!.moduleExport}),
                               ),
                           )
                         : null,

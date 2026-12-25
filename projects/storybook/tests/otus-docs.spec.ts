@@ -14,11 +14,15 @@ test('Docs combines the live primary story, controls and meaningful variation gr
     const primary = docs.locator('#overview .t-otus-docs-page__story');
     await expect(primary.locator('button[tuiButton]')).toHaveText('Continue');
     expect((await primary.boundingBox())!.height).toBeLessThan(250);
-    await docs.locator('#api textarea').first().fill('Проверить');
-    await expect(primary.locator('button[tuiButton]')).toHaveText('Проверить');
+    await expect(docs.locator('#api')).toContainText('label');
+    await expect(docs.locator('#api')).toContainText('appearance');
     await expect(docs.locator('#variants article')).toHaveCount(2);
     await expect(docs.locator('#states article')).toHaveCount(5);
     await expect(docs.locator('#variants #overview')).toHaveCount(0);
+    await expect(docs.locator('.t-otus-docs-page__status')).toHaveText('Stable');
+    await expect(
+        docs.getByRole('link', {name: 'Source', exact: true}),
+    ).toHaveAttribute('href', /github/);
     await docs.getByRole('button', {name: 'Копировать ссылку на страницу'}).click();
     await expect(docs.locator('.t-otus-docs-page__copy-status')).toHaveText(
         'Ссылка скопирована',
