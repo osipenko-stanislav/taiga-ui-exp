@@ -22,8 +22,69 @@ const generatedFiles = new Set();
 const otusColorMapping = await generateOtusColors(root);
 const otusMotionMapping = await generateOtusMotion(root);
 const quote = (value) => JSON.stringify(value);
-const controlType = (type) =>
-    type === 'boolean' ? 'boolean' : /number|integer/.test(type) ? 'number' : /string/.test(type) ? 'text' : 'select';
+const controlType = (type, options = []) => {
+    if (type === 'boolean') {
+        return 'boolean';
+    }
+
+    if (/number|integer/.test(type)) {
+        return 'number';
+    }
+
+    if (/string/.test(type) && !/\|/.test(type)) {
+        return 'text';
+    }
+
+    return options.length || /['"`].+['"`]/.test(type) ? 'select' : null;
+};
+
+function literalOptions(source, expression) {
+    if (!expression) {
+        return [];
+    }
+
+    const node = ts.createSourceFile('index.ts', source, ts.ScriptTarget.Latest, true);
+    let options = [];
+
+    function visit(child) {
+        if (
+            ts.isPropertyDeclaration(child) &&
+            child.name.getText(node) === expression &&
+            child.initializer &&
+            ts.isArrayLiteralExpression(child.initializer)
+        ) {
+            options = child.initializer.elements.flatMap((element) => {
+                if (ts.isStringLiteral(element) || ts.isNumericLiteral(element)) {
+                    return [element.text];
+                }
+
+                if (element.kind === ts.SyntaxKind.TrueKeyword) {
+                    return [true];
+                }
+
+                if (element.kind === ts.SyntaxKind.FalseKeyword) {
+                    return [false];
+                }
+
+                if (element.kind === ts.SyntaxKind.NullKeyword) {
+                    return [null];
+                }
+
+                return [];
+            });
+        }
+
+        ts.forEachChild(child, visit);
+    }
+
+    visit(node);
+
+    return options;
+}
+
+function typeOptions(type) {
+    return [...type.matchAll(/['"]([^'"]+)['"]/g)].map(([, value]) => value);
+}
 const stylePageTitles = new Map([
     ['/breakpoints', ['Основы', 'Сетка/Брейкпоинты']],
     ['/colors', ['Основы', 'Цвета/Семантические цвета']],
@@ -144,6 +205,7 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
             sections:
                 preview.exportName === 'ApiPreview' ? ['overview', 'api', 'variations'] : ['overview', 'variations'],
             controls: preview.controls ?? [],
+            events: preview.events ?? [],
         });
     }
 
@@ -154,7 +216,9 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
             name: names[number - 1] || `Example ${number}`,
             exportName: `Example${number}`,
             importPath: path.relative(generatedRoot, filename).replace(/\.ts$/, ''),
-            html: (await readOptional(filename.replace(/\.ts$/, '.html'))) || inlineExample(await readFile(filename, 'utf8')),
+            html:
+                (await readOptional(filename.replace(/\.ts$/, '.html'))) ||
+                inlineExample(await readFile(filename, 'utf8')),
             source: path.relative(root, filename),
             kind: 'example',
             sections: ['overview', 'variations'],
@@ -165,7 +229,7 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
     if (
         definitions.length &&
         !definitions.some((definition) => definition.name === 'Playground') &&
-        /\/(?:components|directives|charts|layout|navigation)\//.test(page.route)
+        /^(?:components|directives|charts|layout|navigation)(?:\/|$)/.test(relative)
     ) {
         const firstExample = definitions[0];
 
@@ -198,8 +262,30 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
           }
         : {description: metadata.description};
 
-    const stories = definitions.map(
-        (definition) => `export const ${definition.exportName}: Story = {
+    const hasEvents = definitions.some((definition) => definition.events?.length);
+    const stories = definitions
+        .map((definition) => {
+            const controls = definition.controls
+                .map((control) => {
+                    const extractedOptions = literalOptions(source, control.items);
+                    const options = extractedOptions.length ? extractedOptions : typeOptions(control.type);
+                    const type = controlType(control.type, options);
+
+                    if (!type) {
+                        return null;
+                    }
+
+                    return `        ${control.property}: {control: ${quote(type)}${
+                        type === 'select' && options.length ? `, options: ${quote(options)}` : ''
+                    }, description: ${quote(control.type)}},`;
+                })
+                .filter(Boolean);
+            const events = (definition.events ?? []).map(
+                ({property, name}) => `        ${property}: {control: false, action: ${quote(name)}},`,
+            );
+            const eventArgs = (definition.events ?? []).map(({property}) => `        ${property}: fn(),`);
+
+            return `export const ${definition.exportName}: Story = {
     name: ${quote(definition.name)},
     loaders: [async () => ({example: (await import(${quote(definition.importPath)})).default})],
     args: {
@@ -208,23 +294,25 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
         figmaUrl: ${quote(metadata.figmaUrl)},
         related: ${quote(metadata.related)},
         sections: ${quote(definition.sections)},
+${eventArgs.join('\n')}
     },
-${definition.controls.length ? `    argTypes: {\n${definition.controls.map((control) => {
-    const {property, type} = control;
-    return `        ${property}: {control: ${quote(controlType(type))}, description: ${quote(type)}},`;
-}).join('\n')}\n    },\n` : ''}
+${controls.length || events.length ? `    argTypes: {\n${[...controls, ...events].join('\n')}\n    },\n` : ''}
     parameters: {
         catalog: {source: ${quote(definition.source)}, kind: ${quote(definition.kind)}, route: ${quote(page.route)}},
         docs: ${quote({
-            description: copy?.examples[definition.exportName] ? {story: copy.examples[definition.exportName]} : undefined,
+            description: copy?.examples[definition.exportName]
+                ? {story: copy.examples[definition.exportName]}
+                : undefined,
             source: {code: definition.html, language: 'html'},
         })},
     },
-};`,
-    );
+};`;
+        })
+        .join('\n\n');
 
     const contents = `// Generated by projects/storybook/scripts/generate-catalog.mjs. Edit the demo sources instead.
 import {type Meta, type StoryObj} from '@storybook/angular';
+${hasEvents ? "import {fn} from 'storybook/test';" : ''}
 
 import {TuiExampleStory} from '../example/example.component';
 
@@ -250,7 +338,7 @@ export default meta;
 
 type Story = StoryObj<Record<string, unknown>>;
 
-${stories.join('\n\n')}
+${stories}
 `;
 
     await writeGenerated(path.join(generatedRoot, `${relative.replaceAll(path.sep, '-')}.stories.ts`), contents);

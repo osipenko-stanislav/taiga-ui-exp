@@ -2,6 +2,39 @@ import {expect, test} from '@playwright/test';
 
 import {CATALOG} from '../src/generated/catalog';
 
+test('component and experimental groups expose Docs and Playground', async ({
+    request,
+}) => {
+    const response = await request.get('/index.json');
+    const index: {
+        entries: Record<string, {id: string; type: string; title: string; name?: string}>;
+    } = await response.json();
+    const groups = CATALOG.filter(({title}) =>
+        /^(?:Компоненты|Эксперименты)\//.test(title),
+    );
+    const failures: string[] = [];
+
+    for (const group of groups) {
+        const stories = group.stories.map(({id}) => index.entries[id]).filter(Boolean);
+        const docs = Object.values(index.entries).find(
+            (entry) => entry.type === 'docs' && entry.title === group.title,
+        );
+        const primary = stories[0];
+
+        if (!docs) {
+            failures.push(`${group.title}: missing Docs`);
+        }
+
+        if (primary?.name !== 'Playground') {
+            failures.push(
+                `${group.title}: primary story is ${primary?.name ?? 'missing'}`,
+            );
+        }
+    }
+
+    expect(failures).toEqual([]);
+});
+
 for (const group of CATALOG) {
     test(`catalog: ${group.title}`, async ({page, request}) => {
         test.setTimeout(90_000);

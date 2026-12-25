@@ -25,15 +25,40 @@ export function pagePreviews(template, page) {
             const contents = tabContents(template, node);
 
             if (contents.includes('<tui-doc-demo')) {
-                const controls = [...contents.matchAll(/<tr\s+[^>]*name="([^"]+)"[^>]*type="([^"]+)"[^>]*\[items\]="([^"]+)"[^>]*\[\(value\)\]="([^"]+)"/g)].map(
-                    ([, name, type, items, property]) => ({name, type, items, property}),
-                );
+                const controls = [
+                    ...contents.matchAll(
+                        /<tr\s+[^>]*name="([^"]+)"[^>]*type="([^"]+)"[^>]*\[items\]="([^"]+)"[^>]*\[\(value\)\]="([^"]+)"/g,
+                    ),
+                ].map(([, name, type, items, property]) => ({name, type, items, property}));
                 controls.push(
-                    ...[...contents.matchAll(/<tr\s+[^>]*name="([^"]+)"[^>]*type="([^"]+)"[^>]*\[\(value\)\]="([^"]+)"/g)]
+                    ...[
+                        ...contents.matchAll(
+                            /<tr\s+[^>]*name="([^"]+)"[^>]*type="([^"]+)"[^>]*\[\(value\)\]="([^"]+)"/g,
+                        ),
+                    ]
                         .filter(([, , , property]) => !controls.some((control) => control.property === property))
                         .map(([, name, type, property]) => ({name, type, property})),
                 );
                 const uniqueControls = [...new Map(controls.map((control) => [control.property, control])).values()];
+                const events = [
+                    ...contents.matchAll(/<tr\s+[^>]*#([\w$]+)[^>]*name="\(([^)]+)\)"[^>]*type="([^"]+)"/g),
+                ].map(([, property, name, type]) => ({property, name, type}));
+                let previewTemplate = contents
+                    .replaceAll('<tui-doc-demo', '<tui-doc-demo embedded="true" sticky="false"')
+                    .replace(/<tui-doc-demo[^>]*>/g, '')
+                    .replaceAll('</tui-doc-demo>', '')
+                    .replaceAll(' tuiDocAPIItem', '')
+                    .replaceAll(/\s+\[\(value\)\]="[^"]+"/g, '')
+                    .replaceAll(/\s+\[items\]="[^"]+"/g, '')
+                    .replace(/(<table\s+tuiDocAPI)/, '<div id="api">$1')
+                    .replaceAll(' tuiDocAPI', '');
+
+                for (const {property} of events) {
+                    previewTemplate = previewTemplate
+                        .replaceAll(`#${property}`, '')
+                        .replaceAll(`${property}.emitEvent(`, `${property}(`);
+                }
+
                 previews.push({
                     name: 'Playground',
                     exportName: 'ApiPreview',
@@ -42,16 +67,9 @@ export function pagePreviews(template, page) {
                         .replace(/<\/?tui-doc-demo\b[^>]*>/g, '')
                         .trim(),
                     controls: uniqueControls,
+                    events,
                     inputNames: uniqueControls.map(({property}) => property),
-                    template: contents
-                        .replaceAll('<tui-doc-demo', '<tui-doc-demo embedded="true" sticky="false"')
-                        .replace(/<tui-doc-demo[^>]*>/g, '')
-                        .replaceAll('</tui-doc-demo>', '')
-                        .replaceAll(' tuiDocAPIItem', '')
-                        .replaceAll(' tuiDocAPI', '')
-                        .replaceAll(/\s+\[\(value\)\]="[^"]+"/g, '')
-                        .replaceAll(/\s+\[items\]="[^"]+"/g, '')
-                        .replace(/(<table\s+tuiDocAPI)/, '<div id="api">$1'),
+                    template: previewTemplate,
                 });
             }
         }

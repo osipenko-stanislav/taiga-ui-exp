@@ -59,6 +59,11 @@ export default class Page {
             description:
                 'Medeo Regular 400. Тот же размер шрифта, но более компактный интерлиньяж для интерфейса.',
         },
+        'CU Serif': {
+            title: 'CU Serif',
+            description:
+                'CU Serif используется для акцентных заголовков и примеров с засечками.',
+        },
     };
 
     protected readonly comparison = [
@@ -89,5 +94,6 @@ export default class Page {
             '--tui-typography-ui-xs',
             '--tui-typography-ui-2xs',
         ],
+        'CU Serif': [],
     };
 }
