@@ -184,6 +184,30 @@
     margin: 0;
     color: var(--tui-text-secondary);
 }
+.t-otus-docs-page__tokens {
+    margin-top: 1rem;
+    border-collapse: collapse;
+    max-inline-size: 100%;
+    th,
+    td {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--tui-border-normal);
+        text-align: start;
+        font: var(--tui-typography-body-s);
+    }
+    th {
+        background: var(--tui-background-neutral-1);
+        font-weight: 600;
+    }
+    td code {
+        font: var(--tui-typography-ui-s);
+    }
+}
+.t-otus-docs-page__group-description {
+    max-width: 72ch;
+    margin: 0 0 1rem;
+    color: var(--tui-text-secondary);
+}
 .t-otus-docs-page__examples {
     display: flex;
     flex-direction: column;

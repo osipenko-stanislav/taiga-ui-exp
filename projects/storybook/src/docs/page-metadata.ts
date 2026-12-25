@@ -6,11 +6,22 @@ export const OTUS_PAGE_METADATA: Readonly<
             description: string;
             related: ReadonlyArray<{title: string; href: string}>;
             figmaUrl?: string | null;
-            groups?: ReadonlyArray<{title: string; names: ReadonlyArray<string>}>;
+            groups?: ReadonlyArray<{
+                title: string;
+                names: ReadonlyArray<string>;
+                description?: string;
+            }>;
             status?: 'stable' | 'experimental';
             sourceUrl?: string;
             usageUrl?: string;
-            sections?: ReadonlyArray<{title: string; body: string}>;
+            sections?: ReadonlyArray<{
+                title: string;
+                body: string;
+                table?: {
+                    columns: ReadonlyArray<string>;
+                    rows: ReadonlyArray<ReadonlyArray<string>>;
+                };
+            }>;
         }
     >
 > = {
@@ -131,6 +142,51 @@ export const OTUS_PAGE_METADATA: Readonly<
             {
                 title: 'Анатомия',
                 body: 'Кнопка состоит из контейнера, подписи и опциональных иконок. Минимальная кликабельная область — 44×44 px. Подпись — Medeo Medium: XS/S — 14/20 px, M/L — 16/24 px.',
+            },
+            {
+                title: 'Токены',
+                body: 'Кнопки наследуют семантические токены размеров и радиусов OTUS. Высоты и скругления задаются на уровне темы и переопределяются через CSS-переменные.',
+                table: {
+                    columns: ['Токен', 'Значение', 'Применение'],
+                    rows: [
+                        [
+                            '--tui-height-xs',
+                            '24 px',
+                            'Компактные кнопки в тесных интерфейсах',
+                        ],
+                        [
+                            '--tui-height-s',
+                            '32 px',
+                            'Кнопки в строках таблиц и тулбарах',
+                        ],
+                        ['--tui-height-m', '44 px', 'Основной размер в интерфейсе'],
+                        [
+                            '--tui-height-l',
+                            '56 px',
+                            'Крупные кнопки на лендингах и в онбординге',
+                        ],
+                        ['--tui-radius-m', '8 px', 'Скругление кнопок'],
+                        [
+                            '--tui-radius-xl',
+                            '24 px',
+                            'Полностью скруглённые кнопки',
+                        ],
+                    ],
+                },
+            },
+        ],
+        groups: [
+            {
+                title: 'Оформление',
+                names: ['Secondary', 'With Icons'],
+                description:
+                    'Второстепенное действие и кнопка с иконками: контейнер, подпись и иконки по краям.',
+            },
+            {
+                title: 'Состояния',
+                names: ['Disabled', 'Loading', 'Hover', 'Active', 'Focus'],
+                description:
+                    'Кнопка поддерживает состояния недоступности, загрузки и интеракции: наведение, нажатие, фокус с клавиатуры.',
             },
         ],
         related: [

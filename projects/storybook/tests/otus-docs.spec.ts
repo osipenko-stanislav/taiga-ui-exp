@@ -16,9 +16,10 @@ test('Docs combines the live primary story, controls and meaningful variation gr
     expect((await primary.boundingBox())!.height).toBeLessThan(250);
     await expect(docs.locator('#api')).toContainText('label');
     await expect(docs.locator('#api')).toContainText('appearance');
-    await expect(docs.locator('#variants article')).toHaveCount(2);
-    await expect(docs.locator('#states article')).toHaveCount(5);
-    await expect(docs.locator('#variants #overview')).toHaveCount(0);
+    await expect(docs.locator('#group-0 article')).toHaveCount(2);
+    await expect(docs.locator('#group-1 article')).toHaveCount(5);
+    await expect(docs.locator('#group-0 #overview')).toHaveCount(0);
+    await expect(docs.locator('.t-otus-docs-page__tokens tbody tr')).toHaveCount(6);
     await expect(docs.locator('.t-otus-docs-page__status')).toHaveText('Stable');
     await expect(
         docs.getByRole('link', {name: 'Source', exact: true}),

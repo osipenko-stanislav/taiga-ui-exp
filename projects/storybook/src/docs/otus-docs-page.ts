@@ -124,16 +124,28 @@ export function OtusDocsPage(): React.ReactElement {
         !primary.parameters.controls?.disable &&
         Object.values(primary.argTypes).some((arg) => arg.control),
     );
-    const metadataGroups: ReadonlyArray<{title: string; names: ReadonlyArray<string>}> =
-        metadata.groups ?? [];
-    const sections: ReadonlyArray<{title: string; body: string}> =
-        metadata.sections ?? [];
-    type StoryGroup = {id: string; title: string; stories: typeof stories};
+    const metadataGroups: ReadonlyArray<{
+        title: string;
+        names: ReadonlyArray<string>;
+        description?: string;
+    }> = metadata.groups ?? [];
+    const sections: ReadonlyArray<{
+        title: string;
+        body: string;
+        table?: {columns: ReadonlyArray<string>; rows: ReadonlyArray<ReadonlyArray<string>>};
+    }> = metadata.sections ?? [];
+    type StoryGroup = {
+        id: string;
+        title: string;
+        description?: string;
+        stories: typeof stories;
+    };
     const groups: StoryGroup[] = metadataGroups.length
         ? metadataGroups
               .map((group, index) => ({
                   id: `group-${index}`,
                   title: group.title,
+                  description: group.description,
                   stories: stories
                       .slice(1)
                       .filter((story) => group.names.includes(story.name)),
@@ -390,6 +402,36 @@ export function OtusDocsPage(): React.ReactElement {
                                 {className: 't-otus-docs-page__guide-body'},
                                 section.body,
                             ),
+                            section.table
+                                ? h(
+                                      'table',
+                                      {className: 't-otus-docs-page__tokens'},
+                                      h(
+                                          'thead',
+                                          null,
+                                          h(
+                                              'tr',
+                                              null,
+                                              ...section.table.columns.map((column) =>
+                                                  h('th', {key: column}, column),
+                                              ),
+                                          ),
+                                      ),
+                                      h(
+                                          'tbody',
+                                          null,
+                                          ...section.table.rows.map((row, rowIndex) =>
+                                              h(
+                                                  'tr',
+                                                  {key: rowIndex},
+                                                  ...row.map((cell, cellIndex) =>
+                                                      h('td', {key: cellIndex}, cell),
+                                                  ),
+                                              ),
+                                          ),
+                                      ),
+                                  )
+                                : null,
                         ),
                     ),
                     ...groups.map((group) =>
@@ -397,6 +439,13 @@ export function OtusDocsPage(): React.ReactElement {
                             'section',
                             {id: group.id, key: group.id},
                             h('h2', null, group.title),
+                            group.description
+                                ? h(
+                                      'p',
+                                      {className: 't-otus-docs-page__group-description'},
+                                      group.description,
+                                  )
+                                : null,
                             h(
                                 'div',
                                 {className: 't-otus-docs-page__examples'},
