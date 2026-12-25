@@ -42,9 +42,27 @@ const config: StorybookConfig = {
     core: {disableTelemetry: true},
     managerHead: (head) =>
         `${head}${storyRedirects}<style>
-            /* Carbon-style sidebar: one docs entry per component; hide variant stories.
-               Story leaves carry href, group/category nodes do not. */
-            #storybook-explorer-tree [href]:not([id$="--docs"]):not([id$="--all"]) {
+            /* Carbon-style sidebar: keep Docs, Playground and standalone pages
+               (galleries, tokens, tables); hide duplicated variant stories that
+               already render inside the Docs page. Story leaves carry href,
+               group/category nodes do not. */
+            #storybook-explorer-tree [href][id*="--example-"],
+            #storybook-explorer-tree [href][id$="--api-preview"],
+            #storybook-explorer-tree [href][id$="--secondary"],
+            #storybook-explorer-tree [href][id$="--disabled"],
+            #storybook-explorer-tree [href][id$="--loading"],
+            #storybook-explorer-tree [href][id$="--with-icons"],
+            #storybook-explorer-tree [href][id$="--hover"],
+            #storybook-explorer-tree [href][id$="--active"],
+            #storybook-explorer-tree [href][id$="--focus"],
+            #storybook-explorer-tree [href][id$="--checked"],
+            #storybook-explorer-tree [href][id$="--indeterminate"],
+            #storybook-explorer-tree [href][id$="--disabled-checked"],
+            #storybook-explorer-tree [href][id$="--invalid"],
+            #storybook-explorer-tree [href][id$="--filled"],
+            #storybook-explorer-tree [href][id$="--readonly"],
+            #storybook-explorer-tree [href][id$="--valid"],
+            #storybook-explorer-tree [href][id$="--with-dropdown"] {
                 display: none;
             }
         </style>`,
