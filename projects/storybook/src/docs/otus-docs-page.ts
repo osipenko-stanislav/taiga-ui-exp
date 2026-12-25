@@ -183,7 +183,7 @@ export function OtusDocsPage(): React.ReactElement {
             label: section.title,
         })),
         ...groups.map((group) => ({href: `#${group.id}`, label: group.title})),
-        ...(hasControls ? [{href: '#api', label: 'Component API'}] : []),
+        ...(hasControls ? [{href: '#api', label: 'API компонента'}] : []),
         ...(metadata.related?.length ? [{href: '#related', label: 'Смотрите также'}] : []),
     ];
 
@@ -283,7 +283,7 @@ export function OtusDocsPage(): React.ReactElement {
                                       rel: 'noreferrer',
                                       title: 'Исходный код',
                                   },
-                                  'Source',
+                                  'Исходники',
                               )
                             : null,
                         metadata.usageUrl
@@ -296,7 +296,7 @@ export function OtusDocsPage(): React.ReactElement {
                                       rel: 'noreferrer',
                                       title: 'Документация Taiga',
                                   },
-                                  'Usage',
+                                  'Документация',
                               )
                             : null,
                         h(
@@ -464,7 +464,7 @@ export function OtusDocsPage(): React.ReactElement {
                         ? h(
                               'section',
                               {id: 'api'},
-                              h('h2', null, 'Component API'),
+                              h('h2', null, 'API компонента'),
                               h(
                                   'p',
                                   {className: 't-otus-docs-page__hint'},

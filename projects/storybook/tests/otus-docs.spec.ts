@@ -22,7 +22,7 @@ test('Docs combines the live primary story, controls and meaningful variation gr
     await expect(docs.locator('.t-otus-docs-page__tokens tbody tr')).toHaveCount(6);
     await expect(docs.locator('.t-otus-docs-page__status')).toHaveText('Stable');
     await expect(
-        docs.getByRole('link', {name: 'Source', exact: true}),
+        docs.getByRole('link', {name: 'Исходники', exact: true}),
     ).toHaveAttribute('href', /github/);
     await docs.getByRole('button', {name: 'Копировать ссылку на страницу'}).click();
     await expect(docs.locator('.t-otus-docs-page__copy-status')).toHaveText(

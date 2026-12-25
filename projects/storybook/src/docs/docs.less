@@ -37,7 +37,8 @@
     }
     h2 {
         font: var(--tui-typography-heading-h5);
-        margin: 0 0 1rem;
+        font-weight: 500;
+        margin: 1.25rem 0 1rem;
         border: 0;
         color: var(--tui-text-primary);
     }
@@ -149,8 +150,13 @@
 }
 .t-otus-docs-page {
     #overview {
-        padding: 0;
-        border: 0;
+        padding: 1.5rem;
+        border: 1px solid var(--tui-border-normal);
+        border-radius: var(--tui-radius-l);
+        background: var(--tui-background-neutral-1);
+        .t-otus-docs-page__story {
+            min-block-size: 6rem;
+        }
     }
 }
 .t-otus-docs-page__hint {
@@ -169,6 +175,7 @@
     padding: 0.125rem 0.5rem;
     border-radius: var(--tui-radius-s);
     font: var(--tui-typography-ui-s);
+    font-weight: 600;
     letter-spacing: 0.02em;
     &--stable {
         background: var(--tui-background-neutral-1);
@@ -187,20 +194,25 @@
 .t-otus-docs-page__tokens {
     margin-top: 1rem;
     border-collapse: collapse;
-    max-inline-size: 100%;
+    inline-size: 100%;
     th,
     td {
-        padding: 0.5rem 0.75rem;
-        border: 1px solid var(--tui-border-normal);
+        padding: 0.75rem 1rem 0.75rem 0;
+        border: 0;
+        border-bottom: 1px solid var(--tui-border-normal);
         text-align: start;
+        vertical-align: top;
         font: var(--tui-typography-body-s);
     }
     th {
-        background: var(--tui-background-neutral-1);
         font-weight: 600;
+        border-bottom-color: var(--tui-text-secondary);
     }
     td code {
         font: var(--tui-typography-ui-s);
+    }
+    tbody tr:last-child td {
+        border-bottom: 0;
     }
 }
 .t-otus-docs-page__group-description {
@@ -335,9 +347,6 @@
     overflow: auto;
 }
 .t-otus-docs-page__copy-status {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    font: var(--tui-typography-body-s);
+    color: var(--tui-text-secondary);
 }
