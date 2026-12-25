@@ -1,3 +1,17 @@
+export interface ApiProperty {
+    readonly name: string;
+    readonly type: string;
+    readonly defaultValue: string;
+    readonly description: string;
+}
+
+export interface ExampleGroup {
+    readonly title: string;
+    readonly names: readonly string[];
+    readonly description?: string;
+    readonly stories?: Readonly<Record<string, {description?: string}>>;
+}
+
 export const OTUS_PAGE_METADATA: Readonly<
     Record<
         string,
@@ -6,11 +20,10 @@ export const OTUS_PAGE_METADATA: Readonly<
             description: string;
             related: ReadonlyArray<{title: string; href: string}>;
             figmaUrl?: string | null;
-            groups?: ReadonlyArray<{
-                title: string;
-                names: ReadonlyArray<string>;
-                description?: string;
-            }>;
+            groups?: readonly ExampleGroup[];
+            api?: readonly ApiProperty[];
+            accessibilityUrl?: string;
+            references?: ReadonlyArray<{title: string; href: string}>;
             status?: 'stable' | 'experimental';
             sourceUrl?: string;
             usageUrl?: string;
@@ -127,64 +140,168 @@ export const OTUS_PAGE_METADATA: Readonly<
     'components-button': {
         title: 'Button',
         description:
-            'Кнопка запускает действие: отправляет форму, подтверждает выбор или открывает следующий шаг. Поддерживает разные размеры, оформление, иконки и состояние загрузки.',
+            'Button — базовый компонент для обычных кнопок и кнопок с иконками. Его можно применять к элементам button, a и label. Кнопка запускает действие, отправляет форму, подтверждает выбор или открывает следующий шаг. Поддерживает размеры, варианты оформления, иконки, состояние загрузки и клавиатурный фокус.',
         status: 'stable',
         sourceUrl:
-            'https://github.com/taiga-family/taiga-ui/tree/main/projects/components/button',
+            'https://github.com/taiga-family/taiga-ui/tree/main/projects/core/components/button',
         usageUrl: 'https://taiga-ui.dev/components/button',
+        accessibilityUrl: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+        references: [
+            {
+                title: 'Роль button в ARIA на MDN',
+                href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/button_role',
+            },
+            {
+                title: 'Примеры кнопок в Taiga UI',
+                href: 'https://taiga-ui.dev/components/button/',
+            },
+            {
+                title: 'Элемент button в HTML',
+                href: 'https://developer.mozilla.org/ru/docs/Web/HTML/Reference/Elements/button',
+            },
+        ],
+        api: [
+            {
+                name: 'label',
+                type: 'string',
+                defaultValue: "'Continue'",
+                description: 'Задаёт текст внутри кнопки в примере Storybook.',
+            },
+            {
+                name: 'appearance',
+                type: 'string',
+                defaultValue: "'primary'",
+                description:
+                    'Определяет оформление кнопки, например primary для основного действия или secondary для дополнительного.',
+            },
+            {
+                name: 'size',
+                type: "'xs' | 's' | 'm' | 'l' | 'xl'",
+                defaultValue: "'l'",
+                description:
+                    'Задаёт размер кнопки. В панели Controls доступны размеры от xs до l.',
+            },
+            {
+                name: 'disabled',
+                type: 'boolean',
+                defaultValue: 'false',
+                description:
+                    'Отключает кнопку. При переходе по клавише Tab браузер пропускает её.',
+            },
+            {
+                name: 'loading',
+                type: 'boolean',
+                defaultValue: 'false',
+                description:
+                    'Показывает индикатор загрузки и блокирует повторные нажатия. Кнопка остаётся доступной для фокуса.',
+            },
+            {
+                name: 'iconStart',
+                type: 'string',
+                defaultValue: "''",
+                description: 'Задаёт иконку перед подписью кнопки.',
+            },
+            {
+                name: 'iconEnd',
+                type: 'string',
+                defaultValue: "''",
+                description: 'Задаёт иконку после подписи кнопки.',
+            },
+            {
+                name: 'state',
+                type: "'hover' | 'active' | 'disabled' | null",
+                defaultValue: 'null',
+                description:
+                    'Задаёт визуальное состояние кнопки. При значении null кнопка реагирует на действия пользователя.',
+            },
+            {
+                name: 'type',
+                type: "'button' | 'submit' | 'reset'",
+                defaultValue: "'button'",
+                description:
+                    'Определяет поведение кнопки в форме. В шаблоне примера задано значение button, поэтому кнопка не отправляет форму.',
+            },
+            {
+                name: 'shape',
+                type: '—',
+                defaultValue: '—',
+                description:
+                    'У директивы TuiButton нет такого свойства. Скругление углов задают стили.',
+            },
+        ],
         figmaUrl:
             'https://www.figma.com/design/EAeQbn3wkeqLwO5kxsFh7I/OTUS-Buttons?m=auto&t=6MRjfuPOHcxr6n1L-6',
         sections: [
             {
                 title: 'Когда использовать',
-                body: 'Используйте кнопку для действий, которые запускают переход, подтверждение или следующий шаг. Основное действие на странице — одна primary-кнопка; второстепенные действия — secondary или flat.',
+                body: 'Используйте кнопку для явного действия пользователя: отправки формы, подтверждения выбора, перехода или запуска процесса. На странице выделяйте одно основное действие через primary. Для второстепенных действий используйте secondary, outline или flat. Если действие ведёт на другой URL, применяйте тот же API к ссылке a.',
             },
             {
                 title: 'Анатомия',
-                body: 'Кнопка состоит из контейнера, подписи и опциональных иконок. Минимальная кликабельная область — 44×44 px. Подпись — Medeo Medium: XS/S — 14/20 px, M/L — 16/24 px.',
+                body: 'Кнопка состоит из контейнера, подписи и опциональных иконок слева или справа. Сохраняйте понятную текстовую подпись даже для icon button — она нужна вспомогательным технологиям. В OTUS используется Medeo Medium: XS и S — 14/20 px, M и L — 16/24 px.',
             },
             {
-                title: 'Токены',
-                body: 'Кнопки наследуют семантические токены размеров и радиусов OTUS. Высоты и скругления задаются на уровне темы и переопределяются через CSS-переменные.',
+                title: 'Варианты',
+                body: 'Выбирайте размер по плотности интерфейса, а оформление — по важности действия. Иконки помогают быстро распознать действие, но не должны заменять подпись. Для длинного текста учитывайте ширину контейнера и не обрезайте label без явной причины.',
                 table: {
-                    columns: ['Токен', 'Значение', 'Применение'],
+                    columns: ['Размер', 'Высота', 'Применение'],
                     rows: [
-                        [
-                            '--tui-height-xs',
-                            '24 px',
-                            'Компактные кнопки в тесных интерфейсах',
-                        ],
-                        [
-                            '--tui-height-s',
-                            '32 px',
-                            'Кнопки в строках таблиц и тулбарах',
-                        ],
-                        ['--tui-height-m', '44 px', 'Основной размер в интерфейсе'],
-                        [
-                            '--tui-height-l',
-                            '56 px',
-                            'Крупные кнопки на лендингах и в онбординге',
-                        ],
-                        ['--tui-radius-m', '8 px', 'Скругление кнопок'],
-                        [
-                            '--tui-radius-xl',
-                            '24 px',
-                            'Полностью скруглённые кнопки',
-                        ],
+                        ['XS', '24 px', 'Компактные элементы и плотные панели'],
+                        ['S', '32 px', 'Таблицы, тулбары и вторичные действия'],
+                        ['M', '44 px', 'Основной размер интерфейса'],
+                        ['L', '56 px', 'Крупные действия и промо-блоки'],
+                        ['--tui-radius-m', '8 px', 'Стандартное скругление кнопок'],
+                        ['--tui-radius-xl', '24 px', 'Полностью скруглённые кнопки'],
                     ],
                 },
+            },
+            {
+                title: 'Состояния',
+                body: 'Состояния disabled и loading сообщают о доступности действия и ходе операции. Hover, active и focus показывают реакцию интерфейса на указатель и клавиатуру. Loading сохраняет кнопку в DOM и не должен лишать пользователя контекста действия.',
             },
         ],
         groups: [
             {
-                title: 'Оформление',
+                title: 'Варианты',
                 names: ['Secondary', 'With Icons'],
+                stories: {
+                    Secondary: {
+                        description:
+                            'Оформите «Отмену» как второстепенную кнопку, чтобы рядом с ней выделялось основное действие «Сохранить».',
+                    },
+                    'With Icons': {
+                        description:
+                            'Иконки помогают распознать действие. Например, плюс перед подписью «Добавить» подсказывает, что кнопка создаёт новый элемент.',
+                    },
+                },
                 description:
-                    'Второстепенное действие и кнопка с иконками: контейнер, подпись и иконки по краям.',
+                    'Базовый и второстепенный сценарии, а также композиция с иконками.',
             },
             {
                 title: 'Состояния',
                 names: ['Disabled', 'Loading', 'Hover', 'Active', 'Focus'],
+                stories: {
+                    Disabled: {
+                        description:
+                            'Если действие пока недоступно, объясните рядом с кнопкой, что нужно сделать. Например, укажите, какие поля осталось заполнить.',
+                    },
+                    Loading: {
+                        description:
+                            'Индикатор показывает, что запрос ещё выполняется. Пока идёт загрузка, кнопка сохраняет фокус и блокирует повторные нажатия.',
+                    },
+                    Hover: {
+                        description:
+                            'При наведении указателя кнопка меняет цвет. Так видно, какая кнопка сработает при щелчке.',
+                    },
+                    Active: {
+                        description:
+                            'Пока пользователь удерживает кнопку мыши, кнопка на экране выглядит нажатой.',
+                    },
+                    Focus: {
+                        description:
+                            'Рамка показывает, на какой кнопке находится фокус при переходе по клавише Tab. Нажать эту кнопку можно клавишей Enter или пробелом.',
+                    },
+                },
                 description:
                     'Кнопка поддерживает состояния недоступности, загрузки и интеракции: наведение, нажатие, фокус с клавиатуры.',
             },

@@ -1,15 +1,8 @@
 import * as React from 'react';
-import {
-    ArgTypes,
-    Controls,
-    DocsContext,
-    Source,
-    Story,
-    useOf,
-} from '@storybook/addon-docs/blocks';
+import {ArgTypes, DocsContext, Source, Story, useOf} from '@storybook/addon-docs/blocks';
 import {GLOBALS_UPDATED} from 'storybook/internal/core-events';
 
-import {OTUS_PAGE_METADATA} from './page-metadata';
+import {type ApiProperty, type ExampleGroup, OTUS_PAGE_METADATA} from './page-metadata';
 import figmaLogo from '../../../icons/assets/Figma Logo Full Color.svg';
 
 const h = React.createElement;
@@ -24,7 +17,7 @@ const labels: Readonly<Record<string, string>> = {
     'Two labels': 'Две подписи',
     Link: 'Ссылка',
     Label: 'Метка',
-    Playground: 'Основной пример',
+    Playground: 'Playground',
     Secondary: 'Второстепенная',
     Disabled: 'Недоступна',
     Loading: 'Загрузка',
@@ -44,39 +37,55 @@ function FigmaMark(): React.ReactElement {
     });
 }
 
-/**
- * Native <details> relies on `::details-content { content-visibility: hidden }`,
- * which newer Chromium versions fail to apply, leaving every code block expanded.
- * Render the source conditionally from React state instead.
- */
-function SourceBlock({
-    story,
-}: {
-    story: React.ComponentProps<typeof Source>['of'];
-}): React.ReactElement {
+function getButtonSource(storyName: string): string {
+    const attributes: Readonly<Record<string, string>> = {
+        Secondary: 'appearance="secondary"',
+        Disabled: 'disabled',
+        Loading: 'loading',
+        'With Icons':
+            'iconStart="@otus.outline.plus-lined" iconEnd="@otus.outline.arrow-right-lined"',
+        Hover: 'state="hover"',
+        Active: 'state="active"',
+        Focus: 'focus',
+    };
+    const attribute = attributes[storyName];
+
+    return `<button tuiButton type="button"${attribute ? ` ${attribute}` : ''}>${
+        labels[storyName] ?? storyName
+    }</button>`;
+}
+
+function SourceBlock({sourceCode}: {sourceCode: string}): React.ReactElement {
     const [open, setOpen] = React.useState(false);
     const [copied, setCopied] = React.useState(false);
     const codeRef = React.useRef<HTMLElement | null>(null);
+    const copyTextRef = React.useRef<HTMLElement | null>(null);
 
     const copyCode = async (): Promise<void> => {
         const code = codeRef.current;
 
-        if (!code) {
+        if (!code && !copyTextRef.current) {
             return;
         }
 
         try {
-            await navigator.clipboard.writeText(code.innerText);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
+            const text = copyTextRef.current?.textContent ?? code?.innerText ?? '';
+            const clipboard = window.top?.navigator.clipboard ?? navigator.clipboard;
+
+            await clipboard.writeText(text);
         } catch {
-            // Clipboard is unavailable (permissions or insecure context) — ignore.
+            // Clipboard can be unavailable in an embedded Storybook frame.
         }
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
     };
 
     return h(
         'div',
         {className: 't-otus-docs-page__source'},
+        open
+            ? h('div', {ref: codeRef}, h(Source, {code: sourceCode, language: 'html'}))
+            : null,
         h(
             'div',
             {className: 't-otus-docs-page__source-actions'},
@@ -90,20 +99,106 @@ function SourceBlock({
                 },
                 open ? 'Скрыть код' : 'Показать код',
             ),
-            open
-                ? h(
-                      'button',
-                      {
-                          type: 'button',
-                          className: 't-otus-docs-page__source-copy',
-                          onClick: copyCode,
-                      },
-                      copied ? 'Скопировано' : 'Скопировать код',
-                  )
-                : null,
+            h(
+                'button',
+                {
+                    type: 'button',
+                    className: 't-otus-docs-page__source-copy',
+                    onClick: copyCode,
+                },
+                copied ? 'Скопировано' : 'Скопировать код',
+            ),
         ),
-        open ? h('div', {ref: codeRef}, h(Source, {of: story.moduleExport})) : null,
+        h('span', {ref: copyTextRef, hidden: true}, sourceCode),
     );
+}
+
+function ApiTable({api}: {api: readonly ApiProperty[]}): React.ReactElement {
+    return h(
+        'table',
+        {className: 't-otus-docs-page__api', 'aria-label': 'API компонента'},
+        h(
+            'thead',
+            null,
+            h(
+                'tr',
+                null,
+                ...['Свойство', 'Тип', 'По умолчанию', 'Описание'].map((label) =>
+                    h('th', {key: label, scope: 'col'}, label),
+                ),
+            ),
+        ),
+        h(
+            'tbody',
+            null,
+            ...api.map(({name, type, defaultValue, description}) =>
+                h(
+                    'tr',
+                    {key: name},
+                    h('th', {scope: 'row'}, h('code', null, name)),
+                    h('td', null, h('code', null, type)),
+                    h('td', null, h('code', null, defaultValue)),
+                    h('td', null, description),
+                ),
+            ),
+        ),
+    );
+}
+
+function useActiveSection(selector: string, destination: string): string {
+    const [active, setActive] = React.useState('');
+
+    React.useEffect(() => {
+        if (!selector) {
+            return;
+        }
+
+        const sections = Array.from(document.querySelectorAll<HTMLElement>(selector));
+        const last = sections.at(-1);
+        const update = (): void => {
+            const current = sections
+                .filter((section) => section.getBoundingClientRect().top <= 96)
+                .at(-1);
+            // Several short sections can share the same final scroll position.
+            const atEnd =
+                last && last.getBoundingClientRect().bottom <= window.innerHeight;
+            const linked =
+                atEnd &&
+                sections.find(
+                    (section) =>
+                        '#' + section.id === destination &&
+                        section.getBoundingClientRect().top >= 0,
+                );
+            const target = linked || (atEnd ? last : (current ?? sections[0]));
+
+            setActive(target ? '#' + target.id : '');
+        };
+        let observer: IntersectionObserver;
+        const observe = (): void => {
+            observer?.disconnect();
+            const bottom = Math.max(0, window.innerHeight - 96);
+            observer = new IntersectionObserver(update, {
+                rootMargin: `0px 0px -${bottom}px 0px`,
+            });
+            sections.forEach((section) => observer.observe(section));
+        };
+        const endObserver = new IntersectionObserver(update, {threshold: 1});
+
+        if (last) {
+            endObserver.observe(last);
+        }
+        observe();
+        window.addEventListener('resize', observe);
+        update();
+
+        return () => {
+            window.removeEventListener('resize', observe);
+            observer.disconnect();
+            endObserver.disconnect();
+        };
+    }, [selector, destination]);
+
+    return active;
 }
 
 export function OtusDocsPage(): React.ReactElement {
@@ -124,20 +219,26 @@ export function OtusDocsPage(): React.ReactElement {
         !primary.parameters.controls?.disable &&
         Object.values(primary.argTypes).some((arg) => arg.control),
     );
-    const metadataGroups: ReadonlyArray<{
-        title: string;
-        names: ReadonlyArray<string>;
-        description?: string;
-    }> = metadata.groups ?? [];
+    const api: readonly ApiProperty[] = metadata.api ?? [];
+    const references: readonly {title: string; href: string}[] =
+        metadata.references ?? [];
+    const showApi = api.length > 0 || hasControls;
+    const metadataGroups: readonly ExampleGroup[] = metadata.groups ?? [];
     const sections: ReadonlyArray<{
         title: string;
         body: string;
-        table?: {columns: ReadonlyArray<string>; rows: ReadonlyArray<ReadonlyArray<string>>};
-    }> = metadata.sections ?? [];
+        table?: {
+            columns: ReadonlyArray<string>;
+            rows: ReadonlyArray<ReadonlyArray<string>>;
+        };
+    }> = (metadata.sections ?? []).filter(
+        (section: unknown) => typeof section === 'object' && section !== null,
+    );
     type StoryGroup = {
         id: string;
         title: string;
         description?: string;
+        details?: ExampleGroup['stories'];
         stories: typeof stories;
     };
     const groups: StoryGroup[] = metadataGroups.length
@@ -146,6 +247,7 @@ export function OtusDocsPage(): React.ReactElement {
                   id: `group-${index}`,
                   title: group.title,
                   description: group.description,
+                  details: group.stories,
                   stories: stories
                       .slice(1)
                       .filter((story) => group.names.includes(story.name)),
@@ -176,16 +278,54 @@ export function OtusDocsPage(): React.ReactElement {
         (preparedMeta.parameters.design?.type === 'figma'
             ? preparedMeta.parameters.design.url
             : null);
-    const tocItems: ReadonlyArray<{href: string; label: string}> = [
+    const tocItems: ReadonlyArray<{
+        href: string;
+        label: string;
+        children?: readonly {href: string; label: string}[];
+    }> = [
         ...(primary ? [{href: '#overview', label: 'Обзор'}] : []),
         ...sections.map((section, index) => ({
             href: `#guide-${index}`,
             label: section.title,
         })),
-        ...groups.map((group) => ({href: `#${group.id}`, label: group.title})),
-        ...(hasControls ? [{href: '#api', label: 'API компонента'}] : []),
-        ...(metadata.related?.length ? [{href: '#related', label: 'Смотрите также'}] : []),
+        ...groups.map((group) => ({
+            href: `#${group.id}`,
+            label: group.title,
+            children: group.stories.map((story) => ({
+                href: `#${story.id}`,
+                label: labels[story.name] ?? story.name,
+            })),
+        })),
+        ...(showApi ? [{href: '#api', label: 'API компонента'}] : []),
+        ...(references.length ? [{href: '#references', label: 'Материалы'}] : []),
+        ...(metadata.related?.length
+            ? [{href: '#related', label: 'Смотрите также'}]
+            : []),
     ];
+
+    // Storybook's base URL points outside the preview iframe.
+    const previewUrl = window.location.pathname + window.location.search;
+    const [destination, setDestination] = React.useState(window.location.hash);
+    const active = useActiveSection(
+        tocItems.map(({href}) => href).join(','),
+        destination,
+    );
+
+    const navigate = (event: React.MouseEvent<HTMLAnchorElement>): void => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        const {hash} = event.currentTarget;
+        const target = document.getElementById(hash.slice(1));
+
+        if (target) {
+            // Hash navigation lets Storybook reset the iframe scroll position.
+            event.preventDefault();
+            target.scrollIntoView();
+            setDestination(hash);
+        }
+    };
 
     React.useEffect(() => {
         const onGlobals = ({globals}: {globals: Record<string, unknown>}): void =>
@@ -212,18 +352,30 @@ export function OtusDocsPage(): React.ReactElement {
     const renderStory = (
         story: NonNullable<typeof primary>,
         main = false,
-    ): React.ReactElement =>
-        h(
+    ): React.ReactElement => {
+        const {parameters} = context.getStoryContext(story);
+        const source = parameters.docs?.source?.code;
+
+        return h(
             'div',
-            {className: 't-otus-docs-page__story'},
+            {
+                className: 't-otus-docs-page__story',
+                'data-catalog-kind': parameters.catalog?.kind,
+            },
             h(Story, {
                 of: story.moduleExport,
                 inline: true,
                 __primary: main,
                 __forceInitialArgs: !main,
             }),
-            h(SourceBlock, {story}),
+            h(SourceBlock, {
+                sourceCode:
+                    typeof source === 'string' && source.trim()
+                        ? source
+                        : getButtonSource(story.name),
+            }),
         );
+    };
 
     return h(
         'div',
@@ -277,7 +429,8 @@ export function OtusDocsPage(): React.ReactElement {
                             ? h(
                                   'a',
                                   {
-                                      className: 't-page-shell__action',
+                                      className:
+                                          't-page-shell__action t-page-shell__action--link',
                                       href: metadata.sourceUrl,
                                       target: '_blank',
                                       rel: 'noreferrer',
@@ -290,7 +443,8 @@ export function OtusDocsPage(): React.ReactElement {
                             ? h(
                                   'a',
                                   {
-                                      className: 't-page-shell__action',
+                                      className:
+                                          't-page-shell__action t-page-shell__action--link',
                                       href: metadata.usageUrl,
                                       target: '_blank',
                                       rel: 'noreferrer',
@@ -299,10 +453,24 @@ export function OtusDocsPage(): React.ReactElement {
                                   'Документация',
                               )
                             : null,
+                        metadata.accessibilityUrl
+                            ? h(
+                                  'a',
+                                  {
+                                      className:
+                                          't-page-shell__action t-page-shell__action--link',
+                                      href: metadata.accessibilityUrl,
+                                      target: '_blank',
+                                      rel: 'noreferrer',
+                                  },
+                                  'Доступность',
+                              )
+                            : null,
                         h(
                             'button',
                             {
-                                className: 't-page-shell__action',
+                                className:
+                                    't-page-shell__action t-page-shell__action--icon',
                                 onClick: copyLink,
                                 type: 'button',
                                 'aria-label': 'Копировать ссылку на страницу',
@@ -327,7 +495,8 @@ export function OtusDocsPage(): React.ReactElement {
                             ? h(
                                   'a',
                                   {
-                                      className: 't-page-shell__action',
+                                      className:
+                                          't-page-shell__action t-page-shell__action--icon',
                                       href: figmaUrl,
                                       target: '_blank',
                                       rel: 'noreferrer',
@@ -342,7 +511,8 @@ export function OtusDocsPage(): React.ReactElement {
                                   h(
                                       'button',
                                       {
-                                          className: 't-page-shell__action',
+                                          className:
+                                              't-page-shell__action t-page-shell__action--icon',
                                           disabled: true,
                                           type: 'button',
                                           'aria-label': 'Figma: макет ещё не привязан',
@@ -364,7 +534,11 @@ export function OtusDocsPage(): React.ReactElement {
                         className: 't-otus-docs-page__toc',
                         'aria-label': 'На этой странице',
                     },
-                    h('p', {className: 't-otus-docs-page__toc-title'}, 'На этой странице'),
+                    h(
+                        'p',
+                        {className: 't-otus-docs-page__toc-title'},
+                        'На этой странице',
+                    ),
                     h(
                         'ul',
                         null,
@@ -372,7 +546,42 @@ export function OtusDocsPage(): React.ReactElement {
                             h(
                                 'li',
                                 {key: item.href},
-                                h('a', {href: item.href}, item.label),
+                                h(
+                                    'a',
+                                    {
+                                        href: previewUrl + item.href,
+                                        target: '_self',
+                                        onClick: navigate,
+                                        className:
+                                            active === item.href
+                                                ? 'is-active'
+                                                : undefined,
+                                        'aria-current':
+                                            active === item.href ? 'location' : undefined,
+                                    },
+                                    item.label,
+                                ),
+                                item.children?.length
+                                    ? h(
+                                          'ul',
+                                          null,
+                                          ...item.children.map((child) =>
+                                              h(
+                                                  'li',
+                                                  {key: child.href},
+                                                  h(
+                                                      'a',
+                                                      {
+                                                          href: previewUrl + child.href,
+                                                          target: '_self',
+                                                          onClick: navigate,
+                                                      },
+                                                      child.label,
+                                                  ),
+                                              ),
+                                          ),
+                                      )
+                                    : null,
                             ),
                         ),
                     ),
@@ -392,7 +601,7 @@ export function OtusDocsPage(): React.ReactElement {
                               ),
                           )
                         : null,
-                    ...(sections).map((section, index) =>
+                    ...sections.map((section, index) =>
                         h(
                             'section',
                             {id: `guide-${index}`, key: `guide-${index}`},
@@ -452,15 +661,25 @@ export function OtusDocsPage(): React.ReactElement {
                                 ...group.stories.map((story) =>
                                     h(
                                         'article',
-                                        {key: story.id},
+                                        {key: story.id, id: story.id},
                                         h('h3', null, labels[story.name] ?? story.name),
+                                        group.details?.[story.name]?.description
+                                            ? h(
+                                                  'p',
+                                                  {
+                                                      className:
+                                                          't-otus-docs-page__group-description',
+                                                  },
+                                                  group.details[story.name]?.description,
+                                              )
+                                            : null,
                                         renderStory(story),
                                     ),
                                 ),
                             ),
                         ),
                     ),
-                    hasControls
+                    showApi
                         ? h(
                               'section',
                               {id: 'api'},
@@ -468,39 +687,70 @@ export function OtusDocsPage(): React.ReactElement {
                               h(
                                   'p',
                                   {className: 't-otus-docs-page__hint'},
-                                  'Свойства, типы и значения по умолчанию.',
+                                  api.length
+                                      ? 'Типы и значения по умолчанию в примере Storybook.'
+                                      : 'Свойства, типы и значения по умолчанию.',
                               ),
+                              api.length
+                                  ? h(ApiTable, {api})
+                                  : h(
+                                        'div',
+                                        {className: 't-otus-docs-page__controls'},
+                                        h(ArgTypes, {of: primary!.moduleExport}),
+                                    ),
+                          )
+                        : null,
+                    references.length
+                        ? h(
+                              'section',
+                              {id: 'references'},
+                              h('h2', null, 'Материалы'),
                               h(
-                                  'div',
-                                  {className: 't-otus-docs-page__controls'},
-                                  h(ArgTypes, {of: primary!.moduleExport}),
+                                  'ul',
+                                  null,
+                                  ...references.map(({href, title}) =>
+                                      h(
+                                          'li',
+                                          {key: href},
+                                          h(
+                                              'a',
+                                              {href, target: '_blank', rel: 'noreferrer'},
+                                              title,
+                                          ),
+                                      ),
+                                  ),
+                              ),
+                          )
+                        : null,
+                    metadata.related?.length
+                        ? h(
+                              'nav',
+                              {
+                                  id: 'related',
+                                  className: 't-page-shell__related',
+                                  'aria-label': 'Смотрите также',
+                              },
+                              h(
+                                  'p',
+                                  {className: 't-page-shell__related-title'},
+                                  'Смотрите также',
+                              ),
+                              ...metadata.related.map(
+                                  (item: {title: string; href: string}) =>
+                                      h(
+                                          'a',
+                                          {
+                                              href: item.href,
+                                              key: item.href,
+                                              target: '_top',
+                                          },
+                                          item.title,
+                                      ),
                               ),
                           )
                         : null,
                 ),
             ),
-            metadata.related?.length
-                ? h(
-                      'nav',
-                      {
-                          id: 'related',
-                          className: 't-page-shell__related',
-                          'aria-label': 'Смотрите также',
-                      },
-                      h(
-                          'p',
-                          {className: 't-page-shell__related-title'},
-                          'Смотрите также',
-                      ),
-                      ...metadata.related.map((item: {title: string; href: string}) =>
-                          h(
-                              'a',
-                              {href: item.href, key: item.href, target: '_top'},
-                              item.title,
-                          ),
-                      ),
-                  )
-                : null,
         ),
     );
 }
