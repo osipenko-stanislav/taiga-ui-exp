@@ -29,7 +29,21 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npm run build:storybook
+      - name: Build wiki preview
+        env:
+          STORYBOOK_BASE_HREF: /taiga-ui-exp/storybook-wiki/
+        run: |
+          npm run build:storybook
+          test -s dist/storybook/index.json
+          mv dist/storybook "$RUNNER_TEMP/wiki"
+      - name: Preserve the deployed Storybook at the site root
+        run: |
+          git fetch --depth=1 origin main
+          test "$(git rev-parse FETCH_HEAD)" = 4b555457c9d86783adb8185b87745d25dd65df41
+          git switch --detach FETCH_HEAD
+          npm run build:storybook
+          test -s dist/storybook/index.json
+          mv "$RUNNER_TEMP/wiki" dist/storybook/storybook-wiki
       - run:
           npx jest --config package.json --runInBand --coverage=false --runTestsByPath
           projects/core/tokens/test/otus-defaults.spec.ts
