@@ -1,12 +1,17 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiCheckboxStory} from './checkbox.component';
+import {exampleSource} from '../site-examples/source';
+import template from '!./checkbox.component.html?otus-source';
+import styles from '!./checkbox.component.less?otus-source';
+import component from '!./checkbox.component.ts?otus-source';
 
 const meta = {
     id: 'components-checkbox',
-    title: 'Компоненты/Переключатели/Checkbox/Настройки',
+    title: 'Компоненты/Checkbox',
     component: TuiCheckboxStory,
     tags: ['autodocs'],
+    parameters: exampleSource(component, template, styles),
     args: {
         label: 'Accept terms',
         checked: false,

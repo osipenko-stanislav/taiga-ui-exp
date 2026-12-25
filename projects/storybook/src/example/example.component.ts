@@ -1,9 +1,10 @@
-import {NgComponentOutlet} from '@angular/common';
 import {ChangeDetectionStrategy, Component, input, type Type} from '@angular/core';
+
+import {TuiExampleHost} from './example-host.directive';
 
 @Component({
     selector: 'tui-example-story',
-    imports: [NgComponentOutlet],
+    imports: [TuiExampleHost],
     templateUrl: './example.component.html',
     styleUrl: './example.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,4 +34,5 @@ export class TuiExampleStory {
         'overview',
         'variations',
     ]);
+    public readonly exampleInputs = input<Record<string, unknown>>({});
 }

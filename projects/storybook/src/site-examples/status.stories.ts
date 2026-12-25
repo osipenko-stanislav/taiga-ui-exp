@@ -2,9 +2,9 @@ import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {exampleSource} from './source';
 import {TuiApplicationStatusExample} from './status.component';
-import template from './status.component.html?otus-source';
-import styles from './status.component.less?otus-source';
-import component from './status.component.ts?otus-source';
+import template from '!./status.component.html?otus-source';
+import styles from '!./status.component.less?otus-source';
+import component from '!./status.component.ts?otus-source';
 
 const meta = {
     id: 'layout-blockstatus-application',

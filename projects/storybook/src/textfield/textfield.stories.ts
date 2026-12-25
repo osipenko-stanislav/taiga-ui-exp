@@ -1,12 +1,17 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiTextfieldStory} from './textfield.component';
+import {exampleSource} from '../site-examples/source';
+import template from '!./textfield.component.html?otus-source';
+import styles from '!./textfield.component.less?otus-source';
+import component from '!./textfield.component.ts?otus-source';
 
 const meta = {
     id: 'components-textfield',
-    title: 'Компоненты/Поля ввода/Input/Настройки',
+    title: 'Компоненты/Input',
     component: TuiTextfieldStory,
     tags: ['autodocs'],
+    parameters: exampleSource(component, template, styles),
     args: {
         label: 'Technology',
         placeholder: 'Enter a value',

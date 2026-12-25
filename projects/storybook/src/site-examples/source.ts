@@ -1,3 +1,12 @@
+// The ! prefix on ?otus-source imports skips compilation while retaining Webpack's asset/source rule.
+function literal(source: string): string {
+    return (
+        '`' +
+        source.replaceAll('\\', '\\\\').replaceAll('`', '\\`').replaceAll('${', '\\${') +
+        '`'
+    );
+}
+
 export function exampleSource(
     component: string,
     template: string,
@@ -10,11 +19,11 @@ export function exampleSource(
                 code: component
                     .replace(
                         /templateUrl: '[^']+'/u,
-                        () => 'template: ' + JSON.stringify(template),
+                        () => 'template: ' + literal(template),
                     )
                     .replace(
                         /styleUrl: '[^']+'/u,
-                        () => 'styles: [' + JSON.stringify(styles) + ']',
+                        () => 'styles: [' + literal(styles) + ']',
                     ),
             },
         },

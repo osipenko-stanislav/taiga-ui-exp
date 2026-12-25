@@ -1,9 +1,9 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiPromoExample} from './promo.component';
-import template from './promo.component.html?otus-source';
-import styles from './promo.component.less?otus-source';
-import component from './promo.component.ts?otus-source';
+import template from '!./promo.component.html?otus-source';
+import styles from '!./promo.component.less?otus-source';
+import component from '!./promo.component.ts?otus-source';
 import {exampleSource} from './source';
 
 const meta = {

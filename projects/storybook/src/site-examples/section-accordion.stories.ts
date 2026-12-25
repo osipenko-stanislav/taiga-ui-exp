@@ -1,9 +1,9 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiSiteSectionAccordionExample} from './section-accordion.component';
-import template from './section-accordion.component.html?otus-source';
-import styles from './section-accordion.component.less?otus-source';
-import component from './section-accordion.component.ts?otus-source';
+import template from '!./section-accordion.component.html?otus-source';
+import styles from '!./section-accordion.component.less?otus-source';
+import component from '!./section-accordion.component.ts?otus-source';
 import {exampleSource} from './source';
 
 const meta = {

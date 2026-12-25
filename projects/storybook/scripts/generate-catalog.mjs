@@ -8,6 +8,8 @@ import ts from 'typescript';
 
 import {generateOtusColors} from '../../styles/scripts/generate-otus-colors.mjs';
 import {generateOtusMotion} from '../../styles/scripts/generate-otus-motion.mjs';
+import docsCopy from '../src/docs/catalog-copy.json' with {type: 'json'};
+import {demoApi, inlineExample} from './docs-api.mjs';
 import {pageMetadata} from './catalog-metadata.mjs';
 import {readNavigation} from './catalog-navigation.mjs';
 import {pagePreviews, previewSource} from './page-previews.mjs';
@@ -20,6 +22,8 @@ const generatedFiles = new Set();
 const otusColorMapping = await generateOtusColors(root);
 const otusMotionMapping = await generateOtusMotion(root);
 const quote = (value) => JSON.stringify(value);
+const controlType = (type) =>
+    type === 'boolean' ? 'boolean' : /number|integer/.test(type) ? 'number' : /string/.test(type) ? 'text' : 'select';
 const stylePageTitles = new Map([
     ['/breakpoints', ['Основы', 'Сетка/Брейкпоинты']],
     ['/colors', ['Основы', 'Цвета/Семантические цвета']],
@@ -111,6 +115,7 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
     const source = await readOptional(path.join(group, 'index.ts'));
     const id = toId(page.path.join('/'));
     const metadata = pageMetadata(page);
+    const copy = docsCopy[id];
     const title = stylePageTitles.has(page.route) ? stylePageTitles.get(page.route).join('/') : metadata.title;
     const names = exampleNames(source);
     const definitions = [];
@@ -133,11 +138,12 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
             name: preview.name,
             exportName: preview.exportName,
             importPath: `./${stem}.component`,
-            html: preview.template,
+            html: preview.code ?? preview.template,
             source: path.relative(root, path.join(group, 'index.ts')),
             kind: preview.exportName === 'ApiPreview' ? 'api' : 'gallery',
             sections:
                 preview.exportName === 'ApiPreview' ? ['overview', 'api', 'variations'] : ['overview', 'variations'],
+            controls: preview.controls ?? [],
         });
     }
 
@@ -148,16 +154,49 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
             name: names[number - 1] || `Example ${number}`,
             exportName: `Example${number}`,
             importPath: path.relative(generatedRoot, filename).replace(/\.ts$/, ''),
-            html: await readOptional(filename.replace(/\.ts$/, '.html')),
+            html: (await readOptional(filename.replace(/\.ts$/, '.html'))) || inlineExample(await readFile(filename, 'utf8')),
             source: path.relative(root, filename),
             kind: 'example',
             sections: ['overview', 'variations'],
+            controls: [],
+        });
+    }
+
+    if (
+        definitions.length &&
+        !definitions.some((definition) => definition.name === 'Playground') &&
+        /\/(?:components|directives|charts|layout|navigation)\//.test(page.route)
+    ) {
+        const firstExample = definitions[0];
+
+        definitions.unshift({
+            ...firstExample,
+            name: 'Playground',
+            exportName: 'Playground',
+            kind: 'playground',
         });
     }
 
     if (!definitions.length) {
         continue;
     }
+
+    const usageUrl = 'https://taiga-ui.dev' + page.route;
+    const sourceUrl = 'https://github.com/taiga-family/taiga-ui/tree/main/' + path.relative(root, group);
+    const docs = copy
+        ? {
+              description: copy.description,
+              sections: [{title: 'Когда использовать', body: copy.usage}],
+              api: copy.api ?? demoApi(id, template, source),
+              sourceUrl,
+              usageUrl,
+              accessibilityUrl: 'https://www.w3.org/WAI/ARIA/apg/patterns/',
+              references: [
+                  {title: 'Примеры в Taiga UI', href: usageUrl},
+                  {title: 'Исходники примеров', href: sourceUrl + '/index.ts'},
+              ],
+          }
+        : {description: metadata.description};
 
     const stories = definitions.map(
         (definition) => `export const ${definition.exportName}: Story = {
@@ -170,9 +209,16 @@ for (const page of navigation.filter((page) => page.directory && page.route !== 
         related: ${quote(metadata.related)},
         sections: ${quote(definition.sections)},
     },
+${definition.controls.length ? `    argTypes: {\n${definition.controls.map((control) => {
+    const {property, type} = control;
+    return `        ${property}: {control: ${quote(controlType(type))}, description: ${quote(type)}},`;
+}).join('\n')}\n    },\n` : ''}
     parameters: {
         catalog: {source: ${quote(definition.source)}, kind: ${quote(definition.kind)}, route: ${quote(page.route)}},
-        docs: {source: {code: ${quote(definition.html)}, language: 'html'}},
+        docs: ${quote({
+            description: copy?.examples[definition.exportName] ? {story: copy.examples[definition.exportName]} : undefined,
+            source: {code: definition.html, language: 'html'},
+        })},
     },
 };`,
     );
@@ -188,23 +234,21 @@ const meta = {
     component: TuiExampleStory,
     tags: ['autodocs'],
     parameters: {
-        controls: {disable: true},
-        otus: {
-            description: ${quote(metadata.description)},
-            figmaUrl: ${quote(metadata.figmaUrl)},
-            related: ${quote([
+        otus: ${quote({
+            ...docs,
+            figmaUrl: metadata.figmaUrl,
+            related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
                 {title: 'Начало работы', href: './?path=/story/начало-работы--all'},
-            ])},
-            sections: ['overview', 'api', 'variations'],
-        },
+            ],
+        })},
     },
-    render: (args, {loaded}) => ({props: {...args, example: loaded['example']}}),
+    render: (args, {loaded}) => ({props: {...args, example: loaded['example'], exampleInputs: args}}),
 } satisfies Meta<TuiExampleStory>;
 
 export default meta;
 
-type Story = StoryObj<TuiExampleStory>;
+type Story = StoryObj<Record<string, unknown>>;
 
 ${stories.join('\n\n')}
 `;

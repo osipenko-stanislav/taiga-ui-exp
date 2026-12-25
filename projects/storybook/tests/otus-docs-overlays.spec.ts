@@ -9,8 +9,15 @@ test('Docs keeps Select and Dropdown overlays interactive and inside the viewpor
     ]) {
         await page.goto(`/?path=/docs/${id}`);
         const docs = page.frameLocator('#storybook-preview-iframe');
-        const control = docs.getByRole('combobox').first();
-        await control.click();
+        if (id === 'components-dropdown-dropdownselection--docs') {
+            const message = docs.locator('textarea[tuiTextarea]').first();
+
+            await message.fill('');
+            await message.pressSequentially('@');
+        } else {
+            await docs.getByRole('combobox').first().click();
+        }
+
         await expect(
             docs.locator('[role="listbox"]:visible, [role="option"]:visible').first(),
         ).toBeVisible();

@@ -1,13 +1,19 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiOtusTabsStory} from './otus-tabs.component';
+import {exampleSource} from '../site-examples/source';
+import template from '!./otus-tabs.component.html?otus-source';
+import styles from '!./otus-tabs.component.less?otus-source';
+import component from '!./otus-tabs.component.ts?otus-source';
 
 const meta = {
     id: 'navigation-tabs-otus-experimental',
     title: 'Эксперименты/Вкладки/OTUS',
     component: TuiOtusTabsStory,
+    tags: ['autodocs'],
     args: {size: 'l'},
     parameters: {
+        ...exampleSource(component, template, styles),
         controls: {disable: true},
         design: {
             type: 'figma',
@@ -18,4 +24,4 @@ const meta = {
 
 export default meta;
 
-export const Playground: StoryObj<TuiOtusTabsStory> = {name: 'Табы и таблиния'};
+export const Playground: StoryObj<TuiOtusTabsStory> = {name: 'Табы и состояния'};
