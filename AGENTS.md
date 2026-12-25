@@ -219,6 +219,22 @@ restyling components:
 Prefer simple conditions, shallow CSS selectors, and tests of observable behavior. Judge a change by both the resulting
 appearance and how easily Taiga UI can be updated afterward; a small diff alone does not guarantee a safe change.
 
+## Storybook documentation rules
+
+- Keep each component group structured as `Docs`, `Playground`, `Example 1`, `Example 2` and later examples. Preserve
+  legacy story IDs when renaming a visible story. Generated API Preview stories use the visible name `Playground`.
+- Put interactive properties in Storybook Controls. Canvas content must show the component and its documentation, not a
+  second settings panel. API tables in generated previews are read-only.
+- Keep variants and states in separate stories. Do not compress unrelated states into one horizontal example row.
+- Store component-specific descriptions in `projects/storybook/src/docs/page-metadata.ts`. The catalog fallback must
+  provide a useful purpose-oriented description for every generated component.
+- Source blocks must use the current story's `parameters.docs.source.code`. Do not reuse Button source for another
+  component. Follow the Carbon order of preview, code block, then copy and visibility actions below the block.
+- Change `projects/storybook/scripts/generate-catalog.mjs`, `projects/storybook/scripts/page-previews.mjs` or the
+  shared Docs components for structural changes. Regenerate the catalog instead of editing `projects/storybook/src/generated`.
+- Verify changed documentation with TypeScript and focused Storybook browser checks. Check both the Controls panel and
+  the canvas, including mobile width when the layout changes.
+
 ## Deprecated APIs
 
 - Never use deprecated methods, utilities, or constants from libraries, frameworks, or project code.

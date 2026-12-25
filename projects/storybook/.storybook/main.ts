@@ -40,7 +40,17 @@ const config: StorybookConfig = {
         {from: '../src/site-examples/assets', to: '/assets/univer-site'},
     ],
     core: {disableTelemetry: true},
-    managerHead: (head) => `${head}${storyRedirects}`,
+    managerHead: (head) => `${head}${storyRedirects}
+        <style>
+            .sb-bar button:hover,
+            .sb-bar [role='button']:hover {
+                color: #131315 !important;
+            }
+            .sb-bar button:hover svg,
+            .sb-bar [role='button']:hover svg {
+                color: currentColor !important;
+            }
+        </style>`,
     previewHead: (head) =>
         `${head}${storyRedirects}<base href="${process.env['STORYBOOK_BASE_HREF'] ?? '/'}" />`,
     webpackFinal: (configuration) => {

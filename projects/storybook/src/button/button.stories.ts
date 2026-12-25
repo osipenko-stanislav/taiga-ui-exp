@@ -2,6 +2,25 @@ import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiButtonStory} from './button.component';
 
+const iconLabels = {
+    '': 'Без иконки',
+    '@otus.outline.plus-lined': 'Добавить',
+    '@otus.outline.arrow-right-lined': 'Вправо',
+    '@otus.outline.check-lined': 'Подтвердить',
+    '@otus.outline.x-lined': 'Закрыть',
+    '@otus.outline.heart-lined': 'Сердце',
+    '@otus.outline.calendar-lined': 'Календарь',
+    '@otus.outline.download-01-lined': 'Скачать',
+    '@otus.outline.edit-01-lined': 'Редактировать',
+    '@otus.outline.user-01-lined': 'Пользователь',
+    '@otus.outline.trash-01-lined': 'Удалить',
+};
+
+const iconControl = {
+    control: {type: 'select', labels: iconLabels},
+    options: Object.keys(iconLabels),
+} as const;
+
 const meta = {
     id: 'components-button',
     title: 'Компоненты/Button',
@@ -46,8 +65,8 @@ const meta = {
         size: {control: 'select', options: ['xs', 's', 'm', 'l']},
         disabled: {control: 'boolean'},
         loading: {control: 'boolean', description: 'TuiButtonLoading directive'},
-        iconStart: {control: 'text'},
-        iconEnd: {control: 'text'},
+        iconStart: iconControl,
+        iconEnd: iconControl,
         state: {control: 'select', options: [null, 'hover', 'active', 'disabled']},
         focus: {control: 'select', options: [null, true, false]},
     },

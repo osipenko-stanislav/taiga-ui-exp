@@ -25,13 +25,33 @@ export function pagePreviews(template, page) {
             const contents = tabContents(template, node);
 
             if (contents.includes('<tui-doc-demo')) {
+                const controls = [...contents.matchAll(/<tr\s+[^>]*name="([^"]+)"[^>]*type="([^"]+)"[^>]*\[items\]="([^"]+)"[^>]*\[\(value\)\]="([^"]+)"/g)].map(
+                    ([, name, type, items, property]) => ({name, type, items, property}),
+                );
+                controls.push(
+                    ...[...contents.matchAll(/<tr\s+[^>]*name="([^"]+)"[^>]*type="([^"]+)"[^>]*\[\(value\)\]="([^"]+)"/g)]
+                        .filter(([, , , property]) => !controls.some((control) => control.property === property))
+                        .map(([, name, type, property]) => ({name, type, property})),
+                );
+                const uniqueControls = [...new Map(controls.map((control) => [control.property, control])).values()];
                 previews.push({
-                    name: 'API Preview',
+                    name: 'Playground',
                     exportName: 'ApiPreview',
+                    code: contents
+                        .replace(/<table\s+tuiDocAPI\b[\s\S]*?<\/table>/g, '')
+                        .replace(/<\/?tui-doc-demo\b[^>]*>/g, '')
+                        .trim(),
+                    controls: uniqueControls,
+                    inputNames: uniqueControls.map(({property}) => property),
                     template: contents
                         .replaceAll('<tui-doc-demo', '<tui-doc-demo embedded="true" sticky="false"')
-                        .replace(/(<table\s+tuiDocAPI)/, '<div id="api">$1')
-                        .replace(/(<\/table>)/, '$1</div>'),
+                        .replace(/<tui-doc-demo[^>]*>/g, '')
+                        .replaceAll('</tui-doc-demo>', '')
+                        .replaceAll(' tuiDocAPIItem', '')
+                        .replaceAll(' tuiDocAPI', '')
+                        .replaceAll(/\s+\[\(value\)\]="[^"]+"/g, '')
+                        .replaceAll(/\s+\[items\]="[^"]+"/g, '')
+                        .replace(/(<table\s+tuiDocAPI)/, '<div id="api">$1'),
                 });
             }
         }
@@ -178,7 +198,9 @@ export function previewSource(source, originalFile, generatedFile, htmlFile) {
     ]);
 
     try {
-        return `// Generated from ${originalFile.split('/projects/')[1]}. Edit the demo source instead.\n${ts.createPrinter().printFile(transformed.transformed[0])}`;
+        const printed = ts.createPrinter().printFile(transformed.transformed[0]);
+
+        return `// Generated from ${originalFile.split('/projects/')[1]}. Edit the demo source instead.\n${printed}`;
     } finally {
         transformed.dispose();
     }

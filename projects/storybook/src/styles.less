@@ -17,9 +17,16 @@
 html,
 body {
     margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
     font: var(--tui-typography-body-m);
     background: var(--tui-background-base);
     color: var(--tui-text-primary);
+}
+
+tui-root main {
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 // Navigation headers span 100vw. Keep wide demo controls scrollable inside the canvas.

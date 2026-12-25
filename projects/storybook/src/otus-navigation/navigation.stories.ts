@@ -1,12 +1,17 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiOtusNavigationStory} from './navigation.component';
+import {exampleSource} from '../site-examples/source';
+import template from '!./navigation.component.html?otus-source';
+import styles from '!./navigation.component.less?otus-source';
+import component from '!./navigation.component.ts?otus-source';
 
 const meta = {
     id: 'navigation-otus-experiment',
     title: 'Эксперименты/Навигация/OTUS',
     component: TuiOtusNavigationStory,
     tags: ['autodocs'],
+    parameters: exampleSource(component, template, styles),
     args: {
         zone: 'student',
         size: 'm',

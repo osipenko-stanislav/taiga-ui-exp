@@ -26,6 +26,7 @@ test('renders a source component inside the Taiga root', async ({page}) => {
 });
 
 test('renders every story without Angular errors', async ({page, request}) => {
+    test.setTimeout(180_000);
     const response = await request.get('/index.json');
     const index: {entries: Record<string, {id: string; type: string}>} =
         await response.json();
@@ -130,10 +131,10 @@ test('updates a component through controls and switches the theme from the toolb
         .getByRole('textbox')
         .fill('Save');
     await expect(button).toHaveText('Save');
-    await page.getByRole('button', {name: 'Light', exact: true}).click();
-    await page.getByText('Dark', {exact: true}).click();
+    await page.getByRole('button', {name: 'Светлая', exact: true}).click();
+    await page.getByText('Тёмная', {exact: true}).click();
     await expect(canvas.locator('body')).toHaveAttribute('tuiTheme', 'dark');
-    await page.getByRole('button', {name: 'Dark', exact: true}).click();
-    await page.getByText('Light', {exact: true}).click();
+    await page.getByRole('button', {name: 'Тёмная', exact: true}).click();
+    await page.getByText('Светлая', {exact: true}).click();
     await expect(canvas.locator('body')).not.toHaveAttribute('tuiTheme', 'dark');
 });

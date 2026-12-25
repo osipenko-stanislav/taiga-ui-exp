@@ -279,6 +279,8 @@
     margin: -0.375rem;
 }
 // Generated previews still include demo property rows. Remove when the catalog omits them.
+.t-otus-docs-page__story otus-tabs-story table[tuiDocAPI],
+.t-otus-docs-page__story otus-navigation-story .t-otus-navigation-settings,
 .t-otus-docs-page__story[data-catalog-kind='api'] table:has(tr[name][type], tbody[tuiDocAppearance]) {
     display: none;
 }
@@ -305,50 +307,29 @@
     min-block-size: 0;
     overflow: visible;
 }
-@media (width > 60rem) {
-    .t-otus-docs-page .t-page-shell__main {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 15rem;
-        column-gap: 2rem;
-    }
-    .t-otus-docs-page .t-page-shell__header {
-        grid-column: 1 / -1;
-    }
-    .t-otus-docs-page__toc {
-        grid-area: 2 / 2;
-        position: sticky;
-        inset-block-start: 1rem;
-        align-self: start;
-        max-block-size: calc(100vh - 2rem);
-        overflow-y: auto;
-    }
-}
 .t-otus-docs-page__toc {
     margin: 0 0 2rem;
-    font: var(--tui-typography-body-s);
     ul {
         margin: 0;
-        padding: 0;
-        list-style: none;
+        padding-inline-start: 1.5rem;
+        list-style: disc;
     }
     ul ul {
-        padding-inline-start: 1rem;
+        list-style: circle;
+    }
+    li {
+        margin-block: 0.375rem;
     }
     a {
-        display: block;
-        padding: 0.375rem 0.75rem;
-        border-inline-start: 2px solid var(--tui-border-normal);
-        color: var(--tui-text-secondary);
-        text-decoration: none;
-        outline-offset: -2px;
+        color: var(--tui-text-link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
         &:hover {
-            background: var(--tui-background-neutral-1);
             color: var(--tui-text-primary);
         }
         &.is-active {
-            border-color: var(--tui-text-link);
-            color: var(--tui-text-link);
             font-weight: 600;
+            text-decoration-thickness: 2px;
         }
     }
     &-title {
@@ -362,6 +343,7 @@
 .t-otus-docs-page__api {
     inline-size: 100%;
     border-collapse: collapse;
+    overflow-wrap: anywhere;
     text-align: start;
     font: var(--tui-typography-body-s);
     th,

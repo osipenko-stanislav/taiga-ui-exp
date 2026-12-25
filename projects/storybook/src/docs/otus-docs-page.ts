@@ -3,6 +3,8 @@ import {ArgTypes, DocsContext, Source, Story, useOf} from '@storybook/addon-docs
 import {GLOBALS_UPDATED} from 'storybook/internal/core-events';
 
 import {type ApiProperty, type ExampleGroup, OTUS_PAGE_METADATA} from './page-metadata';
+import {storySource, type StorySource} from './story-source';
+import {MANUAL_DOCS} from './manual-docs';
 import figmaLogo from '../../../icons/assets/Figma Logo Full Color.svg';
 
 const h = React.createElement;
@@ -25,6 +27,14 @@ const labels: Readonly<Record<string, string>> = {
     Hover: 'Наведение',
     Active: 'Нажатие',
     Focus: 'Фокус с клавиатуры',
+    Filled: 'С заполненным значением',
+    Checked: 'Выбран',
+    Indeterminate: 'Частичный выбор',
+    'Disabled Checked': 'Выбран и недоступен',
+    Invalid: 'Ошибка',
+    Valid: 'Корректное значение',
+    Readonly: 'Только чтение',
+    'With Dropdown': 'С подсказками',
 };
 
 function FigmaMark(): React.ReactElement {
@@ -37,55 +47,26 @@ function FigmaMark(): React.ReactElement {
     });
 }
 
-function getButtonSource(storyName: string): string {
-    const attributes: Readonly<Record<string, string>> = {
-        Secondary: 'appearance="secondary"',
-        Disabled: 'disabled',
-        Loading: 'loading',
-        'With Icons':
-            'iconStart="@otus.outline.plus-lined" iconEnd="@otus.outline.arrow-right-lined"',
-        Hover: 'state="hover"',
-        Active: 'state="active"',
-        Focus: 'focus',
-    };
-    const attribute = attributes[storyName];
-
-    return `<button tuiButton type="button"${attribute ? ` ${attribute}` : ''}>${
-        labels[storyName] ?? storyName
-    }</button>`;
-}
-
-function SourceBlock({sourceCode}: {sourceCode: string}): React.ReactElement {
+function SourceBlock({code, language}: StorySource): React.ReactElement {
     const [open, setOpen] = React.useState(false);
-    const [copied, setCopied] = React.useState(false);
-    const codeRef = React.useRef<HTMLElement | null>(null);
-    const copyTextRef = React.useRef<HTMLElement | null>(null);
+    const [status, setStatus] = React.useState('Скопировать код');
 
     const copyCode = async (): Promise<void> => {
-        const code = codeRef.current;
-
-        if (!code && !copyTextRef.current) {
-            return;
-        }
-
         try {
-            const text = copyTextRef.current?.textContent ?? code?.innerText ?? '';
             const clipboard = window.top?.navigator.clipboard ?? navigator.clipboard;
 
-            await clipboard.writeText(text);
+            await clipboard.writeText(code);
+            setStatus('Скопировано');
         } catch {
-            // Clipboard can be unavailable in an embedded Storybook frame.
+            setStatus('Не удалось скопировать');
         }
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
+        setTimeout(() => setStatus('Скопировать код'), 1500);
     };
 
     return h(
         'div',
         {className: 't-otus-docs-page__source'},
-        open
-            ? h('div', {ref: codeRef}, h(Source, {code: sourceCode, language: 'html'}))
-            : null,
+        open ? h(Source, {code, language}) : null,
         h(
             'div',
             {className: 't-otus-docs-page__source-actions'},
@@ -106,10 +87,9 @@ function SourceBlock({sourceCode}: {sourceCode: string}): React.ReactElement {
                     className: 't-otus-docs-page__source-copy',
                     onClick: copyCode,
                 },
-                copied ? 'Скопировано' : 'Скопировать код',
+                status,
             ),
         ),
-        h('span', {ref: copyTextRef, hidden: true}, sourceCode),
     );
 }
 
@@ -134,7 +114,7 @@ function ApiTable({api}: {api: readonly ApiProperty[]}): React.ReactElement {
             ...api.map(({name, type, defaultValue, description}) =>
                 h(
                     'tr',
-                    {key: name},
+                    {key: name + ':' + type},
                     h('th', {scope: 'row'}, h('code', null, name)),
                     h('td', null, h('code', null, type)),
                     h('td', null, h('code', null, defaultValue)),
@@ -153,7 +133,11 @@ function useActiveSection(selector: string, destination: string): string {
             return;
         }
 
-        const sections = Array.from(document.querySelectorAll<HTMLElement>(selector));
+        const sections = Array.from(
+            document.querySelectorAll<HTMLElement>(
+                '.t-otus-docs-page .t-page-shell__content > :is(' + selector + ')',
+            ),
+        );
         const last = sections.at(-1);
         const update = (): void => {
             const current = sections
@@ -209,6 +193,7 @@ export function OtusDocsPage(): React.ReactElement {
     const metadata = {
         ...preparedMeta.parameters.otus,
         ...OTUS_PAGE_METADATA[preparedMeta.id],
+        ...MANUAL_DOCS[preparedMeta.id],
     };
     const titleParts = preparedMeta.title
         .split('/')
@@ -269,6 +254,18 @@ export function OtusDocsPage(): React.ReactElement {
                       .filter((story) => statePattern.test(story.id)),
               },
           ].filter((group) => group.stories.length);
+    if (metadataGroups.length) {
+        const remaining = stories
+            .slice(1)
+            .filter(
+                (story) =>
+                    !metadataGroups.some((group) => group.names.includes(story.name)),
+            );
+
+        if (remaining.length) {
+            groups.push({id: 'variants', title: 'Другие варианты', stories: remaining});
+        }
+    }
     const [copyStatus, setCopyStatus] = React.useState('');
     const [mode, setMode] = React.useState<Record<string, unknown>>(() =>
         primary ? context.getStoryContext(primary).globals : {},
@@ -317,11 +314,15 @@ export function OtusDocsPage(): React.ReactElement {
         }
 
         const {hash} = event.currentTarget;
-        const target = document.getElementById(hash.slice(1));
+        const target =
+            document.querySelector(
+                '.t-otus-docs-page .t-page-shell__content > ' + hash,
+            ) ?? document.getElementById(hash.slice(1));
 
         if (target) {
             // Hash navigation lets Storybook reset the iframe scroll position.
             event.preventDefault();
+            window.history.replaceState(window.history.state, '', previewUrl + hash);
             target.scrollIntoView();
             setDestination(hash);
         }
@@ -349,12 +350,25 @@ export function OtusDocsPage(): React.ReactElement {
         }
     };
 
+    const describe = (
+        group: StoryGroup,
+        story: NonNullable<typeof primary>,
+    ): string | undefined =>
+        group.details?.[story.name]?.description ??
+        metadata.examples?.[story.id.slice(story.id.lastIndexOf('--') + 2)] ??
+        story.parameters.docs?.description?.story;
+
     const renderStory = (
         story: NonNullable<typeof primary>,
         main = false,
     ): React.ReactElement => {
-        const {parameters} = context.getStoryContext(story);
-        const source = parameters.docs?.source?.code;
+        const {parameters, initialArgs} = context.getStoryContext(story);
+        const source = storySource(
+            preparedMeta.id,
+            initialArgs,
+            parameters.docs?.source,
+            metadata.selector,
+        );
 
         return h(
             'div',
@@ -368,12 +382,7 @@ export function OtusDocsPage(): React.ReactElement {
                 __primary: main,
                 __forceInitialArgs: !main,
             }),
-            h(SourceBlock, {
-                sourceCode:
-                    typeof source === 'string' && source.trim()
-                        ? source
-                        : getButtonSource(story.name),
-            }),
+            source ? h(SourceBlock, source) : null,
         );
     };
 
@@ -663,14 +672,14 @@ export function OtusDocsPage(): React.ReactElement {
                                         'article',
                                         {key: story.id, id: story.id},
                                         h('h3', null, labels[story.name] ?? story.name),
-                                        group.details?.[story.name]?.description
+                                        describe(group, story)
                                             ? h(
                                                   'p',
                                                   {
                                                       className:
                                                           't-otus-docs-page__group-description',
                                                   },
-                                                  group.details[story.name]?.description,
+                                                  describe(group, story),
                                               )
                                             : null,
                                         renderStory(story),
@@ -688,7 +697,7 @@ export function OtusDocsPage(): React.ReactElement {
                                   'p',
                                   {className: 't-otus-docs-page__hint'},
                                   api.length
-                                      ? 'Типы и значения по умолчанию в примере Storybook.'
+                                      ? 'Типы и значения в примере Storybook. Прочерк означает, что значение не задано или зависит от настроек.'
                                       : 'Свойства, типы и значения по умолчанию.',
                               ),
                               api.length

@@ -1,9 +1,9 @@
 import {type Meta, type StoryObj} from '@storybook/angular';
 
 import {TuiSiteNavigationExample} from './navigation.component';
-import template from './navigation.component.html?otus-source';
-import styles from './navigation.component.less?otus-source';
-import component from './navigation.component.ts?otus-source';
+import template from '!./navigation.component.html?otus-source';
+import styles from '!./navigation.component.less?otus-source';
+import component from '!./navigation.component.ts?otus-source';
 import {exampleSource} from './source';
 
 const meta = {

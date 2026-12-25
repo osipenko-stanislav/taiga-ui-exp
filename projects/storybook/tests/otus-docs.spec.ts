@@ -148,7 +148,10 @@ test('Button Docs separates examples and tracks sections in the wiki navigation'
     ).not.toBe('rgba(0, 0, 0, 0)');
     const toc = page.getByRole('navigation', {name: 'На этой странице'});
     await expect(toc.locator(':scope > ul > li')).toHaveCount(10);
-    await expect(toc).toHaveCSS('position', 'sticky');
+    await expect(toc).toHaveCSS('position', 'static');
+    expect((await toc.boundingBox())!.y).toBeLessThan(
+        (await page.locator('#overview').boundingBox())!.y,
+    );
     const active = toc.locator('a.is-active[aria-current="location"]');
     await expect(active).toHaveAttribute('href', /#overview$/);
     for (const href of ['#guide-1', '#group-1', '#api']) {
@@ -182,3 +185,64 @@ test('Generated Docs keep property tables out of live examples', async ({page}) 
     await expect(page.locator('[id^="guide-"] h2:empty')).toHaveCount(0);
     await expect(page.locator('#api table').first()).toBeVisible();
 });
+
+test('Button source and clipboard keep the story label independent of the heading', async ({
+    page,
+    context,
+}) => {
+    await context.grantPermissions(['clipboard-write', 'clipboard-read']);
+    await page.goto('/iframe.html?viewMode=docs&id=components-button--docs');
+    const card = page.locator('#components-button--disabled');
+    await expect(card.locator('h3')).toHaveText('Недоступна');
+    await card.getByRole('button', {name: 'Показать код'}).click();
+    const expected = '<button tuiButton type="button" disabled>Continue</button>';
+    await expect(card.locator('pre')).toHaveText(expected);
+    await card.getByRole('button', {name: 'Скопировать код'}).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
+});
+
+for (const [id, story, snippet, property] of [
+    ['components-accordion', 'example-1', '<tui-accordion>', 'closeOthers'],
+    ['components-compass', 'example-2', '<tui-compass [degrees]="degrees" />', 'degrees'],
+    ['components-checkbox', 'disabled', '<storybook-checkbox', 'checked'],
+    ['components-textfield', 'filled', 'value="Angular"', 'placeholder'],
+    ['univer-site-registration', 'dialog', '[inDialog]="true"', 'inDialog'],
+    ['univer-site-sections', 'faq-expanded', '[openQuestions]="true"', 'section'],
+    ['navigation-otus-experiment', 'employee', 'zone="employee"', 'zone'],
+    ['navigation-tabs-otus-experimental', '', '<otus-tabs-story', 'appearance'],
+] as const) {
+    test(`Wiki, example source and API belong to ${id}`, async ({page}) => {
+        await page.goto(`/iframe.html?viewMode=docs&id=${id}--docs`);
+        const toc = page.getByRole('navigation', {name: 'На этой странице'});
+        await expect(toc).toHaveCSS('position', 'static');
+        await expect(page.locator('#guide-0 p')).toContainText(/\p{Script=Cyrillic}/u);
+        const card = page.locator(story ? `#${id}--${story}` : '#overview');
+        if (story) {
+            await expect(card.locator(':scope > h3 + p')).toContainText(
+                /\p{Script=Cyrillic}/u,
+            );
+        }
+        await card.getByRole('button', {name: 'Показать код'}).click();
+        await expect(card.locator('.t-otus-docs-page__source pre')).toContainText(
+            snippet,
+        );
+        if (!['components-accordion', 'components-compass'].includes(id)) {
+            await expect(card.locator('.t-otus-docs-page__source pre')).toContainText(
+                '@Component(',
+            );
+            await expect(card.locator('.t-otus-docs-page__source pre')).not.toContainText(
+                '__decorate',
+            );
+        }
+        await toc.getByRole('link', {name: 'API компонента'}).click();
+        const api = page.getByRole('table', {name: 'API компонента'});
+        await expect(api).toBeInViewport();
+        await expect(
+            api.getByRole('rowheader', {name: property, exact: true}),
+        ).toBeVisible();
+        await expect(api.locator('input, select, button')).toHaveCount(0);
+        await expect(
+            page.locator('.t-otus-docs-page__story table[tuiDocAPI]:visible'),
+        ).toHaveCount(0);
+    });
+}

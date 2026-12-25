@@ -64,6 +64,32 @@ catalog (overview-catalog--all) links to the generated demo pages. Navigation is
 `pages.ts`, `demo-routes.ts` and `app.routes.ts`. The sidebar uses localized groups and keeps stable story IDs for
 links.
 
+## Component documentation rules
+
+Every component group follows the same Storybook structure
+
+- `Docs` is the documentation page
+- `Playground` is the interactive technical example
+- `Example 1`, `Example 2` and later entries are separate usage examples
+
+The generated API Preview keeps its legacy story ID for existing links, but its visible name is `Playground`. Pages
+without an API Preview receive a Playground based on the first standalone example. Do not combine variants and states
+into one story row when separate stories make the page easier to scan.
+
+All component descriptions belong to `projects/storybook/src/docs/page-metadata.ts` when they need product-specific
+wording. The catalog fallback in `scripts/catalog-metadata.mjs` must still provide a useful description for every
+generated component. Descriptions explain the component's purpose and the scenarios covered by the page. Avoid empty,
+placeholder or implementation-only descriptions.
+
+Interactive component properties belong in Storybook Controls. Do not add settings panels, theme switches or API
+property editors inside a component's canvas. API tables in generated previews are read-only documentation. Use the
+shared `TuiExampleHost` path when a generated component needs Storybook args assigned to an existing demo class.
+
+Every example renders its actual story source in the code block. The source block follows the Carbon pattern: preview,
+formatted dark code block, then actions below the code. Copy and visibility controls stay below the code and never sit
+in a side column. Change the generator or `OtusDocsPage`, then regenerate the catalog. Never edit `src/generated`
+files directly.
+
 Numbered examples load the original standalone components on demand. API Preview stories retain the demo's live
 controls, template references, state and component styles. Generated API components extract the complete API tab while
 omitting documentation-only source imports. The generator adds explicit zero-argument constructors to Array-based pages

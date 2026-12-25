@@ -37,7 +37,7 @@ export function pageMetadata(page) {
     return {
         category,
         title,
-        description: `Интерактивная документация ${normalizedPath.at(-1) ?? 'компонента'}: пример, варианты и исходная разметка.`,
+        description: `${normalizedPath.at(-1) ?? 'Компонент'} — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.`,
         figmaUrl: figmaByRoute.get(page.route) ?? null,
         related: [],
     };
