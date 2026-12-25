@@ -48,21 +48,54 @@ function SourceBlock({
     story: React.ComponentProps<typeof Source>['of'];
 }): React.ReactElement {
     const [open, setOpen] = React.useState(false);
+    const [copied, setCopied] = React.useState(false);
+    const codeRef = React.useRef<HTMLElement | null>(null);
+
+    const copyCode = async (): Promise<void> => {
+        const code = codeRef.current;
+
+        if (!code) {
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(code.innerText);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+        } catch {
+            // Clipboard is unavailable (permissions or insecure context) — ignore.
+        }
+    };
 
     return h(
         'div',
         {className: 't-otus-docs-page__source'},
         h(
-            'button',
-            {
-                type: 'button',
-                className: 't-otus-docs-page__source-toggle',
-                'aria-expanded': open,
-                onClick: () => setOpen((value) => !value),
-            },
-            open ? 'Скрыть код' : 'Показать код',
+            'div',
+            {className: 't-otus-docs-page__source-actions'},
+            h(
+                'button',
+                {
+                    type: 'button',
+                    className: 't-otus-docs-page__source-toggle',
+                    'aria-expanded': open,
+                    onClick: () => setOpen((value) => !value),
+                },
+                open ? 'Скрыть код' : 'Показать код',
+            ),
+            open
+                ? h(
+                      'button',
+                      {
+                          type: 'button',
+                          className: 't-otus-docs-page__source-copy',
+                          onClick: copyCode,
+                      },
+                      copied ? 'Скопировано' : 'Скопировать код',
+                  )
+                : null,
         ),
-        open ? h(Source, {of: story.moduleExport}) : null,
+        open ? h('div', {ref: codeRef}, h(Source, {of: story.moduleExport})) : null,
     );
 }
 
@@ -122,6 +155,12 @@ export function OtusDocsPage(): React.ReactElement {
         (preparedMeta.parameters.design?.type === 'figma'
             ? preparedMeta.parameters.design.url
             : null);
+    const tocItems: ReadonlyArray<{href: string; label: string}> = [
+        ...(primary ? [{href: '#overview', label: 'Обзор'}] : []),
+        ...groups.map((group) => ({href: `#${group.id}`, label: group.title})),
+        ...(hasControls ? [{href: '#api', label: 'Component API'}] : []),
+        ...(metadata.related?.length ? [{href: '#related', label: 'Смотрите также'}] : []),
+    ];
 
     React.useEffect(() => {
         const onGlobals = ({globals}: {globals: Record<string, unknown>}): void =>
@@ -256,13 +295,32 @@ export function OtusDocsPage(): React.ReactElement {
                     ),
                 ),
                 h(
+                    'nav',
+                    {
+                        className: 't-otus-docs-page__toc',
+                        'aria-label': 'На этой странице',
+                    },
+                    h('p', {className: 't-otus-docs-page__toc-title'}, 'На этой странице'),
+                    h(
+                        'ul',
+                        null,
+                        ...tocItems.map((item) =>
+                            h(
+                                'li',
+                                {key: item.href},
+                                h('a', {href: item.href}, item.label),
+                            ),
+                        ),
+                    ),
+                ),
+                h(
                     'div',
                     {className: 't-page-shell__content'},
                     primary
                         ? h(
                               'section',
                               {id: 'overview'},
-                              h('h2', null, 'Интерактивный пример'),
+                              h('h2', null, 'Обзор'),
                               h(
                                   'p',
                                   {className: 't-otus-docs-page__hint'},
@@ -270,23 +328,8 @@ export function OtusDocsPage(): React.ReactElement {
                               ),
                               h(
                                   'div',
-                                  {className: 't-otus-docs-page__playground'},
-                                  h(
-                                      'div',
-                                      {className: 't-otus-docs-page__preview'},
-                                      renderStory(primary, true),
-                                  ),
-                                  hasControls
-                                      ? h(
-                                            'div',
-                                            {
-                                                id: 'api',
-                                                className: 't-otus-docs-page__controls',
-                                            },
-                                            h('h3', null, 'API и настройки'),
-                                            h(Controls, null),
-                                        )
-                                      : null,
+                                  {className: 't-otus-docs-page__preview'},
+                                  renderStory(primary, true),
                               ),
                           )
                         : null,
@@ -309,12 +352,30 @@ export function OtusDocsPage(): React.ReactElement {
                             ),
                         ),
                     ),
+                    hasControls
+                        ? h(
+                              'section',
+                              {id: 'api'},
+                              h('h2', null, 'Component API'),
+                              h(
+                                  'p',
+                                  {className: 't-otus-docs-page__hint'},
+                                  'Свойства, типы и значения по умолчанию.',
+                              ),
+                              h(
+                                  'div',
+                                  {className: 't-otus-docs-page__controls'},
+                                  h(Controls, null),
+                              ),
+                          )
+                        : null,
                 ),
             ),
             metadata.related?.length
                 ? h(
                       'nav',
                       {
+                          id: 'related',
                           className: 't-page-shell__related',
                           'aria-label': 'Смотрите также',
                       },

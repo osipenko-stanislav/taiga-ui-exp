@@ -197,21 +197,61 @@
     box-shadow: none;
     background: transparent;
 }
+.t-otus-docs-page__toc {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--tui-border-normal);
+    border-radius: var(--tui-radius-m);
+    background: var(--tui-background-base);
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    a {
+        color: var(--tui-text-link);
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+    &-title {
+        margin: 0 0 0.5rem;
+        font-weight: 600;
+    }
+}
 .t-otus-docs-page__source {
     margin-top: 0.5rem;
     min-inline-size: 0;
 }
-.t-otus-docs-page__source-toggle {
+.t-otus-docs-page__source-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.t-otus-docs-page__source-toggle,
+.t-otus-docs-page__source-copy {
     display: inline-flex;
     align-items: center;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--tui-text-secondary);
     cursor: pointer;
     font: var(--tui-typography-body-s);
+}
+.t-otus-docs-page__source-toggle {
+    color: var(--tui-text-secondary);
     &:hover {
         color: var(--tui-text-primary);
+    }
+}
+.t-otus-docs-page__source-copy {
+    color: var(--tui-text-link);
+    &:hover {
+        text-decoration: underline;
     }
 }
 .t-otus-docs-page__source [class*='docblock-source'],

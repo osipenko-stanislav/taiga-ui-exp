@@ -26,7 +26,10 @@ test('Docs combines the live primary story, controls and meaningful variation gr
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
         '?path=%2Fdocs%2Fcomponents-button--docs',
     );
-    await expect(docs.getByRole('navigation', {name: 'На этой странице'})).toHaveCount(0);
+    await expect(
+        docs.getByRole('navigation', {name: 'На этой странице'}),
+    ).toBeVisible();
+    await expect(docs.getByRole('navigation', {name: 'На этой странице'})).toHaveCount(1);
     await expect(docs.getByRole('navigation', {name: 'Смотрите также'})).toBeVisible();
     expect(errors.filter((error) => error !== 'The user aborted a request.')).toEqual([]);
 });
@@ -38,7 +41,9 @@ test('mobile dark Docs starts with the title without page overflow', async ({pag
     );
     await expect(page.locator('.t-otus-docs-page')).toHaveAttribute('tuiTheme', 'dark');
     await expect(page.getByRole('heading', {name: 'Button', level: 1})).toBeVisible();
-    await expect(page.getByRole('navigation', {name: 'На этой странице'})).toHaveCount(0);
+    await expect(
+        page.getByRole('navigation', {name: 'На этой странице'}),
+    ).toHaveCount(1);
     expect(
         await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth,
