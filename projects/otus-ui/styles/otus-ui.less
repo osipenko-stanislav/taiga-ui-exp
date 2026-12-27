@@ -1,0 +1,36 @@
+@import '@taiga-ui/styles/taiga-ui-theme.less';
+
+:root,
+:host,
+[data-otus-motion] {
+    --otus-background-base: var(--tui-background-base);
+    --otus-text-primary: var(--tui-text-primary);
+    --otus-text-secondary: var(--tui-text-secondary);
+    --otus-motion-duration-minimal: var(--tui-duration-fastest);
+    --otus-motion-duration-medium: var(--tui-duration);
+    --otus-motion-duration-expressive: var(--tui-duration-slow);
+    --otus-motion-duration-active: var(--otus-motion-duration-minimal);
+    --otus-motion-curve-active: var(--tui-curve-productive-standard);
+}
+
+[data-otus-motion='medium'] {
+    --otus-motion-duration-active: var(--otus-motion-duration-medium);
+}
+
+[data-otus-motion='expressive'] {
+    --otus-motion-duration-active: var(--otus-motion-duration-expressive);
+}
+
+[data-otus-motion='none'] {
+    --otus-motion-duration-active: 0ms;
+    --otus-motion-curve-active: linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root,
+    :host,
+    [data-otus-motion] {
+        --otus-motion-duration-active: 0ms;
+        --otus-motion-curve-active: linear;
+    }
+}

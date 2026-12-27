@@ -274,6 +274,14 @@ By following these updated guidelines you will build modern Angular applications
 - Before changing shared code, tokens, providers, or styles, inspect affected consumers, themes, stories, generated assets, and tests.
 - Verify changed behavior and relevant visual states in Storybook. Report material coverage gaps and regression risks.
 
+## OTUS UI package boundary
+
+- OTUS UI is published as an installable Angular package. Official Taiga UI remains an external peer dependency.
+- Keep semantic OTUS tokens and runtime Motion independent from version-specific Taiga mapping.
+- Use public Taiga components directly. Mandatory OTUS wrappers and copies of Taiga internals are prohibited.
+- Storybook and consumer applications must be able to use the built OTUS package from `dist`, not only workspace source aliases.
+- Do not combine this boundary migration with a Taiga major-version upgrade or remove legacy infrastructure before its functionality is transferred.
+
 ## Resources
 
 Here are some links to the essentials for building Angular applications. Use these to understand core functionality:

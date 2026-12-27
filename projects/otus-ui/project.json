@@ -1,0 +1,24 @@
+{
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "name": "otus-ui",
+    "projectType": "library",
+    "sourceRoot": "projects/otus-ui",
+    "prefix": "otus",
+    "targets": {
+        "build": {
+            "executor": "@angular/build:ng-packagr",
+            "options": {
+                "project": "projects/otus-ui/ng-package.json",
+                "tsConfig": "tsconfig.build.json"
+            },
+            "outputs": ["{workspaceRoot}/dist/otus-ui"]
+        },
+        "test": {
+            "executor": "@nx/jest:jest",
+            "options": {
+                "jestConfig": "projects/otus-ui/jest.config.ts",
+                "testMatch": ["<rootDir>/projects/otus-ui/**/*.spec.ts"]
+            }
+        }
+    }
+}

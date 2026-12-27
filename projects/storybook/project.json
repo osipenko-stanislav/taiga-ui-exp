@@ -6,7 +6,13 @@
     "targets": {
         "build-storybook": {
             "cache": true,
-            "dependsOn": ["generate-catalog"],
+            "dependsOn": [
+                "generate-catalog",
+                {
+                    "projects": ["otus-ui"],
+                    "target": "build"
+                }
+            ],
             "executor": "@storybook/angular:build-storybook",
             "inputs": [
                 "default",
@@ -42,7 +48,13 @@
         },
         "storybook": {
             "continuous": true,
-            "dependsOn": ["generate-catalog"],
+            "dependsOn": [
+                "generate-catalog",
+                {
+                    "projects": ["otus-ui"],
+                    "target": "build"
+                }
+            ],
             "executor": "@storybook/angular:start-storybook",
             "options": {
                 "browserTarget": "storybook:build-storybook",

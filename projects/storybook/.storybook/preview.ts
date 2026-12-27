@@ -16,6 +16,7 @@ import {
     tuiLanguageSwitcher,
 } from '@taiga-ui/i18n';
 import {provideHighlightOptions} from 'ngx-highlightjs';
+import {provideOtusUi} from '../../../dist/otus-ui';
 
 import {OtusDocsContainer} from '../src/docs/otus-docs-container';
 import {OtusDocsPage} from '../src/docs/otus-docs-page';
@@ -36,6 +37,7 @@ const preview: Preview = {
                 }),
                 provideRouter(STORYBOOK_ROUTES, withDisabledInitialNavigation()),
                 provideTaiga({mode: 'light'}),
+                provideOtusUi({motion: 'medium'}),
                 {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_ENGLISH_LANGUAGE},
                 {
                     provide: TUI_LANGUAGE_STORAGE_KEY,

@@ -1,0 +1,21 @@
+{
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "name": "otus-consumer",
+    "projectType": "application",
+    "sourceRoot": "projects/otus-consumer/src",
+    "targets": {
+        "build": {
+            "executor": "@nx/angular:application",
+            "options": {
+                "browser": "projects/otus-consumer/src/main.ts",
+                "index": "projects/otus-consumer/src/index.html",
+                "outputPath": "dist/otus-consumer",
+                "tsConfig": "projects/otus-consumer/tsconfig.app.json",
+                "inlineStyleLanguage": "less",
+                "styles": ["projects/otus-consumer/src/styles.less"],
+                "polyfills": []
+            },
+            "outputs": ["{options.outputPath}"]
+        }
+    }
+}
