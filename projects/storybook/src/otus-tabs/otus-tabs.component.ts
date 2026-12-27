@@ -9,7 +9,6 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import {TuiDocAPI, TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {TuiAppearance, TuiButton, type TuiSizeL} from '@taiga-ui/core';
 import {TuiButtonGroup, TuiOtusTab, TuiTabs} from '@taiga-ui/kit';
 import {TuiFloatingContainer} from '@taiga-ui/layout';
@@ -20,8 +19,6 @@ import {TuiFloatingContainer} from '@taiga-ui/layout';
         TuiAppearance,
         TuiButton,
         TuiButtonGroup,
-        TuiDocAPI,
-        TuiDocAPIItem,
         TuiFloatingContainer,
         TuiOtusTab,
         TuiTabs,
@@ -37,14 +34,12 @@ export class TuiOtusTabsStory {
 
     protected readonly entrancePlaying = signal(false);
     protected readonly entranceOffset = signal<string | null>(null);
-    protected readonly appearances = ['primary', 'accent'] as const;
     protected readonly activeBackground = computed(() =>
         this.appearance() === 'primary'
             ? 'var(--tui-background-accent-1)'
             : 'var(--tui-background-accent-2)',
     );
 
-    protected readonly sizes: readonly TuiSizeL[] = ['m', 'l'];
     protected readonly singleIndex = signal(0);
     protected readonly activeItemIndex = signal(0);
     protected readonly baselineIndex = signal(0);

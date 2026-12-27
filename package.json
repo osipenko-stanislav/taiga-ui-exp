@@ -55,7 +55,10 @@
         "test:e2e": "nx e2e-ui demo-playwright",
         "typecheck": "tsc --noEmit --strict --incremental false --tsBuildInfoFile null --project tsconfig.spec.json",
         "storybook": "nx run storybook:storybook",
-        "build:storybook": "nx run storybook:build-storybook"
+        "build:storybook": "nx run storybook:build-storybook",
+        "test:storybook:visual": "nx run storybook:test-storybook-visual",
+        "test:storybook:visual:update": "nx run storybook:update-storybook-visual",
+        "storybook:visual-gallery": "nx run storybook:storybook-visual-gallery"
     },
     "commitlint": {
         "extends": [

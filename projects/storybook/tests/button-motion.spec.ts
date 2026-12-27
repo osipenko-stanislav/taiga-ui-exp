@@ -132,6 +132,40 @@ test('button stories use shared motion without runtime errors', async ({page}) =
     expect(errors).toEqual([]);
 });
 
+test('destructive buttons keep the semantic negative background in every theme and motion profile', async ({
+    page,
+}) => {
+    for (const theme of ['light', 'dark']) {
+        for (const motion of ['none', 'minimal', 'medium', 'expressive']) {
+            for (const size of ['xs', 's', 'm', 'l']) {
+                await page.goto(
+                    `/iframe.html?id=components-button--playground&viewMode=story&args=appearance:destructive;size:${size}&globals=theme:${theme};motion:${motion}`,
+                );
+
+                const result = await page.locator('button[tuiButton]').evaluate((element) => {
+                    const backdrop = element.querySelector('.t-motion-backdrop');
+                    const visibleBackground = backdrop
+                        ? getComputedStyle(backdrop).backgroundColor
+                        : getComputedStyle(element).backgroundColor;
+
+                    return {
+                        appearance: element.getAttribute('data-appearance'),
+                        visibleBackground,
+                        negativeBackground: getComputedStyle(element).getPropertyValue(
+                            '--tui-status-negative',
+                        ),
+                    };
+                });
+
+                expect(result.appearance).toBe('primary-destructive');
+                expect(result.negativeBackground).not.toBe('');
+                expect(result.visibleBackground).not.toBe('rgba(0, 0, 0, 0)');
+                expect(result.visibleBackground).not.toBe('transparent');
+            }
+        }
+    }
+});
+
 for (const direction of ['otus-core', 'otus-brand']) {
     test(`API Preview shares button motion in ${direction} mode`, async ({page}) => {
         await page.goto(

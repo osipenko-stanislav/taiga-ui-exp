@@ -259,6 +259,21 @@ By following these updated guidelines you will build modern Angular applications
 - Reactive and performant, thanks to signals
 - Clean and maintainable, thanks to best practices around TypeScript, state and architecture
 
+## OTUS UI design-system rules
+
+- OTUS UI is the Central University design system built on Taiga UI as its technical foundation.
+- Treat OTUS as an independent customization layer. Prefer Taiga public APIs, composition, and supported extension points.
+- Preserve Taiga public APIs, DOM semantics, behavior, accessibility, keyboard interaction, and form integration whenever possible.
+- Prioritize compatibility with Taiga upgrades. Do not introduce architectural changes without explicit agreement.
+- Reuse existing mechanisms before adding a duplicate abstraction, wrapper, token, or option.
+- Use semantic OTUS tokens and support Medeo, CU Serif, themes, and school-specific appearances.
+- Motion has three expressiveness levels: Minimal, Medium, and Expressive. Reduced disables OTUS effects. The user's `prefers-reduced-motion` preference takes priority.
+- Prefer the simplest architecture that satisfies the current requirements. Do not introduce speculative abstractions, registries, configuration layers, or dependencies without a demonstrated need.
+- Organize the system as Foundations, Components, Presets, Patterns, and Blocks.
+- Presets define semantic combinations of component properties. Patterns describe repeatable product scenarios.
+- Before changing shared code, tokens, providers, or styles, inspect affected consumers, themes, stories, generated assets, and tests.
+- Verify changed behavior and relevant visual states in Storybook. Report material coverage gaps and regression risks.
+
 ## Resources
 
 Here are some links to the essentials for building Angular applications. Use these to understand core functionality:

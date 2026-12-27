@@ -43,15 +43,28 @@ export function pagePreviews(template, page) {
                 const events = [
                     ...contents.matchAll(/<tr\s+[^>]*#([\w$]+)[^>]*name="\(([^)]+)\)"[^>]*type="([^"]+)"/g),
                 ].map(([, property, name, type]) => ({property, name, type}));
-                let previewTemplate = contents
-                    .replaceAll('<tui-doc-demo', '<tui-doc-demo embedded="true" sticky="false"')
-                    .replace(/<tui-doc-demo[^>]*>/g, '')
-                    .replaceAll('</tui-doc-demo>', '')
-                    .replaceAll(' tuiDocAPIItem', '')
-                    .replaceAll(/\s+\[\(value\)\]="[^"]+"/g, '')
-                    .replaceAll(/\s+\[items\]="[^"]+"/g, '')
-                    .replace(/(<table\s+tuiDocAPI)/, '<div id="api">$1')
-                    .replaceAll(' tuiDocAPI', '');
+                const demoTemplate = (contents.match(/<tui-doc-demo[^>]*>([\s\S]*?)<\/tui-doc-demo>/)?.[1] ?? contents)
+                    .trim()
+                    .replace(/^<ng-template>([\s\S]*)<\/ng-template>$/u, '$1')
+                    .trim();
+                const apiTable = contents.match(/<table\s+tuiDocAPI\b[\s\S]*?<\/table>/)?.[0];
+                const contextTemplate = apiTable
+                    ? apiTable
+                          .replace(/^<table\b[^>]*>/u, '')
+                          .replace(/<\/table>$/u, '')
+                          .replace(/<tr\b((?:[^"'>]|"[^"]*"|'[^']*')*)>[\s\S]*?<\/tr>/g, (row, attributes) =>
+                              attributes.includes('tuiDocAPIItem') ? row : '',
+                          )
+                          .replace(/<tbody\b([^>]*)>/g, '<div$1 context="true">')
+                          .replaceAll('</tbody>', '</div>')
+                          .replace(
+                              /<tr\b((?:[^"'>]|"[^"]*"|'[^']*')*)>/g,
+                              (tag, attributes) => `<div${attributes} context="true">`,
+                          )
+                          .replaceAll('</tr>', '</div>')
+                          .trim()
+                    : '';
+                let previewTemplate = [demoTemplate, contextTemplate].filter(Boolean).join('\n');
 
                 for (const {property} of events) {
                     previewTemplate = previewTemplate

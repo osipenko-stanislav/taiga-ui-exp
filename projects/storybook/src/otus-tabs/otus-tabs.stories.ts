@@ -11,10 +11,13 @@ const meta = {
     title: 'Эксперименты/Вкладки/OTUS',
     component: TuiOtusTabsStory,
     tags: ['autodocs'],
-    args: {size: 'l'},
+    args: {size: 'l', appearance: 'accent'},
+    argTypes: {
+        appearance: {control: 'select', options: ['primary', 'accent']},
+        size: {control: 'select', options: ['m', 'l']},
+    },
     parameters: {
         ...exampleSource(component, template, styles),
-        controls: {disable: true},
         design: {
             type: 'figma',
             url: 'https://www.figma.com/design/yJH0kLE9Wh0OCD1LRaa9I0/?node-id=1935-5320',

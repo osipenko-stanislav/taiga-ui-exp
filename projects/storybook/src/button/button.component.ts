@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, input} from '@angular/core';
 import {TuiButton, type TuiButtonOptions, type TuiInteractiveState} from '@taiga-ui/core';
 import {TuiButtonLoading} from '@taiga-ui/kit';
 
@@ -12,6 +12,9 @@ import {TuiButtonLoading} from '@taiga-ui/kit';
 export class TuiButtonStory {
     public readonly label = input('Continue');
     public readonly appearance = input('primary');
+    public readonly resolvedAppearance = computed(() =>
+        this.appearance() === 'destructive' ? 'primary-destructive' : this.appearance(),
+    );
     public readonly size = input<TuiButtonOptions['size']>('l');
     public readonly disabled = input(false);
     public readonly loading = input(false);

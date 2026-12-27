@@ -271,6 +271,7 @@
 }
 .t-otus-docs-page__story {
     min-inline-size: 0;
+    container-type: inline-size;
 }
 .t-otus-docs-page__preview:has(header[tuiNavigationHeader]),
 .t-otus-docs-page__matrix .t-otus-docs-page__story {
@@ -303,9 +304,10 @@
 .t-otus-docs-page__story tui-storybook-root,
 .t-otus-docs-page__story tui-root,
 .t-otus-docs-page__story .t-root-content,
-.t-otus-docs-page__story .t-story {
+.t-otus-docs-page__story .t-root-content .t-story {
     min-block-size: 0;
     overflow: visible;
+    padding: 0;
 }
 .t-otus-docs-page__toc {
     margin: 0 0 2rem;

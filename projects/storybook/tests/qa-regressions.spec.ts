@@ -4,6 +4,35 @@ declare const axe: typeof import('axe-core');
 
 const story = (id: string): string => `/iframe.html?viewMode=story&id=${id}`;
 
+test('all Canvas stories exclude legacy API markup', async ({page, request}) => {
+    test.setTimeout(300_000);
+    const index: {entries: Record<string, {type: string; id: string}>} = await (
+        await request.get('/index.json')
+    ).json();
+    const pageErrors: string[] = [];
+
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+
+    for (const entry of Object.values(index.entries).filter(
+        (item) => item.type === 'story',
+    )) {
+        pageErrors.length = 0;
+        await page.goto(story(entry.id), {waitUntil: 'domcontentloaded'});
+        await page.waitForTimeout(20);
+
+        const legacy = await page.evaluate(() => {
+            const nodes = [
+                ...document.querySelectorAll('table[tuiDocAPI], table#api, tui-doc-demo'),
+            ];
+
+            return nodes.some((node) => getComputedStyle(node).display !== 'none');
+        });
+
+        expect(pageErrors, entry.id).toEqual([]);
+        expect(legacy, entry.id).toBe(false);
+    }
+});
+
 test('intro links resolve in the Storybook index', async ({page, request}) => {
     const index: {entries: Record<string, {type: string}>} = await (
         await request.get('/index.json')

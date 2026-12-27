@@ -53,10 +53,28 @@
                 "port": 6006
             }
         },
+        "storybook-visual-gallery": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "node projects/storybook/scripts/visual-gallery.mjs"
+            }
+        },
         "test-storybook": {
             "executor": "nx:run-commands",
             "options": {
                 "command": "playwright test --config projects/storybook/playwright.config.ts"
+            }
+        },
+        "test-storybook-visual": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "playwright test --config projects/storybook/playwright.config.ts visual-regression.spec.ts"
+            }
+        },
+        "update-storybook-visual": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "playwright test --config projects/storybook/playwright.config.ts visual-regression.spec.ts --update-snapshots"
             }
         }
     }

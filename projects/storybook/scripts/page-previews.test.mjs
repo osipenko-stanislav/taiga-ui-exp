@@ -33,7 +33,7 @@ test('Array-based API pages declare a zero-argument constructor for Angular JIT'
 
 test('preview extraction retains API controls and template references', () => {
     const template =
-        '<tui-doc-page><ng-template pageTab><p>Documentation</p></ng-template><ng-template pageTab><tui-doc-demo><button [disabled]="control.disabled">Button</button></tui-doc-demo><div #control>Controls</div></ng-template></tui-doc-page>';
+        '<tui-doc-page><ng-template pageTab><p>Documentation</p></ng-template><ng-template pageTab><tui-doc-demo><button #control [disabled]="control.disabled">Button</button></tui-doc-demo></ng-template></tui-doc-page>';
     const previews = pagePreviews(template, {directory: '/demo/button', route: '/components/button'});
 
     assert.equal(previews.length, 1);
@@ -41,12 +41,14 @@ test('preview extraction retains API controls and template references', () => {
     assert.ok(!previews[0].template.includes('Documentation'));
 });
 
-test('API preview extraction keeps demo content and API anchor in flow', () => {
+test('API preview extraction keeps only demo content and non-visual control context', () => {
     const template =
-        '<tui-doc-page><ng-template pageTab><tui-doc-demo [control]="control"><button>Run</button></tui-doc-demo><table tuiDocAPI><tr></tr></table></ng-template></tui-doc-page>';
+        '<tui-doc-page><ng-template pageTab><tui-doc-demo [control]="control"><ng-template><button>Run</button></ng-template></tui-doc-demo><table tuiDocAPI><tbody #controlDoc tuiDocControl></tbody></table></ng-template></tui-doc-page>';
     const [preview] = pagePreviews(template, {directory: '/demo/button', route: '/button'});
 
     assert.ok(preview.template.includes('<button>Run</button>'));
     assert.ok(!preview.template.includes('tui-doc-demo'));
-    assert.ok(preview.template.includes('id="api"'));
+    assert.ok(!preview.template.includes('tuiDocAPI'));
+    assert.ok(!preview.template.includes('<table'));
+    assert.ok(preview.template.includes('<div #controlDoc tuiDocControl context="true"></div>'));
 });

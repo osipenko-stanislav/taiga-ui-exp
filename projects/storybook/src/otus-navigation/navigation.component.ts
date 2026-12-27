@@ -16,7 +16,6 @@ import {
     ViewEncapsulation,
 } from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {TuiDocAPI, TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {
     TUI_BREAKPOINT,
     TUI_DARK_MODE,
@@ -47,8 +46,6 @@ import {TuiOtusToolsNavigation} from './tools-navigation.component';
         TuiAvatar,
         TuiBadgeNotification,
         TuiButton,
-        TuiDocAPI,
-        TuiDocAPIItem,
         TuiDropdown,
         TuiInput,
         TuiOtusMobileNavigation,

@@ -169,7 +169,9 @@ const navigation = await readNavigation(root);
 const catalog = [];
 let previewCount = 0;
 
-for (const page of navigation.filter((page) => page.directory && page.route !== '/components/button')) {
+for (const page of navigation.filter(
+    (page) => page.directory && !['/components/badge', '/components/button'].includes(page.route),
+)) {
     const group = page.directory;
     const relative = path.relative(pagesRoot, group);
     const template = await readOptional(path.join(group, 'index.html'));
