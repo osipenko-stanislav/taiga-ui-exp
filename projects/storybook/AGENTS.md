@@ -10,6 +10,8 @@
 - Use typed `args` and `argTypes` for interactive properties.
 - Create a wrapper only when it provides a real reusable contract or composition.
 - Keep service properties, loader inputs, and other documentation-only values out of Controls.
+- Keep one shared component catalog for the `Taiga UI` and `OTUS UI` design-system modes. Do not duplicate stories for the mode switch.
+- Use public OTUS entry points in Storybook. Standard components must remain direct Taiga components in both modes.
 
 ## Documentation
 
@@ -28,6 +30,7 @@
 - Give each component the preview environment it needs. Do not spread component-specific providers or styles globally without a demonstrated need.
 - Do not replace real Taiga or OTUS components with visual imitations.
 - Do not hide component defects with global CSS overrides. Scope unavoidable internal selectors narrowly and document the dependency.
+- `Taiga UI` mode must not receive OTUS tokens, school settings, or OTUS Motion. `OTUS UI` mode must use the same package entry point as product applications.
 
 ## Verification
 

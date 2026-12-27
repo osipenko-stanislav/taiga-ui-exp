@@ -35,6 +35,12 @@ export class TuiStorybookRoot {
     );
 
     protected readonly syncButtonMotion = effect(() => {
+        if (this.designSystem() === 'taiga') {
+            this.buttonMotion.setLevel('none');
+
+            return;
+        }
+
         const level = this.motion();
 
         this.buttonMotion.setLevel(level ?? 'medium');
@@ -74,6 +80,7 @@ export class TuiStorybookRoot {
     });
 
     public readonly theme = input<'dark' | 'light'>('light');
+    public readonly designSystem = input<'taiga' | 'otus'>('otus');
     public readonly brand = input<
         'otus-design' | 'otus-nature' | 'otus-tech' | 'otus-university'
     >('otus-tech');

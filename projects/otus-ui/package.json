@@ -2,7 +2,7 @@
     "name": "@otus-ui/core",
     "version": "0.1.0",
     "description": "OTUS UI design system for Angular applications",
-    "license": "MIT",
+    "license": "UNLICENSED",
     "peerDependencies": {
         "@angular/common": ">=19.0.0",
         "@angular/core": ">=19.0.0",

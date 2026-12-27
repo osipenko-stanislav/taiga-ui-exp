@@ -1,4 +1,5 @@
 @import '@taiga-ui/styles/taiga-ui-theme.less';
+@import './fonts.less';
 
 :root,
 :host,
@@ -6,11 +7,18 @@
     --otus-background-base: var(--tui-background-base);
     --otus-text-primary: var(--tui-text-primary);
     --otus-text-secondary: var(--tui-text-secondary);
+    --otus-font-sans: 'Medeo', var(--tui-font-family);
+    --otus-font-mono: 'Medeo Mono', var(--tui-font-family-code);
+    --otus-font-serif: 'CU Serif', serif;
     --otus-motion-duration-minimal: var(--tui-duration-fastest);
     --otus-motion-duration-medium: var(--tui-duration);
     --otus-motion-duration-expressive: var(--tui-duration-slow);
     --otus-motion-duration-active: var(--otus-motion-duration-minimal);
     --otus-motion-curve-active: var(--tui-curve-productive-standard);
+}
+
+[data-design-system='otus'] {
+    font-family: var(--otus-font-sans);
 }
 
 [data-otus-motion='medium'] {

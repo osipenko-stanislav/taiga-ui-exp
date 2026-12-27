@@ -281,6 +281,9 @@ By following these updated guidelines you will build modern Angular applications
 - Use public Taiga components directly. Mandatory OTUS wrappers and copies of Taiga internals are prohibited.
 - Storybook and consumer applications must be able to use the built OTUS package from `dist`, not only workspace source aliases.
 - Do not combine this boundary migration with a Taiga major-version upgrade or remove legacy infrastructure before its functionality is transferred.
+- The public distribution target is GitHub and npm. Corporate registries may mirror the package but are not required for installation.
+- Keep public package code free from university-only services, authorization, CDN requirements, product logic, secrets, and internal data.
+- Do not choose the OTUS source license until it is approved. Preserve separate notices and conditions for Taiga, fonts, icons, and brand assets.
 
 ## Resources
 

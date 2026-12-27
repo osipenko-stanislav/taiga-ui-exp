@@ -55,6 +55,7 @@ const preview: Preview = {
             ],
         }),
         componentWrapperDecorator(TuiStorybookRoot, ({globals}) => ({
+            designSystem: globals.designSystem,
             theme: globals.theme,
             brand: globals.brand,
             motion: globals.motion,
@@ -65,12 +66,25 @@ const preview: Preview = {
         })),
     ],
     initialGlobals: {
+        designSystem: 'otus',
         theme: 'light',
         brand: 'otus-tech',
         motion: 'medium',
         viewport: {value: 'otus-desktop', isRotated: false},
     },
     globalTypes: {
+        designSystem: {
+            description: 'Подключённая дизайн-система',
+            toolbar: {
+                title: 'Design System',
+                icon: 'paintbrush',
+                items: [
+                    {value: 'otus', title: 'OTUS UI'},
+                    {value: 'taiga', title: 'Taiga UI'},
+                ],
+                dynamicTitle: true,
+            },
+        },
         brand: {
             description: 'Школа',
             toolbar: {

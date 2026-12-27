@@ -1,7 +1,8 @@
 <tui-root
-    [attr.data-brand]="brand()"
-    [attr.data-breakpoint]="breakpoint()"
-    [attr.data-otus-motion]="motion()"
+    [attr.data-design-system]="designSystem()"
+    [attr.data-brand]="designSystem() === 'otus' ? brand() : null"
+    [attr.data-breakpoint]="designSystem() === 'otus' ? breakpoint() : null"
+    [attr.data-otus-motion]="designSystem() === 'otus' ? motion() : null"
     [attr.tuiTheme]="theme()"
 >
     <custom-host ngProjectAs="tuiOverContent" />
