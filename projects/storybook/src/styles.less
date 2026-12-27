@@ -28,6 +28,14 @@ body {
     font-family: 'Medeo', var(--tui-font-family-text), var(--tui-font-family-fallback);
 }
 
+[data-design-system='otus'] [tuiButton] {
+    transition:
+        background-color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
+        border-color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
+        color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
+        box-shadow var(--otus-motion-duration-active) var(--otus-motion-curve-active);
+}
+
 tui-root main {
     max-width: 100%;
     overflow-x: auto;

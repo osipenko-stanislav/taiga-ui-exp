@@ -12,7 +12,6 @@ import {TUI_DARK_MODE, TuiRoot} from '@taiga-ui/core';
 
 import {CustomHost} from '../../../demo/src/pages/customization/portals/examples/1/portal';
 import {TuiColorMappingEditor} from '../color-mapping/color-mapping-editor.service';
-import {TuiStorybookButtonMotion} from './button-motion.service';
 import {type OtusMotionLevel} from './motion-level';
 
 @Component({
@@ -28,23 +27,9 @@ export class TuiStorybookRoot {
     private readonly colorEditor = inject(TuiColorMappingEditor);
     private readonly draftProperties = new Set<string>();
     private readonly darkMode = inject(TUI_DARK_MODE);
-    private readonly buttonMotion = inject(TuiStorybookButtonMotion);
-
     protected readonly syncTheme = effect(() =>
         this.darkMode.set(this.theme() === 'dark'),
     );
-
-    protected readonly syncButtonMotion = effect(() => {
-        if (this.designSystem() === 'taiga') {
-            this.buttonMotion.setLevel('none');
-
-            return;
-        }
-
-        const level = this.motion();
-
-        this.buttonMotion.setLevel(level ?? 'medium');
-    });
 
     protected readonly syncColorDraft = afterRenderEffect(() => {
         const changes = this.colorEditor.previewEnabled()

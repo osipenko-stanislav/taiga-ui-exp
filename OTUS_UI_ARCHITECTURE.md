@@ -23,7 +23,7 @@ bootstrapApplication(AppComponent, {
 The package exposes three stable areas. `provideOtusUi` is the runtime
 configuration boundary. `OTUS_TAIGA_MAPPING` contains the version-sensitive
 Taiga references. `OtusMotionService` and the package stylesheet provide the
-runtime Motion contract.
+runtime Motion contract without using the fork-only `TUI_BUTTON_MOTION` token.
 
 ## Mapping and Motion
 

@@ -1,5 +1,5 @@
 import {provideHttpClient, withFetch} from '@angular/common/http';
-import {inject, provideExperimentalZonelessChangeDetection} from '@angular/core';
+import {provideExperimentalZonelessChangeDetection} from '@angular/core';
 import {provideRouter, withDisabledInitialNavigation} from '@angular/router';
 import {
     applicationConfig,
@@ -7,7 +7,7 @@ import {
     moduleMetadata,
     type Preview,
 } from '@storybook/angular';
-import {provideTaiga, TUI_BUTTON_MOTION} from '@taiga-ui/core';
+import {provideTaiga} from '@taiga-ui/core';
 import {TUI_POPOUT_CONFIG} from '@taiga-ui/experimental';
 import {
     TUI_DEFAULT_LANGUAGE,
@@ -22,7 +22,6 @@ import {OtusDocsContainer} from '../src/docs/otus-docs-container';
 import {OtusDocsPage} from '../src/docs/otus-docs-page';
 import {loadStorybookLanguage} from '../src/example/languages';
 import {STORYBOOK_ROUTES} from '../src/example/routes';
-import {TuiStorybookButtonMotion} from '../src/root/button-motion.service';
 import {TuiStorybookRoot} from '../src/root/root.component';
 
 const preview: Preview = {
@@ -42,10 +41,6 @@ const preview: Preview = {
                 {
                     provide: TUI_LANGUAGE_STORAGE_KEY,
                     useValue: 'storybookLanguage',
-                },
-                {
-                    provide: TUI_BUTTON_MOTION,
-                    useFactory: () => inject(TuiStorybookButtonMotion).mode,
                 },
                 tuiLanguageSwitcher(loadStorybookLanguage),
                 {
