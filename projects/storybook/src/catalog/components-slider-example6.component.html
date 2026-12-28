@@ -1,0 +1,44 @@
+<section class="zoom-controller">
+    <button
+        appearance="icon"
+        iconStart="@otus.outline.minus-lined"
+        size="xs"
+        tuiIconButton
+        type="button"
+        class="minus"
+        (click)="change(-0.25)"
+    >
+        Minus
+    </button>
+
+    <label
+        tuiSliderThumbLabel
+        class="slider-wrapper"
+    >
+        <div
+            [tuiHint]="value | percent"
+            [tuiHintManual]="!!(showHint$ | async)"
+        ></div>
+
+        <input
+            step="any"
+            tuiSlider
+            type="range"
+            [max]="max"
+            [min]="min"
+            [(ngModel)]="value"
+        />
+    </label>
+
+    <button
+        appearance="icon"
+        iconStart="@otus.outline.plus-lined"
+        size="xs"
+        tuiIconButton
+        type="button"
+        class="plus"
+        (click)="change(+0.25)"
+    >
+        Plus
+    </button>
+</section>

@@ -1,0 +1,47 @@
+<button
+    tuiButton
+    type="button"
+    (click)="onClick()"
+>
+    Show
+</button>
+<div
+    context="true"
+    name="content"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+>
+    content of the confirm
+</div>
+<div
+    context="true"
+    name="[appearance]"
+    tuiDocAPIItem
+    type="string | [string, string]"
+    [items]="appearances"
+    [(value)]="appearance"
+>
+    appearance of the confirming button
+</div>
+<div
+    context="true"
+    name="[no]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="no"
+>
+    text on
+    <code>false</code>
+    button
+</div>
+<div
+    context="true"
+    name="[yes]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="yes"
+>
+    text on
+    <code>true</code>
+    button
+</div>

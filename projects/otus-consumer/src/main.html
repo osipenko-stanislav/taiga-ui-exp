@@ -1,0 +1,138 @@
+<tui-root
+    data-design-system="otus"
+    [attr.data-brand]="school()"
+    [attr.tuiTheme]="dark() ? 'dark' : 'light'"
+>
+    <main>
+        <h1>OTUS UI</h1>
+        <section>
+            <h2>Вкладки</h2>
+            <otus-course-tabs />
+        </section>
+        <div>
+            @for (level of levels; track level) {
+                <button
+                    otusMotion="none"
+                    size="s"
+                    tuiButton
+                    type="button"
+                    [appearance]="motion.level() === level ? 'primary' : 'secondary'"
+                    [attr.aria-pressed]="motion.level() === level"
+                    (click)="motion.setLevel(level)"
+                >
+                    {{ level }}
+                </button>
+            }
+        </div>
+        <div>
+            <label>
+                Школа
+                <select
+                    #brand
+                    (change)="school.set(brand.value)"
+                >
+                    @for (value of schools; track value) {
+                        <option>{{ value }}</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Оформление
+                <select
+                    #styleName
+                    (change)="appearance.set(styleName.value)"
+                >
+                    @for (value of appearances; track value) {
+                        <option>{{ value }}</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Размер
+                <select
+                    #dimension
+                    (change)="size.set(sizes[dimension.selectedIndex]!)"
+                >
+                    @for (value of sizes; track value) {
+                        <option [selected]="value === size()">{{ value }}</option>
+                    }
+                </select>
+            </label>
+        </div>
+        <div>
+            <label>
+                <input
+                    #theme
+                    type="checkbox"
+                    (change)="dark.set(theme.checked)"
+                />
+                Тёмная тема
+            </label>
+            <label>
+                <input
+                    #busy
+                    type="checkbox"
+                    (change)="loading.set(busy.checked)"
+                />
+                Загрузка
+            </label>
+            <label>
+                <input
+                    #off
+                    type="checkbox"
+                    (change)="disabled.set(off.checked)"
+                />
+                Недоступна
+            </label>
+        </div>
+        <section>
+            <h2>Без эффектов OTUS</h2>
+            <button
+                otusMotion="none"
+                tuiButton
+                type="button"
+                [appearance]="appearance()"
+                [disabled]="disabled()"
+                [iconEnd]="next() ? '@tui.check' : '@tui.arrow-right'"
+                [loading]="loading()"
+                [size]="size()"
+                (click)="advance()"
+            >
+                {{ next() ? 'Готово' : 'Продолжить' }}
+            </button>
+        </section>
+        <section>
+            <h2>Уровень приложения</h2>
+            <button
+                tuiButton
+                type="button"
+                [appearance]="appearance()"
+                [disabled]="disabled()"
+                [iconEnd]="next() ? '@tui.check' : '@tui.arrow-right'"
+                [loading]="loading()"
+                [size]="size()"
+                (click)="advance()"
+            >
+                {{ next() ? 'Готово' : 'Продолжить' }}
+            </button>
+        </section>
+        <section>
+            <h2>Смена шага</h2>
+            <p
+                otusMotion
+                otusMotionEffect="swapping"
+            >
+                {{ next() ? 'Шаг 2' : 'Шаг 1' }}
+            </p>
+            <button
+                aria-label="Сменить шаг"
+                tuiIconButton
+                type="button"
+                [disabled]="disabled()"
+                [iconStart]="next() ? '@tui.check' : '@tui.arrow-right'"
+                [loading]="loading()"
+                (click)="advance()"
+            ></button>
+        </section>
+    </main>
+</tui-root>

@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {NgTemplateOutlet} from '@angular/common';
 import {ChangeDetectionStrategy, Component, input, signal} from '@angular/core';
 import {TuiButton, TuiCarousel, TuiLink} from '@taiga-ui/core';
@@ -5,7 +6,14 @@ import {TuiSkeleton} from '@taiga-ui/kit';
 
 @Component({
     selector: 'otus-promo-example',
-    imports: [NgTemplateOutlet, TuiButton, TuiCarousel, TuiLink, TuiSkeleton],
+    imports: [
+        NgTemplateOutlet,
+        OtusMotionDirective,
+        TuiButton,
+        TuiCarousel,
+        TuiLink,
+        TuiSkeleton,
+    ],
     templateUrl: './promo.component.html',
     styleUrl: './promo.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

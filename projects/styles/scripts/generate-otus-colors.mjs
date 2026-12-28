@@ -106,12 +106,14 @@ export async function generateOtusColors(root) {
         ...(await resolveConfig(filename)),
         filepath: filename,
     });
-    const previous = await readFile(filename, 'utf8').catch(() => '');
+    for (const output of [filename, path.join(root, 'projects/otus-ui/styles/otus-colors.generated.less')]) {
+        const previous = await readFile(output, 'utf8').catch(() => '');
 
-    if (content !== previous) {
-        await mkdir(path.dirname(filename), {recursive: true});
-        await writeFile(`${filename}.tmp`, content);
-        await rename(`${filename}.tmp`, filename);
+        if (content !== previous) {
+            await mkdir(path.dirname(output), {recursive: true});
+            await writeFile(`${output}.tmp`, content);
+            await rename(`${output}.tmp`, output);
+        }
     }
 
     return mapping;

@@ -1,0 +1,88 @@
+<tui-textfield
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+>
+    <input
+        placeholder="Month"
+        tuiInputMonth
+        [formControl]="control"
+        [readonly]="controlDoc.readonly"
+        [tuiDisabled]="controlDoc.disabled"
+    />
+
+    <tui-calendar-month
+        *tuiDropdown
+        [disabledItemHandler]="disabledItemHandler"
+        [max]="max"
+        [min]="min"
+        [(year)]="year"
+    />
+</tui-textfield>
+<div context="true">
+    <div
+        context="true"
+        name="[min]"
+        tuiDocAPIItem
+        type="TuiMonth | null"
+        [items]="monthVariants"
+        [(value)]="min"
+    >
+        the lowest value in the range of permitted dates
+    </div>
+
+    <div
+        context="true"
+        name="[max]"
+        tuiDocAPIItem
+        type="TuiMonth | null"
+        [items]="monthVariants"
+        [(value)]="max"
+    >
+        the greatest value in the range of permitted dates
+    </div>
+
+    <div
+        context="true"
+        name="[disabledItemHandler]"
+        tuiDocAPIItem
+        type="TuiBooleanHandler<TuiMonth>"
+        [items]="disabledItemHandlerVariants"
+        [(value)]="disabledItemHandler"
+    >
+        a handler that gets a date and returns true if it is disabled.
+        <strong>Must be a pure function!</strong>
+    </div>
+
+    <div
+        context="true"
+        name="[(year)]"
+        tuiDocAPIItem
+        type="TuiYear"
+        [items]="yearVariants"
+        [(value)]="year"
+    >
+        current year
+    </div>
+</div>
+
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+></div>
+
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

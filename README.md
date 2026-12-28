@@ -1,3 +1,21 @@
+## OTUS UI · otus-extension
+
+## Документация OTUS
+
+Storybook — основной публичный портал OTUS для дизайнеров и разработчиков. Он показывает реальные компоненты Taiga UI,
+расширения OTUS и интерактивные настройки.
+
+- [Getting Started и установка](projects/otus-ui/README.md)
+- [Архитектура OTUS UI](OTUS_UI_ARCHITECTURE.md)
+- [Целевая архитектура и информационная архитектура Storybook](docs/architecture/target-architecture.md)
+- [OTUS Motion — подключение, токены и независимые эффекты](projects/storybook/MOTION.md)
+
+README описывает быстрый старт, архитектурные документы — устройство и развитие библиотеки, а `AGENTS.md` — правила
+работы в репозитории. Документация входит в Definition of Done.
+
+Соберите пакет командой `npx nx build otus-ui`. Дальше см. [установку и быстрый старт](projects/otus-ui/README.md).
+Запуск портала — `npx nx run storybook:storybook`. Для разработки см. [границы пакета](OTUS_UI_ARCHITECTURE.md).
+
 <div align="center">
 
 # <img src="projects/demo/src/assets/images/taiga.svg" alt="taiga ui logo" width="36px"> Taiga UI

@@ -16,7 +16,7 @@ import {
     tuiLanguageSwitcher,
 } from '@taiga-ui/i18n';
 import {provideHighlightOptions} from 'ngx-highlightjs';
-import {provideOtusUi} from '../../../dist/otus-ui';
+import {provideOtusMotion} from '@otus-ui/core';
 
 import {OtusDocsContainer} from '../src/docs/otus-docs-container';
 import {OtusDocsPage} from '../src/docs/otus-docs-page';
@@ -36,7 +36,7 @@ const preview: Preview = {
                 }),
                 provideRouter(STORYBOOK_ROUTES, withDisabledInitialNavigation()),
                 provideTaiga({mode: 'light'}),
-                provideOtusUi({motion: 'medium'}),
+                provideOtusMotion({level: 'medium'}),
                 {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_ENGLISH_LANGUAGE},
                 {
                     provide: TUI_LANGUAGE_STORAGE_KEY,
@@ -50,7 +50,6 @@ const preview: Preview = {
             ],
         }),
         componentWrapperDecorator(TuiStorybookRoot, ({globals}) => ({
-            designSystem: globals.designSystem,
             theme: globals.theme,
             brand: globals.brand,
             motion: globals.motion,
@@ -61,25 +60,12 @@ const preview: Preview = {
         })),
     ],
     initialGlobals: {
-        designSystem: 'otus',
         theme: 'light',
         brand: 'otus-tech',
         motion: 'medium',
         viewport: {value: 'otus-desktop', isRotated: false},
     },
     globalTypes: {
-        designSystem: {
-            description: 'Подключённая дизайн-система',
-            toolbar: {
-                title: 'Design System',
-                icon: 'paintbrush',
-                items: [
-                    {value: 'otus', title: 'OTUS UI'},
-                    {value: 'taiga', title: 'Taiga UI'},
-                ],
-                dynamicTitle: true,
-            },
-        },
         brand: {
             description: 'Школа',
             toolbar: {
@@ -103,7 +89,7 @@ const preview: Preview = {
                     {value: 'minimal', title: 'Minimal'},
                     {value: 'medium', title: 'Medium'},
                     {value: 'expressive', title: 'Expressive'},
-                    {value: 'none', title: 'Reduced'},
+                    {value: 'none', title: 'None'},
                 ],
                 dynamicTitle: true,
             },
@@ -154,6 +140,8 @@ const preview: Preview = {
                     'Начало работы',
                     'Обзор системы',
                     'Основы',
+                    'Directives',
+                    ['Overview', 'Motion'],
                     'Компоненты',
                     'Паттерны',
                     'Эксперименты',

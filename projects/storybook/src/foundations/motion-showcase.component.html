@@ -1,3 +1,7 @@
+<p>
+    Выберите уровень в меню Motion и наведите указатель на кнопку. Переключите вкладку, чтобы сравнить движение
+    индикатора. В примерах Accordion и Copy показаны штатные реакции Taiga.
+</p>
 <div class="t-motion-showcase">
     <article>
         <h2>Button</h2>
@@ -5,44 +9,45 @@
             tuiButton
             type="button"
         >
-            Hover me
+            Продолжить
         </button>
     </article>
 
     <article>
         <h2>Tabs</h2>
         <tui-tabs
-            aria-label="Motion tabs"
+            aria-label="Разделы"
+            otusMotion
             [(activeItemIndex)]="activeTab"
         >
             <button
                 tuiTab
                 type="button"
             >
-                Overview
+                Обзор
             </button>
             <button
                 tuiTab
                 type="button"
             >
-                Details
+                Детали
             </button>
             <button
                 tuiTab
                 type="button"
             >
-                History
+                История
             </button>
         </tui-tabs>
-        <p aria-live="polite">Selected tab: {{ activeTab() + 1 }}</p>
+        <p aria-live="polite">Выбрана вкладка {{ activeTab() + 1 }}</p>
     </article>
 
     <article>
         <h2>Accordion</h2>
         <tui-accordion>
-            <button [(tuiAccordion)]="accordionOpen">Expand content</button>
+            <button [(tuiAccordion)]="accordionOpen">Показать текст</button>
             <tui-expand>
-                <p>Content follows the accordion state.</p>
+                <p>Текст появляется при раскрытии панели.</p>
             </tui-expand>
         </tui-accordion>
     </article>
@@ -54,28 +59,28 @@
             type="button"
             (click)="dialogOpen.set(true)"
         >
-            Open dialog
+            Открыть диалог
         </button>
         <ng-template
             let-id="id"
-            [tuiDialogOptions]="{label: 'Motion dialog', size: 's'}"
+            [tuiDialogOptions]="{label: 'Пример диалога', size: 's'}"
             [(tuiDialog)]="dialogOpen"
         >
-            <h3 [id]="id">Motion dialog</h3>
-            <p>Open and close this dialog to compare the transition.</p>
+            <h3 [id]="id">Пример диалога</h3>
+            <p>Сравните движение при открытии и закрытии диалога.</p>
             <button
                 tuiButton
                 type="button"
                 (click)="dialogOpen.set(false)"
             >
-                Close
+                Закрыть
             </button>
         </ng-template>
     </article>
 
     <article>
         <h2>Copy</h2>
-        <p>Copy a value and observe the feedback state.</p>
+        <p>Скопируйте значение и проследите за откликом.</p>
         <tui-copy>motion-token-value</tui-copy>
     </article>
 </div>

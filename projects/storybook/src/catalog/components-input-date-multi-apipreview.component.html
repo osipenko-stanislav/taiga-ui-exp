@@ -1,0 +1,90 @@
+<tui-textfield
+    multi
+    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"
+    [iconStart]="icons.iconStart"
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiDropdownAlign]="dropdown.align"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+    [(open)]="dropdown.open"
+>
+    <input
+        placeholder="Choose date"
+        tuiInputDateMulti
+        [formControl]="control"
+        [max]="max"
+        [min]="min"
+        [readonly]="controlDoc.readonly"
+        [tuiDisabled]="controlDoc.disabled"
+    />
+
+    <tui-input-chip *tuiItem />
+    <tui-calendar *tuiDropdown />
+</tui-textfield>
+<div
+    context="true"
+    name="[min]"
+    tuiDocAPIItem
+    type="TuiDay"
+    [items]="dates"
+    [(value)]="min"
+>
+    min date
+</div>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="TuiDay"
+    [items]="dates"
+    [(value)]="max"
+>
+    max date
+</div>
+<div
+    #itemsHandlers
+    context="true"
+    tuiDocItemsHandlers
+    [disabledItemHandler]="handler"
+    [hiddenOptions]="['stringify', 'identityMatcher']"
+></div>
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+></div>
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+<div
+    #icons
+    context="true"
+    tuiDocIcons
+    [hiddenOptions]="['iconEnd']"
+></div>
+<div
+    #dropdown
+    context="true"
+    tuiDocDropdown
+    [hiddenOptions]="[
+        'tuiDropdownEnabled',
+        'limitWidth',
+        'appearance',
+        'maxHeight',
+        'minHeight',
+        'offset',
+        'direction',
+        'dropdownSided',
+        'dropdownSidedOffset',
+    ]"
+></div>
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

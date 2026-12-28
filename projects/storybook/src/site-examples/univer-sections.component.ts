@@ -1,10 +1,11 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {ChangeDetectionStrategy, Component, computed, input, signal} from '@angular/core';
 import {TuiButton, TuiLink} from '@taiga-ui/core';
 import {TuiAccordion, TuiBadge} from '@taiga-ui/kit';
 
 @Component({
     selector: 'otus-univer-sections',
-    imports: [TuiAccordion, TuiBadge, TuiButton, TuiLink],
+    imports: [TuiAccordion, TuiBadge, OtusMotionDirective, TuiButton, TuiLink],
     templateUrl: './univer-sections.component.html',
     styleUrl: './univer-sections.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

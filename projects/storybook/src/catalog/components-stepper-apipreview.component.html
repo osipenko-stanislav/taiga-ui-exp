@@ -1,0 +1,52 @@
+<tui-stepper
+    [orientation]="orientation"
+    [(activeItemIndex)]="activeItemIndex"
+>
+    <button
+        tuiStep
+        [size]="size"
+    >
+        Simple step
+    </button>
+    <button
+        tuiStep
+        [size]="size"
+    >
+        Simple step
+    </button>
+    <button
+        tuiStep
+        [icon]="icon"
+        [size]="size"
+        [stepState]="state"
+    >
+        Simple step
+    </button>
+    <button
+        tuiStep
+        [size]="size"
+    >
+        Simple step
+    </button>
+    <button
+        tuiStep
+        [size]="size"
+    >
+        Simple step
+    </button>
+</tui-stepper>
+<div
+    context="true"
+    name="[orientation]"
+    tuiDocAPIItem
+    type="TuiOrientation"
+    [items]="orientationVariants"
+    [(value)]="orientation"
+></div>
+<div
+    context="true"
+    name="[(activeItemIndex)]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="activeItemIndex"
+></div>

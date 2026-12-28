@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-import {OTUS_MOTION_MAPPING} from '../src/generated/catalog';
+import {OTUS_MOTION_MAPPING} from '../src/catalog/catalog';
 
 const adapters = [
     ['components-toast--example-1', '[tuiToast]', undefined],

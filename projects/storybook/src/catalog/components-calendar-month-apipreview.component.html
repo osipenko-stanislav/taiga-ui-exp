@@ -1,0 +1,87 @@
+<tui-calendar-month
+    [disabledItemHandler]="disabledItemHandler"
+    [max]="max"
+    [maxLength]="maxLength"
+    [min]="min"
+    [minLength]="minLength"
+    [value]="value"
+    [year]="year"
+    (monthClick)="documentationPropertyMonthClick($event)"
+/>
+<div
+    context="true"
+    name="[disabledItemHandler]"
+    tuiDocAPIItem
+    type="TuiBooleanHandler<TuiMonth>"
+    [items]="disabledItemHandlerVariants"
+    [(value)]="disabledItemHandler"
+>
+    a handler that gets a month and returns true if it is disabled.
+    <strong>Must be a pure function</strong>
+</div>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="TuiMonth | null"
+    [items]="maxVariants"
+    [(value)]="max"
+>
+    maximal month
+</div>
+<div
+    context="true"
+    name="[min]"
+    tuiDocAPIItem
+    type="TuiMonth | null"
+    [items]="minVariants"
+    [(value)]="min"
+>
+    minimal month
+</div>
+<div
+    context="true"
+    name="[maxLength]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="maxLength"
+>
+    maximum length
+</div>
+<div
+    context="true"
+    name="[minLength]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="minLength"
+>
+    minimum length
+</div>
+<div
+    context="true"
+    name="[value]"
+    tuiDocAPIItem
+    type="TuiMonth | TuiMonthRange | null"
+    [items]="valueVariants"
+    [(value)]="value"
+>
+    a single month or a range of months
+</div>
+<div
+    context="true"
+    name="[(year)]"
+    tuiDocAPIItem
+    type="TuiYear"
+    [items]="yearVariants"
+    [(value)]="year"
+>
+    current year
+</div>
+<div
+    context="true"
+    name="(monthClick)"
+    tuiDocAPIItem
+    type="TuiMonth"
+>
+    selected month
+</div>

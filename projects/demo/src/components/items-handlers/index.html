@@ -1,53 +1,55 @@
-<tr>
-    <td colspan="3">
-        <span tuiTitle>
-            <strong>ItemsHandlers</strong>
-            <span tuiSubtitle>Applied as a host directive</span>
-        </span>
-    </td>
-</tr>
-
-@if (!hiddenOptions().includes('stringify')) {
-    <tr
-        name="[stringify]"
-        tuiDocAPIItem
-        type="TuiStringHandler"
-        [items]="stringifyVariants"
-        [(value)]="stringify"
-    >
-        a function that transforms items into a string.
-        <code>String(value)</code>
-        by default.
-        <strong>Must be a pure function!</strong>
+@if (!context()) {
+    <tr>
+        <td colspan="3">
+            <span tuiTitle>
+                <strong>ItemsHandlers</strong>
+                <span tuiSubtitle>Applied as a host directive</span>
+            </span>
+        </td>
     </tr>
-}
 
-@if (!hiddenOptions().includes('identityMatcher')) {
-    <tr
-        name="[identityMatcher]"
-        tuiDocAPIItem
-        type="TuiIdentityMatcher"
-        [items]="identityMatcherVariants"
-        [(value)]="identityMatcher"
-    >
-        function that matches form control value and items, e.g. if objects are copies. Uses
-        <code>===</code>
-        by default.
-        <strong>Must be a pure function!</strong>
-    </tr>
-}
+    @if (!hiddenOptions().includes('stringify')) {
+        <tr
+            name="[stringify]"
+            tuiDocAPIItem
+            type="TuiStringHandler"
+            [items]="stringifyVariants"
+            [(value)]="stringify"
+        >
+            a function that transforms items into a string.
+            <code>String(value)</code>
+            by default.
+            <strong>Must be a pure function!</strong>
+        </tr>
+    }
 
-@if (!hiddenOptions().includes('disabledItemHandler')) {
-    <tr
-        name="[disabledItemHandler]"
-        tuiDocAPIItem
-        type="TuiBooleanHandler"
-        [items]="[falseHandler, providedDisabledItemHandler()]"
-        [(value)]="disabledItemHandler"
-    >
-        a handler that gets an item and returns true if it is disabled.
-        <strong>Must be a pure function!</strong>
-    </tr>
-}
+    @if (!hiddenOptions().includes('identityMatcher')) {
+        <tr
+            name="[identityMatcher]"
+            tuiDocAPIItem
+            type="TuiIdentityMatcher"
+            [items]="identityMatcherVariants"
+            [(value)]="identityMatcher"
+        >
+            function that matches form control value and items, e.g. if objects are copies. Uses
+            <code>===</code>
+            by default.
+            <strong>Must be a pure function!</strong>
+        </tr>
+    }
 
-<ng-content />
+    @if (!hiddenOptions().includes('disabledItemHandler')) {
+        <tr
+            name="[disabledItemHandler]"
+            tuiDocAPIItem
+            type="TuiBooleanHandler"
+            [items]="[falseHandler, providedDisabledItemHandler()]"
+            [(value)]="disabledItemHandler"
+        >
+            a handler that gets an item and returns true if it is disabled.
+            <strong>Must be a pure function!</strong>
+        </tr>
+    }
+
+    <ng-content />
+}

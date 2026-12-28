@@ -1,0 +1,43 @@
+<div
+    [tuiCell]="size"
+    [tuiCellHeight]="height"
+>
+    @if (height !== 'compact') {
+        <div
+            appearance="primary"
+            tuiAvatar="@otus.outline.star-01-lined"
+        ></div>
+    }
+    <div tuiTitle>
+        Title
+        @if (height !== 'compact') {
+            <div tuiSubtitle>Description</div>
+        }
+    </div>
+    <div tuiTitle>
+        Secondary title
+        @if (height !== 'compact') {
+            <div tuiSubtitle>Another description</div>
+        }
+    </div>
+</div>
+<div
+    context="true"
+    name="[tuiCell]"
+    tuiDocAPIItem
+    type="'l' | 'm' | 's'"
+    [items]="sizes"
+    [(value)]="size"
+>
+    layout size
+</div>
+<div
+    context="true"
+    name="[tuiCellHeight]"
+    tuiDocAPIItem
+    type="'normal' | 'compact' | 'spacious'"
+    [items]="heights"
+    [(value)]="height"
+>
+    height mode
+</div>

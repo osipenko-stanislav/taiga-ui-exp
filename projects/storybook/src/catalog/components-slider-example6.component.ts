@@ -1,0 +1,46 @@
+// Generated from demo/src/pages/components/slider/examples/6/index.ts. Edit the demo source instead.
+import {OtusMotionDirective} from '@otus-ui/core';
+import {AsyncPipe, PercentPipe} from '@angular/common';
+import {Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {changeDetection} from '../example/compat';
+import {encapsulation} from '../example/compat';
+import {TUI_FALSE_HANDLER, tuiClamp} from '@taiga-ui/cdk';
+import {TuiButton, TuiHint, TuiSlider} from '@taiga-ui/core';
+import {BehaviorSubject, distinctUntilChanged, map, of, switchMap, timer} from 'rxjs';
+@Component({
+    imports: [
+        AsyncPipe,
+        FormsModule,
+        PercentPipe,
+        OtusMotionDirective,
+        TuiButton,
+        TuiHint,
+        TuiSlider,
+    ],
+    templateUrl: './components-slider-example6.component.html',
+    encapsulation,
+    changeDetection,
+    host: {
+        '(document:pointerup)': 'onKeydown(false)',
+        '(pointerdown)': 'onKeydown(true)',
+    },
+})
+export default class Example {
+    protected min = 0.5;
+    protected max = 2;
+    protected value = 1;
+    protected readonly active$ = new BehaviorSubject(false);
+    protected readonly showHint$ = this.active$.pipe(
+        distinctUntilChanged(),
+        switchMap((active) =>
+            active ? of(true) : timer(1000).pipe(map(TUI_FALSE_HANDLER)),
+        ),
+    );
+    protected onKeydown(show: boolean): void {
+        this.active$.next(show);
+    }
+    protected change(step: number): void {
+        this.value = tuiClamp(this.value + step, this.min, this.max);
+    }
+}

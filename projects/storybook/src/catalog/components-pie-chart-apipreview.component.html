@@ -1,0 +1,32 @@
+<tui-pie-chart
+    class="chart"
+    [size]="size"
+    [value]="value"
+    [(activeItemIndex)]="activeItemIndex"
+/>
+<div
+    context="true"
+    name="[(activeItemIndex)]"
+    tuiDocAPIItem
+    type="number"
+    [items]="activeItemIndexVariants"
+    [(value)]="activeItemIndex"
+>
+    selected fragment index
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeS | TuiSizeXL"
+    [items]="sizeVariants"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[value]"
+    tuiDocAPIItem
+    type="readonly number[]"
+    [items]="valueVariants"
+    [(value)]="value"
+></div>

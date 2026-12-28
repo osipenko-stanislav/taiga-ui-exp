@@ -1,15 +1,16 @@
-import {ChangeDetectionStrategy, Component, inject, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject, input, signal} from '@angular/core';
 import {TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {TuiTitle} from '@taiga-ui/core';
 import {TUI_TIME_FORMAT, type TuiTimeFormatSettings} from '@taiga-ui/kit';
 
 @Component({
-    selector: 'tbody[tuiDocTimeFormat]',
+    selector: 'tbody[tuiDocTimeFormat], div[tuiDocTimeFormat]',
     imports: [TuiDocAPIItem, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocTimeFormat {
+    public readonly context = input(false);
     private readonly defaults = inject(TUI_TIME_FORMAT);
 
     protected readonly dayPeriodVariants = [

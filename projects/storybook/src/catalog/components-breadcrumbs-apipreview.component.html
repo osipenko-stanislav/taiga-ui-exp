@@ -1,0 +1,33 @@
+<tui-breadcrumbs
+    [itemsLimit]="itemsLimit"
+    [size]="size"
+>
+    @for (item of items; track item) {
+        <button
+            *tuiItem
+            tuiLink
+            type="button"
+        >
+            {{ item }}
+        </button>
+    }
+</tui-breadcrumbs>
+<div
+    context="true"
+    name="[itemsLimit]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="itemsLimit"
+>
+    limit on visible items
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="size"
+>
+    text size
+</div>

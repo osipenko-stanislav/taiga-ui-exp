@@ -1,9 +1,13 @@
-import {EnvironmentProviders, InjectionToken, makeEnvironmentProviders} from '@angular/core';
+import {
+    type EnvironmentProviders,
+    InjectionToken,
+    makeEnvironmentProviders,
+} from '@angular/core';
 
-import type {OtusMotionLevel} from './motion';
+import type {OtusMotionSetting} from './motion';
 
 export interface OtusUiConfig {
-    readonly motion?: OtusMotionLevel;
+    readonly motion?: OtusMotionSetting;
     readonly school?: string;
 }
 
@@ -12,7 +16,5 @@ export const OTUS_UI_CONFIG = new InjectionToken<OtusUiConfig>('OTUS_UI_CONFIG',
 });
 
 export function provideOtusUi(config: OtusUiConfig = {}): EnvironmentProviders {
-    return makeEnvironmentProviders([
-        {provide: OTUS_UI_CONFIG, useValue: config},
-    ]);
+    return makeEnvironmentProviders([{provide: OTUS_UI_CONFIG, useValue: config}]);
 }

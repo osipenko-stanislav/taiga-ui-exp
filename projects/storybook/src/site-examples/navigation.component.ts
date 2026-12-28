@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {NgTemplateOutlet} from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -25,6 +26,7 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
     selector: 'otus-site-navigation-example',
     imports: [
         NgTemplateOutlet,
+        OtusMotionDirective,
         TuiButton,
         TuiDataList,
         TuiDialog,

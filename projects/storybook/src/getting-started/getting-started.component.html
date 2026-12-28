@@ -19,6 +19,32 @@
                 поведение Taiga, а цвета, типографика, размеры и motion подключаются через общие токены проекта.
             </p>
         </section>
+        <section>
+            <h2>Подключение в Angular</h2>
+            <p>
+                Проверено с Angular 19.2.25 и Taiga UI 5.27.0. В репозитории соберите пакет командой
+                <code>npx nx build otus-ui</code>
+                . В приложении установите пакет из папки сборки командой
+                <code>npm install /path/to/dist/otus-ui</code>
+                . Укажите свой путь к сборке.
+            </p>
+            <p>
+                Подключите
+                <code>@otus-ui/core/styles/otus-ui.less</code>
+                в глобальных стилях. Для оформления школ добавьте
+                <code>@otus-ui/core/styles/themes.less</code>
+                . При переходе с прежней версии используйте
+                <code>none</code>
+                для отключения эффектов и проверьте импорты в шаблонах по
+                <a
+                    href="./?path=/docs/directives-motion--docs"
+                    target="_top"
+                >
+                    инструкции Motion
+                </a>
+                .
+            </p>
+        </section>
         <section id="api">
             <h2>Как устроена система</h2>
             <div class="t-started__grid">
@@ -64,6 +90,14 @@
                 и портальным компонентам.
             </p>
             <p class="t-started__note">Ссылки на Figma подключаются к сущностям по мере подтверждения макетов.</p>
+        </section>
+        <section>
+            <h2>Ресурсы</h2>
+            <a href="https://github.com/osipenko-stanislav/taiga-ui-exp">GitHub</a>
+            ·
+            <a href="https://github.com/osipenko-stanislav/taiga-ui-exp/commits/otus-extension/">История изменений</a>
+            ·
+            <a href="https://www.figma.com/design/3b3aUHHcX9J8gHNHtVZ8ZH/TUI-Colors">Цвета Taiga UI в Figma</a>
         </section>
     </div>
 </otus-page-shell>

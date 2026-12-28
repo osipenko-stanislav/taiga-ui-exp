@@ -1,0 +1,64 @@
+<tui-arc-chart
+    class="chart"
+    [max]="max"
+    [maxLabel]="maxLabel"
+    [minLabel]="minLabel"
+    [size]="size"
+    [value]="value"
+    [(activeItemIndex)]="activeItemIndex"
+/>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="number"
+    [items]="maxVariants"
+    [(value)]="max"
+>
+    maximum value
+</div>
+<div
+    context="true"
+    name="[maxLabel]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="maxLabel"
+>
+    label for maximum value
+</div>
+<div
+    context="true"
+    name="[minLabel]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="minLabel"
+>
+    label for minimum value
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeXL"
+    [items]="sizeVariants"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[value]"
+    tuiDocAPIItem
+    type="readonly number[]"
+    [items]="valueVariants"
+    [(value)]="value"
+>
+    value array
+</div>
+<div
+    context="true"
+    name="[(activeItemIndex)]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="activeItemIndex"
+>
+    index of selected arc
+</div>

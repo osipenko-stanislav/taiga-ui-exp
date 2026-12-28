@@ -1,0 +1,267 @@
+<h2>{{ heading() }}</h2>
+<p class="t-intro">{{ purpose() }}</p>
+<div class="t-stage">
+    <div class="t-specimen">
+        @if (sample() === 'numbers') {
+            <p class="t-caption">Участники курса</p>
+        }
+        @switch (sample()) {
+            @case ('list') {
+                <ul
+                    class="t-sample t-list"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    @for (item of items(); track item) {
+                        <li tuiCell="s">
+                            <span tuiTitle>{{ item }}</span>
+                        </li>
+                    }
+                </ul>
+            }
+            @case ('grid') {
+                <div
+                    class="t-sample t-grid"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    @for (cell of cells; track cell) {
+                        <i></i>
+                    }
+                </div>
+            }
+            @case ('scroll') {
+                <div
+                    #scrollHost
+                    aria-label="Модули курса"
+                    role="region"
+                    tabindex="0"
+                    class="t-sample t-scroll"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    @for (item of lessons; track item) {
+                        <div tuiCell="s">
+                            <span tuiTitle>{{ item }}</span>
+                        </div>
+                    }
+                </div>
+            }
+            @case ('height') {
+                <div
+                    class="t-sample t-height"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <section
+                        appearance="floating"
+                        tuiCardLarge="compact"
+                    >
+                        <strong tuiTitle>Материалы курса</strong>
+                        @if (changed()) {
+                            <p>Лекции, задания и решения</p>
+                        }
+                    </section>
+                </div>
+            }
+            @case ('page') {
+                <div
+                    class="t-sample t-page"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <article
+                        appearance="floating"
+                        tuiCardLarge="compact"
+                    >
+                        <strong tuiTitle>{{ changed() ? 'Практика' : 'Теория' }}</strong>
+                        <p>{{ changed() ? 'Решите задачу' : 'Прочитайте главу' }}</p>
+                    </article>
+                </div>
+            }
+            @case ('text') {
+                <div
+                    class="t-sample t-text"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    {{ label() }}
+                </div>
+            }
+            @case ('phrases') {
+                <div
+                    class="t-sample t-phrases"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <span>{{ label() }}</span>
+                </div>
+            }
+            @case ('numbers') {
+                <div
+                    class="t-sample t-numbers"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    {{ changed() ? 248 : 125 }}
+                </div>
+            }
+            @case ('choices') {
+                <div
+                    appearance="floating"
+                    tuiCardLarge="compact"
+                    tuiCell="s"
+                    class="t-sample t-choices"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <button
+                        appearance="flat"
+                        otusMotion="none"
+                        size="s"
+                        tuiButton
+                        type="button"
+                    >
+                        Теория
+                    </button>
+                    <button
+                        appearance="flat"
+                        otusMotion="none"
+                        size="s"
+                        tuiButton
+                        type="button"
+                    >
+                        Практика
+                    </button>
+                </div>
+            }
+            @case ('image') {
+                <div
+                    class="t-sample t-image"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <img
+                        alt="Команда университета"
+                        src="assets/univer-site/team.webp"
+                    />
+                </div>
+            }
+            @case ('icons') {
+                <span
+                    class="t-sample t-icons"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <button
+                        appearance="primary"
+                        otusMotion="none"
+                        tuiIconButton
+                        type="button"
+                        [attr.aria-label]="actionLabel()"
+                        [attr.aria-pressed]="effect() === 'toggle-transition' ? changed() : null"
+                        [iconStart]="iconName()"
+                        (click)="activate()"
+                    ></button>
+                </span>
+            }
+            @case ('button') {
+                <span
+                    class="t-sample t-button"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <button
+                        otusMotion="none"
+                        tuiButton
+                        type="button"
+                    >
+                        Продолжить
+                    </button>
+                </span>
+            }
+            @case ('surface') {
+                <div
+                    class="t-sample t-surface"
+                    [otusMotion]="level()"
+                    [otusMotionEffect]="effect()"
+                    [otusMotionOptions]="options()"
+                    [otusMotionReplay]="revision()"
+                >
+                    <article
+                        appearance="floating"
+                        tuiCardLarge="compact"
+                    >
+                        <div tuiCell="m">
+                            <tui-icon icon="@otus.outline.book-open-01-lined" />
+                            <strong tuiTitle>Материалы курса</strong>
+                        </div>
+                    </article>
+                </div>
+            }
+        }
+    </div>
+</div>
+<button
+    appearance="primary"
+    iconStart="@otus.outline.refresh-cw-01-lined"
+    otusMotion="none"
+    size="m"
+    tuiButton
+    type="button"
+    class="t-replay"
+    (click)="activate()"
+>
+    {{ actionLabel() }}
+</button>
+<p class="t-note">
+    {{
+        experimental()
+            ? 'Свои параметры · Сбросьте переключатель в Controls для возврата к профилю.'
+            : 'Параметры профиля Motion'
+    }}
+</p>
+<section class="t-source">
+    <header>
+        <strong>Пример подключения</strong>
+        <button
+            appearance="flat"
+            iconStart="@otus.outline.copy-01-lined"
+            otusMotion="none"
+            size="s"
+            tuiButton
+            type="button"
+            class="t-copy"
+            (click)="copyCode()"
+        >
+            Скопировать пример
+        </button>
+    </header>
+    <pre dir="ltr"><code>{{ code() }}</code></pre>
+</section>
+<p class="t-access">При none и системном ограничении движения сразу видно конечное состояние.</p>
+<span role="status">{{ feedback() }}</span>

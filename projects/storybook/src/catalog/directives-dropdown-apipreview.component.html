@@ -1,0 +1,58 @@
+<span (tuiActiveZoneChange)="onActiveZone($event)">
+    <button
+        tuiButton
+        type="button"
+        [tuiDropdown]="dropdownContent"
+        [tuiDropdownAlign]="dropdown.align"
+        [tuiDropdownDirection]="dropdown.direction"
+        [tuiDropdownLimitWidth]="dropdown.limitWidth"
+        [tuiDropdownManual]="open"
+        [tuiDropdownMaxHeight]="dropdown.maxHeight"
+        [tuiDropdownMinHeight]="dropdown.minHeight"
+        [tuiDropdownOffset]="dropdown.offset"
+        [tuiDropdownSided]="dropdown.dropdownSided"
+        [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"
+        (click)="onClick()"
+        (tuiObscured)="onObscured($event)"
+    >
+        PRESS!
+        <i>* There is also a pretty long text to check its width limitations</i>
+    </button>
+    <ng-template #dropdownContent>
+        <div [style.padding.rem]="1">
+            Here can be any content
+            <p>You can even insert other components:</p>
+            <button
+                tuiButton
+                type="button"
+            >
+                Do not touch!
+            </button>
+            <p>Everything you want... *</p>
+            <sub>* except cases of human rights violation</sub>
+        </div>
+    </ng-template>
+</span>
+<div
+    context="true"
+    name="[tuiDropdownManual]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="open"
+>
+    show dropdown (basic manual implementation, see related pages for other options)
+</div>
+<div
+    context="true"
+    name="[tuiDropdown]"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+>
+    content of the dropdown
+</div>
+<div
+    #dropdown
+    context="true"
+    tuiDocDropdown
+    [hiddenOptions]="['open', 'tuiDropdownEnabled']"
+></div>

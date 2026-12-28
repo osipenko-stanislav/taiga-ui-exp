@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {NgTemplateOutlet} from '@angular/common';
 import {ChangeDetectionStrategy, Component, input, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
@@ -16,6 +17,7 @@ import {TuiDataListWrapper, TuiSelect} from '@taiga-ui/kit';
     imports: [
         NgTemplateOutlet,
         ReactiveFormsModule,
+        OtusMotionDirective,
         TuiButton,
         TuiCheckbox,
         TuiDataListWrapper,

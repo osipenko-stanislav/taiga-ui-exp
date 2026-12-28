@@ -7,7 +7,7 @@ for (const mode of ['otus-core', 'otus-brand']) {
         await page.goto(
             `/iframe.html?id=components-accordion--api-preview&viewMode=story&globals=motion:${mode === 'otus-brand' ? 'expressive' : 'medium'}`,
         );
-        const rows = page.locator('tui-doc-demo tui-accordion > button[tuiAccordion]');
+        const rows = page.locator('tui-accordion > button[tuiAccordion]');
 
         await expect(rows.first()).toBeVisible();
 
@@ -39,7 +39,7 @@ test('accordion opens and closes without motion in Reduced', async ({page}) => {
     await page.goto(
         '/iframe.html?id=components-accordion--api-preview&viewMode=story&globals=motion:none',
     );
-    const row = page.locator('tui-doc-demo tui-accordion > button[tuiAccordion]').first();
+    const row = page.locator('tui-accordion > button[tuiAccordion]').first();
 
     await expect(row).toBeVisible();
     await row.click();

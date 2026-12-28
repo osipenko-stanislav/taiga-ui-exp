@@ -19,7 +19,7 @@ import {
 import {tuiInputNumberOptionsProvider} from '@taiga-ui/kit';
 
 @Component({
-    selector: 'tbody[tuiDocNumberFormat]',
+    selector: 'tbody[tuiDocNumberFormat], div[tuiDocNumberFormat]',
     imports: [RouterLink, TuiDocAPIItem, TuiLink, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,6 +29,7 @@ export class TuiDocNumberFormat implements Record<
     keyof TuiNumberFormatSettings,
     WritableSignal<TuiNumberFormatSettings[keyof TuiNumberFormatSettings]>
 > {
+    public readonly context = input(false);
     protected readonly routes = DemoRoute;
     protected readonly decimalVariants: TuiDecimalMode[] = ['always', 'pad', 'not-zero'];
 

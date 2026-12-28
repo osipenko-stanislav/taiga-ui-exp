@@ -1,0 +1,39 @@
+<tui-accordion
+    [closeOthers]="closeOthers"
+    [size]="size"
+>
+    <button tuiAccordion>Taiga UI cdk</button>
+    <tui-expand>
+        Development kit consisting of the low level tools and abstractions used to develop Taiga UI Angular entities
+    </tui-expand>
+    <button [(tuiAccordion)]="open">Taiga UI core</button>
+    <tui-expand>
+        Basic elements needed to develop components, directives and more using Taiga UI design system
+    </tui-expand>
+</tui-accordion>
+<div
+    context="true"
+    name="[closeOthers]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="closeOthers"
+>
+    close other sections when user opens one
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeS | TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[(tuiAccordion)]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="open"
+>
+    individual item open state
+</div>

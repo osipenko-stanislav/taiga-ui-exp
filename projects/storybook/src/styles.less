@@ -1,7 +1,6 @@
 @import '../../styles/utils.less';
 @import '../../styles/taiga-ui-theme.less';
-@import '../../styles/motion/otus-motion.less';
-@import '../../styles/motion/otus-motion-adapters.less';
+@import '../../../dist/otus-ui/styles/otus-ui.less';
 @import '../../styles/taiga-ui-fonts.less';
 @import '../../addon-mobile/styles/taiga-ui-mobile.less';
 @import '../../legacy/styles/taiga-ui-global.less';
@@ -17,7 +16,7 @@
 html,
 body {
     margin: 0;
-    max-width: 100%;
+    max-inline-size: 100%;
     overflow-x: hidden;
     font: var(--tui-typography-body-m);
     background: var(--tui-background-base);
@@ -28,16 +27,8 @@ body {
     font-family: 'Medeo', var(--tui-font-family-text), var(--tui-font-family-fallback);
 }
 
-[data-design-system='otus'] [tuiButton] {
-    transition:
-        background-color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
-        border-color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
-        color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
-        box-shadow var(--otus-motion-duration-active) var(--otus-motion-curve-active);
-}
-
 tui-root main {
-    max-width: 100%;
+    max-inline-size: 100%;
     overflow-x: auto;
 }
 

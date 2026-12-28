@@ -1,0 +1,31 @@
+<button
+    tuiButton
+    type="button"
+    (click)="toggle(true)"
+>
+    Show push
+</button>
+
+<tui-push
+    *tuiPush="open"
+    heading="Indiana Jones"
+    type="Dr. Henry Walton Jones, Jr."
+    (close)="toggle(false)"
+>
+    <tui-icon icon="@otus.outline.message-square-01-lined" />
+    I have a bad feeling about this...
+    <button
+        tuiButton
+        type="button"
+        (click)="toggle(false)"
+    >
+        Fortune
+    </button>
+    <button
+        tuiLink
+        type="button"
+        (click)="toggle(false)"
+    >
+        Glory
+    </button>
+</tui-push>

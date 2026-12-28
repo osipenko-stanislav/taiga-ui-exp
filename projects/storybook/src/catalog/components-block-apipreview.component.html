@@ -1,0 +1,37 @@
+<label
+    [appearance]="appearance.appearance"
+    [iconEnd]="icons.iconEnd"
+    [iconStart]="icons.iconStart"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceMode]="appearance.mode"
+    [tuiAppearanceState]="appearance.state"
+    [tuiBlock]="size"
+>
+    <span tuiTitle>
+        tuiTitle
+        <span tuiSubtitle>tuiSubtitle</span>
+    </span>
+    <input
+        tuiSwitch
+        type="checkbox"
+        [(ngModel)]="value"
+    />
+</label>
+<div
+    context="true"
+    name="[tuiBlock]"
+    tuiDocAPIItem
+    type="TuiSizeL | TuiSizeS"
+    [items]="sizes"
+    [(value)]="size"
+></div>
+<div
+    #appearance
+    context="true"
+    [tuiDocAppearance]="appearances"
+></div>
+<div
+    #icons
+    context="true"
+    tuiDocIcons
+></div>

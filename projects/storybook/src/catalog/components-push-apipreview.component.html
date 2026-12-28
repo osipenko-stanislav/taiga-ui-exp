@@ -1,0 +1,120 @@
+<tui-push
+    [heading]="heading"
+    [lines]="lines"
+    [timestamp]="timestamp"
+    [type]="type"
+    (close)="close($event)"
+>
+    <img
+        alt=""
+        src="assets/images/roy.jpg"
+    />
+    <tui-icon icon="@otus.outline.settings-01-lined" />
+    I've seen things you people wouldn't believe. Attack ships on fire off The Shoulder Of Orion. I watched C-Beams
+    glitter in the dark near The Tannhauser Gate. All those moments will be lost in time, like tears in rain.
+    <button
+        tuiButton
+        type="button"
+    >
+        I want more life
+    </button>
+    <button
+        tuiLink
+        type="button"
+    >
+        Time to die
+    </button>
+</tui-push>
+<div
+    context="true"
+    name="[heading]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="heading"
+>
+    heading of the push
+</div>
+<div
+    context="true"
+    name="[type]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="type"
+>
+    small text near icon, typically, category of the message
+</div>
+<div
+    context="true"
+    name="[lines]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="lines"
+>
+    a number of visible lines
+</div>
+<div
+    context="true"
+    name="[timestamp]"
+    tuiDocAPIItem
+    type="number | string"
+    [items]="timestampVars"
+    [(value)]="timestamp"
+>
+    timestamp of the arrival, formatted with
+    <a
+        href="https://angular.dev/api/common/DatePipe"
+        tuiLink
+    >
+        <code>DatePipe</code>
+    </a>
+    if the number is passed.
+</div>
+<div
+    context="true"
+    name="(close)"
+    tuiDocAPIItem
+    type="void"
+>
+    output for close button clicks. If you do not listen to this output, close button is hidden.
+</div>
+
+<div
+    context="true"
+    name="img"
+    tuiDocAPIItem
+    type="Image"
+>
+    image at the top (360×170px)
+</div>
+<div
+    context="true"
+    name="tui-icon"
+    tuiDocAPIItem
+    type="Icon"
+>
+    icon in the corner
+</div>
+<div
+    context="true"
+    name="tuiLink"
+    tuiDocAPIItem
+    type="Link/Button"
+>
+    single button
+</div>
+<div
+    context="true"
+    name="tuiButton"
+    tuiDocAPIItem
+    type="Link/Button"
+>
+    additional button when it requires two
+</div>
+<div
+    context="true"
+    name="ng-content"
+    tuiDocAPIItem
+    type="Arbitrary"
+>
+    the rest of the content is that push body.
+</div>

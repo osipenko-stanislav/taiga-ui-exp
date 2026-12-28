@@ -1,0 +1,42 @@
+.t-gallery {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 64rem;
+    margin: 0 auto;
+}
+
+.t-viewport {
+    display: grid;
+    place-items: center;
+    min-block-size: 24rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--tui-background-neutral-1);
+}
+
+img,
+video {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 60vh;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+button {
+    border: 0;
+    border-radius: 62.4375rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--tui-background-neutral-1);
+    color: var(--tui-text-primary);
+    cursor: pointer;
+}
+
+button.t-active {
+    background: var(--tui-background-accent-1);
+    color: var(--tui-text-primary-on-accent-1);
+}

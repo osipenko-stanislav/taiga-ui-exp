@@ -1,0 +1,21 @@
+<tui-textfield
+    iconStart="@otus.outline.calendar-lined"
+    tuiTextfieldSize="m"
+>
+    <label tuiLabel>I am a label</label>
+
+    <input
+        placeholder="I am placeholder"
+        tuiInputMonth
+        [(ngModel)]="value"
+    />
+
+    <tui-calendar-month *tuiDropdown />
+
+    <tui-icon
+        icon="@otus.outline.alert-circle-lined"
+        style="color: var(--tui-status-negative); pointer-events: none"
+    />
+
+    <tui-icon tuiTooltip="I am a hint" />
+</tui-textfield>

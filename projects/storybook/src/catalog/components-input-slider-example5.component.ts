@@ -1,0 +1,20 @@
+// Generated from demo/src/pages/components/input-slider/examples/5/index.ts. Edit the demo source instead.
+import {JsonPipe} from '@angular/common';
+import {Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {changeDetection} from '../example/compat';
+import {encapsulation} from '../example/compat';
+import {TuiInputSlider} from '@taiga-ui/kit';
+@Component({
+    imports: [FormsModule, JsonPipe, TuiInputSlider],
+    templateUrl: './components-input-slider-example5.component.html',
+    encapsulation,
+    changeDetection,
+})
+export default class Example {
+    protected value = 0.5;
+    // Form control can only contain decimal number which is multiple of this constant
+    protected quantum = 0.05;
+    // But granularity of each discrete slider step is equal to this constant
+    protected readonly step = 0.25;
+}

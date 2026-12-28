@@ -1,0 +1,17 @@
+@for (group of appearances | keyvalue: asIs; track group) {
+    <h3>{{ group.key }}</h3>
+    <section class="section">
+        @for (appearance of group.value; track appearance) {
+            <button
+                iconStart="@otus.outline.star-01-lined"
+                tuiButton
+                type="button"
+                [appearance]="appearance"
+                [cdkCopyToClipboard]="appearance"
+                (cdkCopyToClipboardCopied)="$event && onCopy(appearance)"
+            >
+                {{ appearance }}
+            </button>
+        }
+    </section>
+}

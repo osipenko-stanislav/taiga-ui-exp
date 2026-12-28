@@ -1,62 +1,64 @@
-<tr>
-    <td colspan="3">
-        <span tuiTitle>
-            <a
-                tuiLink
-                [routerLink]="routes.Appearance"
-            >
-                <strong>Appearance</strong>
-            </a>
-            <span tuiSubtitle>Applied as a host directive</span>
-        </span>
-    </td>
-</tr>
-@if (!hiddenOptions().includes('appearance')) {
-    <tr
-        name="[appearance]"
-        tuiDocAPIItem
-        type="string"
-        [items]="tuiDocAppearance() || appearances"
-        [value]="appearance"
-        (valueChange)="selected = $event ?? ''"
-    >
-        appearance of the element
+@if (!context()) {
+    <tr>
+        <td colspan="3">
+            <span tuiTitle>
+                <a
+                    tuiLink
+                    [routerLink]="routes.Appearance"
+                >
+                    <strong>Appearance</strong>
+                </a>
+                <span tuiSubtitle>Applied as a host directive</span>
+            </span>
+        </td>
     </tr>
-}
-@if (!hiddenOptions().includes('state')) {
-    <tr
-        name="[tuiAppearanceState]"
-        tuiDocAPIItem
-        type="TuiInteractiveState | null"
-        [items]="states"
-        [(value)]="state"
-    >
-        manual interactive state override (
-        <code>null</code>
-        for automatic)
-    </tr>
-}
-@if (!hiddenOptions().includes('focus')) {
-    <tr
-        name="[tuiAppearanceFocus]"
-        tuiDocAPIItem
-        type="boolean | null"
-        [items]="focuses"
-        [(value)]="focus"
-    >
-        manual focus state override (
-        <code>null</code>
-        for automatic)
-    </tr>
-}
-@if (!hiddenOptions().includes('mode')) {
-    <tr
-        name="[tuiAppearanceMode]"
-        tuiDocAPIItem
-        type="string | string[] | null"
-        [items]="modes"
-        [(value)]="mode"
-    >
-        custom manual mode for the appearance
-    </tr>
+    @if (!hiddenOptions().includes('appearance')) {
+        <tr
+            name="[appearance]"
+            tuiDocAPIItem
+            type="string"
+            [items]="tuiDocAppearance() || appearances"
+            [value]="appearance"
+            (valueChange)="selected = $event ?? ''"
+        >
+            appearance of the element
+        </tr>
+    }
+    @if (!hiddenOptions().includes('state')) {
+        <tr
+            name="[tuiAppearanceState]"
+            tuiDocAPIItem
+            type="TuiInteractiveState | null"
+            [items]="states"
+            [(value)]="state"
+        >
+            manual interactive state override (
+            <code>null</code>
+            for automatic)
+        </tr>
+    }
+    @if (!hiddenOptions().includes('focus')) {
+        <tr
+            name="[tuiAppearanceFocus]"
+            tuiDocAPIItem
+            type="boolean | null"
+            [items]="focuses"
+            [(value)]="focus"
+        >
+            manual focus state override (
+            <code>null</code>
+            for automatic)
+        </tr>
+    }
+    @if (!hiddenOptions().includes('mode')) {
+        <tr
+            name="[tuiAppearanceMode]"
+            tuiDocAPIItem
+            type="string | string[] | null"
+            [items]="modes"
+            [(value)]="mode"
+        >
+            custom manual mode for the appearance
+        </tr>
+    }
 }

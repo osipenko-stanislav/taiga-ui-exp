@@ -1,0 +1,93 @@
+<tui-textfield
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+>
+    <input
+        placeholder="Pick a time"
+        tuiInputTime
+        [accept]="accept"
+        [formControl]="control"
+        [mode]="mode"
+        [postfix]="postfix"
+        [prefix]="prefix"
+        [readonly]="controlDoc.readonly"
+        [tuiDisabled]="controlDoc.disabled"
+        [tuiTimeFormat]="{dayPeriod: timeFormatDoc.dayPeriod(), separators: timeFormatDoc.separators()}"
+    />
+</tui-textfield>
+<div
+    context="true"
+    name="[mode]"
+    tuiDocAPIItem
+    type="MaskitoTimeMode"
+    [items]="modeVariants"
+    [(value)]="mode"
+>
+    time format mode
+</div>
+
+<div
+    context="true"
+    name="[prefix]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="prefix"
+>
+    uneditable text
+    <strong>before</strong>
+    time
+</div>
+
+<div
+    context="true"
+    name="[postfix]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="postfix"
+>
+    uneditable text
+    <strong>after</strong>
+    time
+</div>
+
+<div
+    context="true"
+    name="[accept]"
+    tuiDocAPIItem
+    type="ReadonlyArray<TuiTime>"
+    [items]="acceptVariants"
+    [(value)]="accept"
+>
+    limited array of allowed
+    <code>TuiTime</code>
+    values to choose
+</div>
+
+<div
+    #timeFormatDoc
+    context="true"
+    tuiDocTimeFormat
+></div>
+
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+    [hiddenOptions]="['content', 'rows']"
+></div>
+
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

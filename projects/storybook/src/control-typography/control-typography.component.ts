@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {DOCUMENT} from '@angular/common';
 import {
     afterNextRender,
@@ -40,6 +41,7 @@ interface TextMetrics {
     imports: [
         ReactiveFormsModule,
         TuiBadge,
+        OtusMotionDirective,
         TuiButton,
         TuiCheckbox,
         TuiChip,

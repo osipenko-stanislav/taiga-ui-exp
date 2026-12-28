@@ -1,0 +1,61 @@
+<button
+    tuiButton
+    type="button"
+    (click)="toast.set(true)"
+>
+    Show toast
+</button>
+<ng-template
+    [tuiToast]="toast()"
+    [tuiToastOptions]="{appearance, autoClose, closable, block}"
+    (tuiToastChange)="toast.set($event)"
+>
+    <div tuiToast>I am a toast</div>
+</ng-template>
+<div
+    context="true"
+    name="[appearance]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="appearance"
+>
+    appearance of a toast
+</div>
+<div
+    context="true"
+    name="[autoClose]"
+    tuiDocAPIItem
+    type="number"
+    [items]="autoCloseVariants"
+    [(value)]="autoClose"
+>
+    automatic close timeout, 0 for a permanent toast
+</div>
+<div
+    context="true"
+    name="[closable]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="closable"
+>
+    show close button on desktop and close on swipe on mobile
+</div>
+<div
+    context="true"
+    name="[block]"
+    tuiDocAPIItem
+    type="'start' | 'end'"
+    [items]="blockVariants"
+    [(value)]="block"
+>
+    block position
+</div>
+<div
+    context="true"
+    name="[data]"
+    tuiDocAPIItem
+    type="I"
+>
+    arbitrary data passed to the toast, used as icon for string content passed to
+    <code>TuiToastService</code>
+</div>

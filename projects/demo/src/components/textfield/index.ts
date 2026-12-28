@@ -9,12 +9,13 @@ import {
 import {type PolymorpheusContent} from '@taiga-ui/polymorpheus';
 
 @Component({
-    selector: 'tbody[tuiDocTextfield]',
+    selector: 'tbody[tuiDocTextfield], div[tuiDocTextfield]',
     imports: [TuiDocAPIItem, TuiDocAPINumberItem, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocTextfield {
+    public readonly context = input(false);
     private readonly options = inject(TUI_TEXTFIELD_OPTIONS);
 
     protected readonly sizeVariants: ReadonlyArray<TuiSizeL | TuiSizeS> = ['s', 'm', 'l'];

@@ -1,0 +1,42 @@
+@if (example() === 'global') {
+    <button tuiButton>Продолжить</button>
+} @else {
+    <section [otusMotion]="area()">
+        @if (example() === 'nested') {
+            <button tuiButton>Сохранить</button>
+            <section [otusMotion]="inner()">
+                <button tuiButton>Продолжить</button>
+                <button
+                    tuiButton
+                    [otusMotion]="exception()"
+                >
+                    Отмена
+                </button>
+            </section>
+        } @else {
+            @if (example() === 'unsupported') {
+                <label>
+                    <input
+                        otusMotion
+                        tuiCheckbox
+                        type="checkbox"
+                        [formControl]="remember"
+                    />
+                    Запомнить выбор
+                </label>
+            }
+            <button tuiButton>Продолжить</button>
+            @if (example() === 'button') {
+                <button
+                    tuiButton
+                    [otusMotion]="exception()"
+                >
+                    Отмена
+                </button>
+            }
+        }
+    </section>
+}
+@if (showCode()) {
+    <pre><code>{{ code() }}</code></pre>
+}

@@ -1,0 +1,61 @@
+<p
+    tuiDropdownHover
+    [tuiDropdown]="dropdownContent"
+    [tuiDropdownAlign]="dropdown.align"
+    [tuiDropdownDirection]="dropdown.direction"
+    [tuiDropdownHideDelay]="hideDelay"
+    [tuiDropdownLimitWidth]="dropdown.limitWidth"
+    [tuiDropdownMaxHeight]="dropdown.maxHeight"
+    [tuiDropdownMinHeight]="dropdown.minHeight"
+    [tuiDropdownOffset]="dropdown.offset"
+    [tuiDropdownShowDelay]="showDelay"
+    [tuiDropdownSided]="dropdown.dropdownSided"
+    [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"
+>
+    Hover pointer over
+    <strong>to see a dropdown</strong>
+</p>
+<ng-template #dropdownContent>
+    <div [style.padding.rem]="1">
+        Here you can have any content
+        <p>You can select a text inside a dropdown and it will not close a dropdown</p>
+        <button
+            tuiButton
+            type="button"
+        >
+            Button
+        </button>
+    </div>
+</ng-template>
+<div
+    context="true"
+    name="[tuiDropdown]"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+>
+    content of the dropdown
+</div>
+<div
+    context="true"
+    name="[tuiDropdownShowDelay]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="showDelay"
+>
+    show delay for dropdown appearance after hover
+</div>
+<div
+    context="true"
+    name="[tuiDropdownHideDelay]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="hideDelay"
+>
+    hide delay for dropdown appearance after hover
+</div>
+<div
+    #dropdown
+    context="true"
+    tuiDocDropdown
+    [hiddenOptions]="['open', 'tuiDropdownEnabled']"
+></div>

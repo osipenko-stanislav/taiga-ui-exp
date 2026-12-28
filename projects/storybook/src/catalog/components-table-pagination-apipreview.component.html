@@ -1,0 +1,61 @@
+<tui-table-pagination
+    [items]="items"
+    [page]="page"
+    [size]="size"
+    [total]="total"
+    (paginationChange)="paginationChange($event); update($event)"
+/>
+<div
+    context="true"
+    name="[total]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="total"
+>
+    total amount of items/lines in the table.
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="size"
+>
+    items/lines per page.
+    <p>
+        Uses the first element inside
+        <code>items</code>
+        by default.
+    </p>
+</div>
+<div
+    context="true"
+    name="[page]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="page"
+>
+    current page, indexing starts at zero.
+</div>
+<div
+    context="true"
+    name="[items]"
+    tuiDocAPIItem
+    type="readonly number[]"
+    [items]="itemsVariants"
+    [(value)]="items"
+>
+    options to select amount of lines per page.
+</div>
+<div
+    context="true"
+    name="(paginationChange)"
+    tuiDocAPIItem
+    type="TuiTablePagination"
+>
+    emits when
+    <code>page</code>
+    or
+    <code>size</code>
+    changes.
+</div>

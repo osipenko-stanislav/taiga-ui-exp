@@ -1,0 +1,31 @@
+<button
+    tuiButton
+    type="button"
+    (click)="open.set(true)"
+>
+    Show
+</button>
+<ng-template
+    [tuiNotificationMiddle]="open()"
+    [tuiNotificationMiddleOptions]="{closable: closable}"
+    (tuiNotificationMiddleChange)="open.set($event)"
+>
+    Notification example
+    <button
+        size="s"
+        tuiButton
+        type="button"
+        (click)="open.set(false)"
+    >
+        Close
+    </button>
+</ng-template>
+<div
+    context="true"
+    name="[closable]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="closable"
+>
+    whether the notification can be closed by the user tapping outside or pressing Escape
+</div>

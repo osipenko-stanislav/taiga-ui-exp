@@ -1,0 +1,41 @@
+<div
+    appearance="floating"
+    tuiCardLarge
+>
+    @for (_ of '-'.repeat(3); track $index) {
+        <div tuiCell="l">
+            <div
+                appearance="primary"
+                tuiAvatar="@otus.outline.star-01-lined"
+            ></div>
+            <div tuiTitle>
+                Title
+                <div tuiSubtitle>Description</div>
+            </div>
+        </div>
+    }
+</div>
+
+<div
+    appearance="floating"
+    tuiCardLarge
+>
+    <div tuiCell="l">
+        <div
+            appearance="primary"
+            tuiAvatar="@otus.outline.star-01-lined"
+        ></div>
+        <div tuiTitle>
+            Title
+            <div tuiSubtitle>Description</div>
+        </div>
+    </div>
+    <button
+        appearance="secondary"
+        size="m"
+        tuiButton
+        type="button"
+    >
+        Label
+    </button>
+</div>

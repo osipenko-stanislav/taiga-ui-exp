@@ -38,6 +38,294 @@ export const OTUS_PAGE_METADATA: Readonly<
         }
     >
 > = {
+    'directives-overview': {
+        title: 'Директивы OTUS',
+        description:
+            'Директивы дополняют компоненты Taiga UI в тех шаблонах, где нужны возможности OTUS. Компоненты сохраняют свои свойства, события и управление с клавиатуры.',
+        sections: [
+            {
+                title: 'Как подключить директиву',
+                body: 'Добавьте директиву из @otus-ui/core в imports компонента. Angular применит её в шаблоне этого компонента. Если кнопка находится в шаблоне дочернего компонента, импортируйте директиву и там.',
+            },
+            {
+                title: 'Где задать настройку',
+                body: 'Выберите общее поведение для приложения, а исключения задайте в шаблоне. Например, для формы можно выбрать Expressive, а на кнопке «Отмена» отключить эффекты.',
+            },
+        ],
+        related: [
+            {title: 'Подключение Motion', href: './?path=/docs/directives-motion--docs'},
+            {title: 'Уровни движения', href: './?path=/docs/foundations-motion--docs'},
+        ],
+    },
+    'directives-motion': {
+        title: 'Motion',
+        sourceUrl:
+            'https://github.com/osipenko-stanislav/taiga-ui-exp/tree/otus-extension/projects/otus-ui/src',
+        references: [
+            {
+                title: 'Селекторы Angular',
+                href: 'https://angular.dev/guide/components/selectors',
+            },
+            {title: 'Button в Taiga UI', href: 'https://taiga-ui.dev/components/button/'},
+        ],
+        description:
+            'Директива otusMotion задаёт уровень движения для области интерфейса или отдельной кнопки. Наведите указатель на кнопки или перейдите к ним клавишей Tab. В Playground меняйте значения в Controls.',
+        sections: [
+            {
+                title: 'Подключение',
+                body: 'При запуске приложения задайте уровень через provideOtusMotion({level: "medium"}). Добавьте OtusMotionDirective из @otus-ui/core и TuiButton из @taiga-ui/core в imports компонента. В его шаблоне кнопки tuiButton и tuiIconButton подключат Motion автоматически. У кнопки с одной иконкой движется только фон, доступное имя сохраняется. В шаблонах без импорта директивы действует штатное поведение Taiga.',
+            },
+            {
+                title: 'Приоритет настроек',
+                body: 'Применяется первая подходящая настройка в таблице. Пустой атрибут otusMotion и значение null сохраняют наследование. Чтобы отключить дополнительные эффекты, укажите none.',
+                table: {
+                    columns: ['Приоритет', 'Где задано', 'Как действует'],
+                    rows: [
+                        [
+                            '1',
+                            'prefers-reduced-motion: reduce',
+                            'Отключает эффекты OTUS при любых настройках приложения.',
+                        ],
+                        [
+                            '2',
+                            'Кнопка',
+                            'Собственное значение действует только на эту кнопку.',
+                        ],
+                        [
+                            '3',
+                            'Ближайшая область',
+                            'Вложенная секция может переопределить настройку внешней.',
+                        ],
+                        [
+                            '4',
+                            'Существующая тема data-otus-motion',
+                            'Если Angular-контекст пуст, используется ближайшая настройка темы.',
+                        ],
+                        ['5', 'Приложение', 'Если уровень не задан, действует Minimal.'],
+                    ],
+                },
+            },
+            {
+                title: 'Как отключить эффекты',
+                body: 'Укажите otusMotion="none" на кнопке или секции. Вложенная кнопка со своим уровнем может включить движение снова. Системное ограничение движения действует всегда. Состояния фокуса и доступности по-прежнему задаёт компонент.',
+            },
+            {
+                title: 'Поддержка компонентов',
+                body: 'Доступны адаптеры Button и Tabs. Для вкладок добавьте otusMotion на tui-tabs. На секции или компоненте без адаптера директива передаёт настройку потомкам. Сам элемент сохраняет обычное поведение. Для кнопок в шаблоне дочернего компонента импортируйте OtusMotionDirective в этом компоненте. В диалогах наследование зависит от места объявления шаблона и инжектора Angular. Для отдельно созданного содержимого задайте контекст явно.',
+            },
+        ],
+        groups: [
+            {
+                title: 'Примеры подключения',
+                names: [
+                    'Настройка приложения',
+                    'Область интерфейса',
+                    'Вложенные области',
+                    'Исключение для кнопки',
+                    'Компонент без адаптера',
+                ],
+            },
+        ],
+        api: [
+            {
+                name: 'otusMotionEffect',
+                type: 'OtusMotionEffect',
+                defaultValue: '—',
+                description:
+                    'Выбирает независимый эффект на HTML-элементе. Список и работающие примеры находятся в каталоге Motion. На tuiButton и tui-tabs приоритет у адаптера.',
+            },
+            {
+                name: 'otusMotionOptions',
+                type: 'OtusMotionOptions',
+                defaultValue: 'Профиль',
+                description:
+                    'Настройки независимого перехода. В каталоге Controls показывает параметры конкретного эффекта. Для press, text и text-reveal используйте CSS-переменные.',
+            },
+            {
+                name: 'otusMotionReplay',
+                type: 'number',
+                defaultValue: '—',
+                description:
+                    'Измените число для повторного запуска перехода. Поверхности press, text и text-reveal реагируют на взаимодействие.',
+            },
+            {
+                name: 'provideOtusMotion({level})',
+                type: 'OtusMotionSetting',
+                defaultValue: 'minimal',
+                description:
+                    'Задаёт начальный уровень для приложения. Также принимает строку. Имеет приоритет над полем motion в provideOtusUi.',
+            },
+            {
+                name: 'OtusMotionService.setLevel()',
+                type: 'OtusMotionSetting',
+                defaultValue: '—',
+                description:
+                    'Меняет общую настройку во время работы приложения. Локальные значения сохраняются.',
+            },
+            {
+                name: 'otusMotion',
+                type: "OtusMotionSetting | '' | null",
+                defaultValue: 'Наследование',
+                description:
+                    'Значения OtusMotionLevel — minimal, medium и expressive. OtusMotionSetting также допускает none. Используйте [otusMotion] для привязки к переменной.',
+            },
+        ],
+        related: [
+            {
+                title: 'Эффекты без Taiga',
+                href: './?path=/docs/foundations-motion-primitives--docs',
+            },
+            {title: 'Движение вкладок', href: './?path=/story/navigation-tabs--motion'},
+            {title: 'Обзор директив', href: './?path=/docs/directives-overview--docs'},
+            {title: 'Уровни движения', href: './?path=/docs/foundations-motion--docs'},
+            {title: 'Button', href: './?path=/docs/components-button--docs'},
+        ],
+    },
+    'foundations-motion-primitives': {
+        title: 'Motion Primitives',
+        description:
+            'Попробуйте сжатие фона и прокрутку короткой подписи на кнопке с оформлением Chip из темы OTUS. Наведите указатель или перейдите к кнопке клавишей Tab. В Controls меняйте уровень и параметры движения.',
+        sourceUrl:
+            'https://github.com/osipenko-stanislav/taiga-ui-exp/blob/otus-extension/projects/otus-ui/src/motion-primitives.ts',
+        sections: [
+            {
+                title: 'Быстрый старт',
+                body: 'Подключите стили OTUS и добавьте OtusMotionDirective из @otus-ui/core в imports. Укажите otusMotion и выберите otusMotionEffect. Для примера импортируйте TuiChip из @taiga-ui/kit. Директива tuiChip задаёт оформление, otusMotionEffect выбирает эффект. В Button эти же механики сочетает адаптер.',
+            },
+            {
+                title: 'Как выбрать эффект',
+                body: 'Для интерактивной поверхности выберите press. Для короткой однострочной подписи подойдёт text. Символы сохраняют положение при письме слева направо и справа налево. Длинный текст с переносами оставьте статичным. В примере шаг увеличен до 12 мс, чтобы последовательность было легче заметить.',
+            },
+            {
+                title: 'Параметры поверхности',
+                body: 'Button, IconButton и независимый press используют один фон. Button и text используют одну раскладку графем. В text-reveal появляется входящая копия той же подписи. Ролл и появление по графемам включаются в Expressive.',
+                table: {
+                    columns: ['CSS-переменная', 'По умолчанию', 'Что меняет'],
+                    rows: [
+                        [
+                            '--otus-button-bg',
+                            'Длительность и кривая текущего профиля',
+                            'Время и кривая перехода фона',
+                        ],
+                        [
+                            '--otus-motion-press-inset',
+                            '2px',
+                            'Отступ краёв фона в Medium и Expressive',
+                        ],
+                        [
+                            '--otus-text-roll',
+                            'Длительность и кривая Expressive',
+                            'Время и кривая перехода графем',
+                        ],
+                        [
+                            '--otus-motion-roll-distance',
+                            '110%',
+                            'Расстояние между исходной и входящей строками',
+                        ],
+                        [
+                            '--otus-motion-stagger-step',
+                            'calc(1s / 150)',
+                            'Шаг задержки между соседними графемами',
+                        ],
+                        [
+                            '--otus-motion-stagger-limit',
+                            '200ms',
+                            'Верхний предел задержки последней графемы',
+                        ],
+                    ],
+                },
+            },
+            {
+                title: 'Темп переходов',
+                body: 'При стандартных токенах Slide, смена текста и переходы между карточками занимают 120 мс в Minimal, 480 мс в Medium и 800 мс в Expressive. Паузы между буквами добавляются к этому времени. Magnetic, Tilt, Image Zoom, Ripple и Highlight используют базовую длительность профиля для отклика на действие. Для Spring время определяется жёсткостью, массой и затуханием. В Controls можно задать свои параметры.',
+            },
+            {
+                title: 'Доступность',
+                body: 'При none и prefers-reduced-motion: reduce оба эффекта отключены. Кнопка сохраняет исходную подпись, фокус и обработку нажатия. Директива не добавляет элементу роль или управление с клавиатуры.',
+            },
+        ],
+        related: [
+            ...[
+                'Core',
+                'Interaction',
+                'Text',
+                'Numbers',
+                'Reveal',
+                'Layout',
+                'Icons',
+            ].map((group) => ({
+                title: group,
+                href: './?path=/docs/motion-catalog-' + group.toLowerCase() + '--docs',
+            })),
+            {title: 'Токены движения', href: './?path=/story/foundations-motion--tokens'},
+            {title: 'Подключение Motion', href: './?path=/docs/directives-motion--docs'},
+            {title: 'Button', href: './?path=/docs/components-button--docs'},
+        ],
+    },
+    'foundations-motion': {
+        title: 'Движение',
+        description:
+            'Движение помогает заметить отклик на действие и проследить за изменением состояния. Выбирайте выразительность с учётом того, как часто пользователь повторяет действие.',
+        sections: [
+            {
+                title: 'Три уровня выразительности',
+                body: 'Minimal даёт сдержанный отклик без изменения формы. Medium подчёркивает действие коротким движением. Expressive добавляет пружинный отклик и последовательное движение деталей. Если пользователь ограничил движение в системе, эффекты OTUS отключаются. В Motion Levels меняйте настройку в меню Motion на панели инструментов.',
+            },
+            {
+                title: 'Как выбрать уровень для продукта',
+                body: 'Начните с частоты действия. Это рекомендации, уровень можно изменить для отдельной области.',
+                table: {
+                    columns: ['Интерфейс', 'Пример настройки', 'Почему'],
+                    rows: [
+                        [
+                            'Сайт',
+                            'Expressive для перехода к заявке',
+                            'Движение выделяет основное действие.',
+                        ],
+                        [
+                            'LMS',
+                            'Medium для перехода к уроку',
+                            'Короткий отклик помогает заметить действие при чтении.',
+                        ],
+                        [
+                            'Панель администратора',
+                            'Minimal для таблицы',
+                            'При частых правках строки и подписи остаются на месте.',
+                        ],
+                    ],
+                },
+            },
+            {
+                title: 'Как устроен Motion',
+                body: 'Motion Tokens задают время, кривую, расстояние и задержку. Motion Primitives используют эти значения для отдельных эффектов. Общий runtime выбирает настройку и останавливает эффекты при её смене. Motion Adapters связывают эффекты с состояниями компонента. Адаптер Button управляет фоном и подписью, Tabs — индикатором выбора.',
+            },
+            {
+                title: 'Motion Tokens',
+                body: 'Меняйте CSS-переменные на элементе с эффектом. Длительности уровней используют переменные Taiga. Для пружинного отклика Expressive применяет кривую --tui-curve-expressive-entrance.',
+                table: {
+                    columns: ['Переменная', 'Назначение', 'По умолчанию'],
+                    rows: [
+                        ['--otus-motion-press-inset', 'Отступ фона от края', '2px'],
+                        ['--otus-motion-roll-distance', 'Смещение буквы', '110%'],
+                        ['--otus-motion-stagger-step', 'Пауза между буквами', '1/150 с'],
+                        ['--otus-motion-stagger-limit', 'Предел задержки', '200ms'],
+                    ],
+                },
+            },
+        ],
+        sourceUrl:
+            'https://github.com/osipenko-stanislav/taiga-ui-exp/blob/otus-extension/projects/otus-ui/styles/otus-ui.less',
+        related: [
+            {
+                title: 'Motion Primitives',
+                href: './?path=/docs/foundations-motion-primitives--docs',
+            },
+            {
+                title: 'Как подключить Motion',
+                href: './?path=/docs/directives-motion--docs',
+            },
+        ],
+    },
     'foundations-colors': {
         title: 'Цвета Taiga UI',
         description:
@@ -233,6 +521,10 @@ export const OTUS_PAGE_METADATA: Readonly<
             'https://www.figma.com/design/EAeQbn3wkeqLwO5kxsFh7I/OTUS-Buttons?m=auto&t=6MRjfuPOHcxr6n1L-6',
         sections: [
             {
+                title: 'Движение кнопки',
+                body: 'Наведите указатель на кнопку или перейдите к ней клавишей Tab. В Minimal меняется цвет. В Medium фон сжимается, а подпись остаётся на месте. В Expressive фон пружинит, а буквы прокручиваются по очереди. Во время загрузки и в недоступном состоянии кнопка не сжимается.',
+            },
+            {
                 title: 'Когда использовать',
                 body: 'Используйте кнопку для явного действия пользователя: отправки формы, подтверждения выбора, перехода или запуска процесса. На странице выделяйте одно основное действие через primary. Для второстепенных действий используйте secondary, outline или flat. Если действие ведёт на другой URL, применяйте тот же API к ссылке a.',
             },
@@ -307,6 +599,7 @@ export const OTUS_PAGE_METADATA: Readonly<
             },
         ],
         related: [
+            {title: 'Настройка Motion', href: './?path=/docs/directives-motion--docs'},
             {title: 'Link', href: './?path=/docs/components-link--docs'},
             {
                 title: 'ButtonGroup',

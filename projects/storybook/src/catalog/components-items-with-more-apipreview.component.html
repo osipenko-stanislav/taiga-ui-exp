@@ -1,0 +1,67 @@
+<tui-items-with-more
+    [itemsLimit]="itemsLimit"
+    [linesLimit]="linesLimit"
+    [required]="required"
+    [side]="side"
+>
+    @for (item of items; track item) {
+        <span
+            *tuiItem
+            tuiChip
+            class="tui-space_right-2 tui-space_vertical-1"
+        >
+            {{ item }}
+        </span>
+    }
+    <span
+        *tuiMore
+        class="tui-space_right-2 tui-space_vertical-1"
+    >
+        <span
+            appearance="secondary"
+            tuiChip
+        >
+            and now!
+        </span>
+    </span>
+</tui-items-with-more>
+<div
+    context="true"
+    name="[itemsLimit]"
+    tuiDocAPIItem
+    type="number"
+    [items]="itemsLimitVariants"
+    [(value)]="itemsLimit"
+>
+    artificial limit on visible items
+</div>
+<div
+    context="true"
+    name="[linesLimit]"
+    tuiDocAPIItem
+    type="number"
+    [items]="linesLimitVariants"
+    [(value)]="linesLimit"
+>
+    limit on visible lines
+</div>
+<div
+    context="true"
+    name="[required]"
+    tuiDocAPIItem
+    type="number"
+    [items]="requiredVariants"
+    [(value)]="required"
+>
+    index of an item that must remain visible
+</div>
+<div
+    context="true"
+    name="[side]"
+    tuiDocAPIItem
+    type="number"
+    [items]="sideVariants"
+    [(value)]="side"
+>
+    side of the "See more" content (for one-line mode only)
+</div>

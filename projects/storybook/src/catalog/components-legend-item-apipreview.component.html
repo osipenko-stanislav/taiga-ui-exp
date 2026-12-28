@@ -1,0 +1,58 @@
+<tui-legend-item
+    [active]="active"
+    [color]="color"
+    [disabled]="disabled"
+    [size]="size"
+    [text]="text"
+>
+    <span>{{ 123456 | tuiAmount: 'RUB' }}</span>
+</tui-legend-item>
+<p>
+    <code>tuiAmount</code>
+    pipe is used to format currency and fraction
+</p>
+<div
+    context="true"
+    name="[active]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="active"
+>
+    active state from outside
+</div>
+<div
+    context="true"
+    name="[color]"
+    tuiDocAPIItem
+    type="TuiColor | string | null"
+    [items]="colorVariants"
+    [(value)]="color"
+>
+    indicator color
+</div>
+<div
+    context="true"
+    name="[disabled]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="disabled"
+>
+    disabled item (i.e. hidden from the related chart)
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeS"
+    [items]="sizeVariants"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[value]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="text"
+>
+    text inside
+</div>

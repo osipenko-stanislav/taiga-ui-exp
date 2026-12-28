@@ -1,0 +1,19 @@
+<tui-textfield>
+    <label tuiLabel>Type a sum</label>
+
+    <input
+        tuiInputNumber
+        [formControl]="control"
+        [postfix]="` ${(currency || '' | tuiCurrency)}`"
+    />
+</tui-textfield>
+<div
+    context="true"
+    name="currency"
+    tuiDocAPIItem
+    type="TuiCurrencyVariants"
+    [items]="currencyVariants"
+    [(value)]="currency"
+>
+    currency symbol
+</div>

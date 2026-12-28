@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {NgTemplateOutlet} from '@angular/common';
 import {ChangeDetectionStrategy, Component, input, signal} from '@angular/core';
 import {TuiButton, TuiIcon, TuiLink} from '@taiga-ui/core';
@@ -5,7 +6,14 @@ import {TuiBadge} from '@taiga-ui/kit';
 
 @Component({
     selector: 'otus-site-card-example',
-    imports: [NgTemplateOutlet, TuiBadge, TuiButton, TuiIcon, TuiLink],
+    imports: [
+        NgTemplateOutlet,
+        TuiBadge,
+        OtusMotionDirective,
+        TuiButton,
+        TuiIcon,
+        TuiLink,
+    ],
     templateUrl: './cards.component.html',
     styleUrl: './cards.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

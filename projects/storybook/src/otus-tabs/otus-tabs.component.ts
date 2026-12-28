@@ -1,8 +1,10 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {DOCUMENT} from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     computed,
+    Directive,
     type ElementRef,
     inject,
     model,
@@ -10,17 +12,21 @@ import {
     viewChild,
 } from '@angular/core';
 import {TuiAppearance, TuiButton, type TuiSizeL} from '@taiga-ui/core';
-import {TuiButtonGroup, TuiOtusTab, TuiTabs} from '@taiga-ui/kit';
+import {TuiButtonGroup, TuiTabs} from '@taiga-ui/kit';
 import {TuiFloatingContainer} from '@taiga-ui/layout';
+
+@Directive({selector: '[tuiTab][tuiOtusTab]'})
+class OtusTabMarker {}
 
 @Component({
     selector: 'otus-tabs-story',
     imports: [
         TuiAppearance,
+        OtusMotionDirective,
         TuiButton,
         TuiButtonGroup,
         TuiFloatingContainer,
-        TuiOtusTab,
+        OtusTabMarker,
         TuiTabs,
     ],
     templateUrl: './otus-tabs.component.html',

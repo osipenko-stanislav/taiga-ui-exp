@@ -1,0 +1,64 @@
+<tui-counter
+    [appearance]="appearance"
+    [max]="max"
+    [min]="min"
+    [size]="size"
+    [step]="step"
+    [(ngModel)]="value"
+>
+    {{ content }}
+</tui-counter>
+<div
+    context="true"
+    name="[appearance]"
+    tuiDocAPIItem
+    type="string"
+    [items]="appearanceVariants"
+    [(value)]="appearance"
+>
+    appearance of the counter itself
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeXS | TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[step]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="step"
+></div>
+<div
+    context="true"
+    name="[min]"
+    tuiDocAPIItem
+    type="number"
+    [items]="minVariants"
+    [(value)]="min"
+>
+    minimum value
+</div>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="number"
+    [items]="maxVariants"
+    [(value)]="max"
+>
+    maximum value
+</div>
+<div
+    context="true"
+    name="ng-content"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="content"
+>
+    text inside counter
+</div>

@@ -1,0 +1,16 @@
+<tui-textfield [style.inline-size.rem]="19">
+    <label tuiLabel>Phone number</label>
+    <input
+        tuiInputPhoneInternational
+        [countries]="countries"
+        [(countryIsoCode)]="countryIsoCode"
+        [(ngModel)]="value"
+    />
+    <tui-icon
+        appearance="negative"
+        tuiHintAppearance="error"
+        tuiHintDirection="top"
+        tuiTooltip="I am a hint"
+    />
+    <tui-icon icon="@otus.outline.phone-lined" />
+</tui-textfield>

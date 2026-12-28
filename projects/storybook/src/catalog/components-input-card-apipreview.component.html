@@ -1,0 +1,60 @@
+<tui-textfield
+    [iconEnd]="icons.iconEnd"
+    [iconStart]="icons.iconStart"
+    [invalid]="control.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiTextfieldCleaner]="textfield.cleaner"
+    [tuiTextfieldSize]="textfield.size"
+>
+    @if (textfield.size !== 's') {
+        <label tuiLabel>Card number</label>
+    }
+
+    <input
+        tuiInputCard
+        [disabled]="control.disabled"
+        [placeholder]="textfield.size === 's' ? 'Card number' : ''"
+        [readonly]="control.readonly"
+        [(ngModel)]="card"
+        (binChange)="binChange($event)"
+    />
+</tui-textfield>
+<div
+    context="true"
+    name="[(ngModel)]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="card"
+>
+    card number (also works with a reactive control)
+</div>
+<div
+    context="true"
+    name="(binChange)"
+    tuiDocAPIItem
+    type="string | null"
+>
+    BIN value (card first 6 symbols)
+</div>
+<div
+    #control
+    context="true"
+    tuiDocControl
+></div>
+<div
+    #textfield
+    context="true"
+    tuiDocTextfield
+></div>
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+<div
+    #icons
+    context="true"
+    tuiDocIcons
+></div>

@@ -3,12 +3,13 @@ import {TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {TuiTitle} from '@taiga-ui/core';
 
 @Component({
-    selector: 'tbody[tuiDocControl]',
+    selector: 'tbody[tuiDocControl], div[tuiDocControl]',
     imports: [TuiDocAPIItem, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocControl {
+    public readonly context = input(false);
     public readonly hiddenOptions = input<
         ReadonlyArray<'disabled' | 'invalid' | 'readonly'>
     >([]);

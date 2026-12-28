@@ -1,3 +1,10 @@
-export * from './src/configuration';
+export {OTUS_UI_CONFIG, provideOtusUi} from './src/configuration';
+export type {OtusUiConfig} from './src/configuration';
 export * from './src/mapping';
-export * from './src/motion';
+export {OtusMotionService, provideOtusMotion} from './src/motion';
+export type {OtusMotionLevel, OtusMotionSetting} from './src/motion';
+export * from './src/icons';
+export {OtusButtonMotionRuntime} from './src/button-motion';
+export {OtusMotionDirective} from './src/motion.directive';
+export type {OtusMotionEffect} from './src/motion-effects';
+export type {OtusMotionOptions} from './src/effect-animation';

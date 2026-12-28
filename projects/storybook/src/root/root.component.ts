@@ -7,12 +7,14 @@ import {
     inject,
     input,
 } from '@angular/core';
+import {type OtusMotionSetting} from '@otus-ui/core';
 import {TuiPlatform} from '@taiga-ui/cdk';
 import {TUI_DARK_MODE, TuiRoot} from '@taiga-ui/core';
 
-import {CustomHost} from '../../../demo/src/pages/customization/portals/examples/1/portal';
 import {TuiColorMappingEditor} from '../color-mapping/color-mapping-editor.service';
-import {type OtusMotionLevel} from './motion-level';
+
+@Component({selector: 'custom-host', template: ''})
+class CustomHost {}
 
 @Component({
     selector: 'tui-storybook-root',
@@ -65,11 +67,10 @@ export class TuiStorybookRoot {
     });
 
     public readonly theme = input<'dark' | 'light'>('light');
-    public readonly designSystem = input<'taiga' | 'otus'>('otus');
     public readonly brand = input<
         'otus-design' | 'otus-nature' | 'otus-tech' | 'otus-university'
     >('otus-tech');
 
-    public readonly motion = input<OtusMotionLevel | null>(null);
+    public readonly motion = input<OtusMotionSetting | null>(null);
     public readonly breakpoint = input<'otus-desktop' | 'otus-mobile'>('otus-desktop');
 }

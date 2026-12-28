@@ -1,0 +1,40 @@
+<div
+    tuiItemGroup
+    [autoscroll]="autoscroll"
+    [horizontal]="horizontal"
+>
+    @for (chip of chips; track chip) {
+        <label
+            tuiChip
+            [appearance]="chip === selected ? 'accent' : 'neutral'"
+        >
+            {{ chip }}
+            <input
+                appearance=""
+                name="radio"
+                tuiChip
+                type="radio"
+                [value]="chip"
+                [(ngModel)]="selected"
+            />
+        </label>
+    }
+</div>
+<div
+    context="true"
+    name="horizontal"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="horizontal"
+>
+    horizontal layout (for mobile devices)
+</div>
+<div
+    context="true"
+    name="autoscroll"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="autoscroll"
+>
+    enable scrolling to selected chip (for interactive chips in horizontal layout)
+</div>

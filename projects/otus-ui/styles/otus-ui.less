@@ -1,5 +1,6 @@
 @import '@taiga-ui/styles/taiga-ui-theme.less';
 @import './fonts.less';
+@import './otus-motion-profile.generated.less';
 
 :root,
 :host,
@@ -9,31 +10,39 @@
     --otus-text-secondary: var(--tui-text-secondary);
     --otus-font-sans: 'Medeo', var(--tui-font-family);
     --otus-font-mono: 'Medeo Mono', var(--tui-font-family-code);
+    --otus-motion-stagger-step: calc(1s / 150);
+    --otus-motion-stagger-limit: 200ms;
+    --otus-motion-press-inset: 2px;
+    --otus-motion-roll-distance: 110%;
     --otus-font-serif: 'CU Serif', serif;
-    --otus-motion-duration-minimal: var(--tui-duration-fastest);
-    --otus-motion-duration-medium: var(--tui-duration);
-    --otus-motion-duration-expressive: var(--tui-duration-slow);
     --otus-motion-duration-active: var(--otus-motion-duration-minimal);
-    --otus-motion-curve-active: var(--tui-curve-productive-standard);
+    --otus-motion-curve-active: var(--otus-motion-curve-feedback);
 }
 
 [data-design-system='otus'] {
     font-family: var(--otus-font-sans);
 }
 
-[data-design-system='otus'] [tuiButton] {
-    transition:
-        background-color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
-        border-color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
-        color var(--otus-motion-duration-active) var(--otus-motion-curve-active),
-        box-shadow var(--otus-motion-duration-active) var(--otus-motion-curve-active);
+:is([tuiButton], [tuiIconButton]).t-motion-button {
+    transition: color var(--otus-motion-duration-active) var(--otus-motion-curve-active);
 }
 
-[data-otus-motion='medium'] {
+[data-otus-motion-level='medium'],
+[data-otus-motion-level='minimal'] {
+    --otus-motion-curve-active: var(--otus-motion-curve-feedback);
+    --otus-button-bg: var(--otus-motion-duration-active) var(--otus-motion-curve-active);
+}
+
+[data-otus-motion='medium'],
+[data-otus-motion-level='medium'] {
     --otus-motion-duration-active: var(--otus-motion-duration-medium);
 }
 
-[data-otus-motion='expressive'] {
+[data-otus-motion='expressive'],
+[data-otus-motion-level='expressive'] {
+    --otus-motion-curve-active: var(--otus-motion-curve-expressive);
+    --otus-button-bg: var(--otus-motion-duration-active) var(--otus-motion-curve-active);
+    --otus-text-roll: var(--otus-motion-duration-active) var(--otus-motion-curve-active);
     --otus-motion-duration-active: var(--otus-motion-duration-expressive);
 }
 
@@ -49,4 +58,201 @@
         --otus-motion-duration-active: 0ms;
         --otus-motion-curve-active: linear;
     }
+}
+
+.t-motion-reduced {
+    transition: none !important;
+}
+
+.t-motion-press {
+    position: relative;
+
+    > .t-motion-backdrop {
+        z-index: -1;
+    }
+}
+
+.t-motion-background-shift {
+    isolation: isolate;
+    // Measuring a transitioning host would sample the transparent start frame.
+    transition-property: color, opacity, border-radius, filter !important;
+
+    &:not(.t-motion-measure) {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    &.t-motion-bordered:not(.t-motion-measure) {
+        border-color: transparent !important;
+    }
+
+    &::before,
+    &::after {
+        position: relative;
+        z-index: 1;
+    }
+
+    > .t-motion-backdrop {
+        position: absolute;
+        inset: 0;
+        border-width: inherit;
+        border-style: inherit;
+        border-radius: inherit;
+        // Loading hides direct children, but this layer replaces the host surface.
+        opacity: 1 !important;
+        pointer-events: none;
+        transition: var(--otus-button-bg, var(--otus-motion-duration-active) var(--otus-motion-curve-active));
+        transition-property: inset, background-color, box-shadow;
+    }
+
+    &.t-motion-hover > .t-motion-backdrop {
+        inset: var(--otus-motion-press-inset);
+    }
+}
+
+.t-motion-label-surface {
+    &.t-motion-hover .t-motion-letter {
+        transform: translateY(calc(-1 * var(--otus-motion-roll-distance)));
+    }
+
+    &.t-motion-roll .t-motion-source {
+        opacity: 0;
+    }
+
+    .t-motion-label {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+    }
+
+    .t-motion-source {
+        display: block;
+    }
+
+    .t-motion-letters {
+        position: absolute;
+        inset: 0;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .t-motion-letter {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: var(--t-motion-offset);
+        inline-size: var(--t-motion-width);
+        block-size: 100%;
+        clip-path: inset(-150% 0);
+        transition: transform var(--otus-text-roll, 0ms linear);
+        transition-delay: ~'min(var(--otus-motion-stagger-limit), calc(var(--t-motion-index) * var(--otus-motion-stagger-step)))';
+
+        &::before,
+        &::after {
+            content: attr(data-roll-label);
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-start: calc(-1 * var(--t-motion-offset));
+            inline-size: var(--t-motion-label-width);
+        }
+
+        &::after {
+            inset-block-start: var(--otus-motion-roll-distance);
+        }
+    }
+}
+
+// Reveal uses the incoming glyph of the same roll, leaving the accessible source visible at rest.
+.t-motion-text-reveal {
+    .t-motion-source {
+        transition: opacity var(--otus-text-roll, 0ms linear);
+    }
+
+    .t-motion-letter::before {
+        visibility: hidden;
+    }
+
+    &.t-motion-roll:not(.t-motion-hover) .t-motion-source {
+        opacity: 1;
+    }
+}
+
+[data-otus-motion-level='minimal'].t-motion-hover > .t-motion-backdrop {
+    inset: 0 !important;
+}
+
+[data-otus-motion-level='minimal'].t-motion-background-shift {
+    --otus-motion-duration-active: var(--otus-motion-duration-minimal);
+
+    transition-property: color, opacity !important;
+
+    > .t-motion-backdrop {
+        transition-property: background-color, box-shadow !important;
+    }
+}
+
+// Taiga 5.27 paints the selected indicator on the public host's ::before.
+// Remove the positioning override when Taiga exposes indicator motion options.
+tui-tabs[data-otus-motion-level]::before {
+    transition-duration: 0s;
+}
+
+tui-tabs[data-otus-motion-level]:not([data-otus-motion-level='none']) {
+    &:not(.t-motion-tabs-vertical)::before {
+        inset-inline-start: var(--otus-tabs-start, 0);
+        inline-size: var(--otus-tabs-size, 0);
+    }
+
+    &.t-motion-tabs-vertical::before {
+        inset-block-start: var(--otus-tabs-start, 0);
+        block-size: var(--otus-tabs-size, 0);
+    }
+
+    &:is([data-otus-motion-level='medium'], [data-otus-motion-level='expressive'])::before {
+        transition-duration: var(--otus-motion-duration-active);
+        transition-timing-function: var(--otus-motion-curve-active);
+    }
+}
+
+:where(.otus-effect-host) {
+    position: relative;
+}
+
+.otus-effect-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    user-select: none;
+}
+
+.otus-effect-mask-label {
+    -webkit-text-fill-color: transparent;
+}
+
+.otus-effect-mask-label > .otus-effect-layer {
+    -webkit-text-fill-color: currentColor;
+}
+
+.t-otus-scroll-fade {
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black var(--otus-scroll-top, 0),
+        black calc(100% - var(--otus-scroll-bottom, 0px)),
+        transparent
+    );
+}
+
+.t-otus-scroll-progress::before {
+    content: '';
+    position: sticky;
+    z-index: 1;
+    display: block;
+    inset-block-start: 0;
+    block-size: 2px;
+    margin-block-end: -2px;
+    background: currentColor;
+    inline-size: calc(100% * var(--otus-scroll-progress, 0));
 }

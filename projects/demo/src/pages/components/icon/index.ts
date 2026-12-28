@@ -2,7 +2,7 @@ import {Component, inject} from '@angular/core';
 import {changeDetection} from '@demo/emulate/change-detection';
 import {TuiDemo} from '@demo/utils';
 import {TuiIcon} from '@taiga-ui/core';
-import {OTUS_ICON_ALIASES} from '@taiga-ui/icons';
+import {OTUS_ICON_ALIASES} from '@otus-ui/core';
 import {TUI_PREVIEW_ICONS} from '@taiga-ui/kit';
 
 @Component({

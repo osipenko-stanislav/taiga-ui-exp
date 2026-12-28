@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {
     afterRenderEffect,
     ChangeDetectionStrategy,
@@ -9,9 +10,9 @@ import {
     signal,
 } from '@angular/core';
 import {TUI_DARK_MODE, TuiButton, TuiIcon} from '@taiga-ui/core';
-import {OTUS_ICON_SETS} from '@taiga-ui/icons';
+import {OTUS_ICON_SETS} from '@otus-ui/core';
 
-import {CATALOG, ICON_NAMES, INJECTION_TOKENS, STYLE_TOKENS} from '../generated/catalog';
+import {CATALOG, ICON_NAMES, INJECTION_TOKENS, STYLE_TOKENS} from '../catalog/catalog';
 
 export type TuiFoundationSection =
     | 'colors'
@@ -46,7 +47,7 @@ function tokenSection(token: string): TuiFoundationSection {
     }
 
     if (
-        /duration|animation|curve/.test(token) ||
+        /^--otus-motion-|duration|animation|curve/.test(token) ||
         token === '--otus-text-roll' ||
         token === '--otus-button-bg'
     ) {
@@ -66,7 +67,7 @@ function tokenSection(token: string): TuiFoundationSection {
 
 @Component({
     selector: 'tui-foundations-story',
-    imports: [TuiButton, TuiIcon],
+    imports: [OtusMotionDirective, TuiButton, TuiIcon],
     templateUrl: './foundations.component.html',
     styleUrl: './foundations.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,7 +77,25 @@ export class TuiFoundationsStory {
     private readonly darkMode = inject(TUI_DARK_MODE);
     private readonly values = signal<Readonly<Record<string, string>>>({});
     private readonly selectedTokens = computed(() =>
-        STYLE_TOKENS.filter(
+        Array.from(
+            new Set<string>([
+                ...STYLE_TOKENS,
+                '--otus-text-roll',
+                '--otus-button-bg',
+                '--otus-motion-distance-minimal',
+                '--otus-motion-distance-medium',
+                '--otus-motion-distance-expressive',
+                '--otus-motion-press-inset',
+                '--otus-motion-roll-distance',
+                '--otus-motion-stagger-step',
+                '--otus-motion-stagger-limit',
+                '--otus-motion-duration-minimal',
+                '--otus-motion-duration-medium',
+                '--otus-motion-duration-expressive',
+                '--otus-motion-duration-active',
+                '--otus-motion-curve-active',
+            ]),
+        ).filter(
             (token) =>
                 !token.startsWith('--otus-dimension-') &&
                 !token.startsWith('--otus-color-') &&

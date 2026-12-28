@@ -29,7 +29,7 @@ const SERIALIZED_SUFFIX = '$';
 const SERIALIZED_NULL = 'null';
 
 @Component({
-    selector: 'tr[tuiDocAPIItem]',
+    selector: 'tr[tuiDocAPIItem], div[tuiDocAPIItem]',
     imports: [
         FormsModule,
         TuiChevron,
@@ -62,6 +62,7 @@ export class TuiDocAPIItem<T> implements OnInit {
     protected readonly isOutput = computed(() => this.name().startsWith('('));
 
     public readonly name = input('');
+    public readonly context = input(false);
     public readonly type = input('');
     public readonly value = model<T>();
     public readonly items = input([], {transform: (v?: readonly T[]) => v || []});

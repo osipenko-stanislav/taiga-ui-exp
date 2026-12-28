@@ -1,0 +1,91 @@
+<tui-swipe-actions [autoClose]="true">
+    <div
+        appearance="floating"
+        tuiCardLarge
+        tuiCell
+    >
+        <div
+            appearance="primary"
+            tuiAvatar="@otus.outline.currency-dollar-lined"
+        ></div>
+        <div tuiTitle>
+            <strong>{{ 10000 | tuiAmount: 'USD' }}</strong>
+            <div tuiSubtitle>Dollar account</div>
+        </div>
+    </div>
+
+    <button
+        iconStart="@otus.outline.eye-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Show
+    </button>
+    <button
+        iconStart="@otus.outline.pencil-line-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Edit
+    </button>
+    <button
+        appearance="secondary"
+        iconStart="@otus.outline.share-01-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Share
+    </button>
+</tui-swipe-actions>
+
+<tui-swipe-actions [autoClose]="true">
+    <div
+        appearance="floating"
+        tuiCardLarge
+        tuiCell
+    >
+        <div
+            appearance="primary"
+            tuiAvatar="@otus.outline.gift-01-lined"
+        ></div>
+        <div tuiTitle>
+            <strong>{{ 23000 | tuiAmount: 'EUR' }}</strong>
+            <div tuiSubtitle>Goal</div>
+        </div>
+    </div>
+
+    <button
+        iconStart="@otus.outline.eye-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Show
+    </button>
+    <button
+        iconStart="@otus.outline.pencil-line-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Edit
+    </button>
+    <button
+        appearance="secondary"
+        iconStart="@otus.outline.share-01-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Share
+    </button>
+</tui-swipe-actions>

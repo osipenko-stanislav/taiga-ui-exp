@@ -3,12 +3,13 @@ import {TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {TUI_HINT_DIRECTIONS, type TuiHintDirection, TuiTitle} from '@taiga-ui/core';
 
 @Component({
-    selector: 'tbody[tuiDocHint]',
+    selector: 'tbody[tuiDocHint], div[tuiDocHint]',
     imports: [TuiDocAPIItem, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocHint {
+    public readonly context = input(false);
     public readonly appearances = ['', 'floating', 'accent'];
 
     public readonly directions = [

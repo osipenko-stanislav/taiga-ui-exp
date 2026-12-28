@@ -93,10 +93,16 @@ function SourceBlock({code, language}: StorySource): React.ReactElement {
     );
 }
 
-function ApiTable({api}: {api: readonly ApiProperty[]}): React.ReactElement {
+function ApiTable({
+    api,
+    title,
+}: {
+    api: readonly ApiProperty[];
+    title: string;
+}): React.ReactElement {
     return h(
         'table',
-        {className: 't-otus-docs-page__api', 'aria-label': 'API компонента'},
+        {className: 't-otus-docs-page__api', 'aria-label': title},
         h(
             'thead',
             null,
@@ -207,6 +213,12 @@ export function OtusDocsPage(): React.ReactElement {
     const api: readonly ApiProperty[] = metadata.api ?? [];
     const references: readonly {title: string; href: string}[] =
         metadata.references ?? [];
+    const apiTitle =
+        preparedMeta.id === 'foundations-motion-primitives'
+            ? 'Параметры примера'
+            : preparedMeta.id.startsWith('directives-')
+              ? 'API директивы'
+              : 'API компонента';
     const showApi = api.length > 0 || hasControls;
     const metadataGroups: readonly ExampleGroup[] = metadata.groups ?? [];
     const sections: ReadonlyArray<{
@@ -293,7 +305,7 @@ export function OtusDocsPage(): React.ReactElement {
                 label: labels[story.name] ?? story.name,
             })),
         })),
-        ...(showApi ? [{href: '#api', label: 'API компонента'}] : []),
+        ...(showApi ? [{href: '#api', label: apiTitle}] : []),
         ...(references.length ? [{href: '#references', label: 'Материалы'}] : []),
         ...(metadata.related?.length
             ? [{href: '#related', label: 'Смотрите также'}]
@@ -692,7 +704,7 @@ export function OtusDocsPage(): React.ReactElement {
                         ? h(
                               'section',
                               {id: 'api'},
-                              h('h2', null, 'API компонента'),
+                              h('h2', null, apiTitle),
                               h(
                                   'p',
                                   {className: 't-otus-docs-page__hint'},
@@ -701,7 +713,7 @@ export function OtusDocsPage(): React.ReactElement {
                                       : 'Свойства, типы и значения по умолчанию.',
                               ),
                               api.length
-                                  ? h(ApiTable, {api})
+                                  ? h(ApiTable, {api, title: apiTitle})
                                   : h(
                                         'div',
                                         {className: 't-otus-docs-page__controls'},

@@ -1,0 +1,61 @@
+<tui-pager
+    [count]="count"
+    [index]="index"
+    [max]="max"
+    [size]="size"
+    [valueContent]="valueContent"
+/>
+
+<ng-template #templateRef>
+    <tui-icon icon="@otus.flat.heart-filled" />
+</ng-template>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeS"
+    [items]="sizes"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[index]"
+    tuiDocAPIItem
+    type="number"
+    [max]="count - 1"
+    [min]="0"
+    [(value)]="index"
+>
+    current active dot
+</div>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="number"
+    [max]="count - 1"
+    [min]="1"
+    [(value)]="max"
+>
+    max visible dots
+</div>
+<div
+    context="true"
+    name="[count]"
+    tuiDocAPIItem
+    type="number"
+    [items]="countVariants"
+    [(value)]="count"
+>
+    count of dots
+</div>
+<div
+    context="true"
+    name="[valueContent]"
+    tuiDocAPIItem
+    type="TemplateRef"
+    [items]="templateVariants"
+    [(value)]="selectedTemplate"
+>
+    a template for custom view
+</div>

@@ -1,0 +1,109 @@
+<tui-axes
+    class="axes"
+    [horizontalLines]="3"
+    [verticalLines]="5"
+>
+    <tui-line-chart
+        [dots]="dots"
+        [filled]="filled"
+        [height]="height"
+        [smoothingFactor]="smoothingFactor"
+        [value]="value"
+        [width]="width"
+        [x]="x"
+        [xStringify]="xStringify"
+        [y]="y"
+        [yStringify]="yStringify"
+    />
+</tui-axes>
+<div
+    context="true"
+    name="[dots]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="dots"
+>
+    show dots on chart
+</div>
+<div
+    context="true"
+    name="[filled]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="filled"
+>
+    filled with gradient
+</div>
+<div
+    context="true"
+    name="[height]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="height"
+>
+    axis Y range, pixel scale is 1:1
+</div>
+<div
+    context="true"
+    name="[y]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="y"
+>
+    start of Y axis
+</div>
+<div
+    context="true"
+    name="[width]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="width"
+>
+    axis X range, pixel scale is 1:1
+</div>
+<div
+    context="true"
+    name="[x]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="x"
+>
+    start of X axis
+</div>
+<div
+    context="true"
+    name="[smoothingFactor]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="smoothingFactor"
+>
+    smoothing factor from 0 to 99
+</div>
+<div
+    context="true"
+    name="[value]"
+    tuiDocAPIItem
+    type="TuiPoint[]"
+>
+    array of data
+</div>
+<div
+    context="true"
+    name="[xStringify]"
+    tuiDocAPIItem
+    type="TuiStringHandler<number> | null"
+    [items]="xStringifyVariants"
+    [(value)]="xStringify"
+>
+    function to stringify a value number to a string in axis X hint
+</div>
+<div
+    context="true"
+    name="[yStringify]"
+    tuiDocAPIItem
+    type="TuiStringHandler<number> | null"
+    [items]="yStringifyVariants"
+    [(value)]="yStringify"
+>
+    function to stringify a value number to a string in axis Y hint
+</div>

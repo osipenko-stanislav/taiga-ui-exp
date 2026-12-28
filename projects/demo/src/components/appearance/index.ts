@@ -5,12 +5,13 @@ import {TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {type TuiInteractiveState, TuiLink, TuiTitle} from '@taiga-ui/core';
 
 @Component({
-    selector: 'tbody[tuiDocAppearance]',
+    selector: 'tbody[tuiDocAppearance], div[tuiDocAppearance]',
     imports: [RouterLink, TuiDocAPIItem, TuiLink, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocAppearance {
+    public readonly context = input(false);
     protected readonly routes = DemoRoute;
     protected selected = '';
     protected readonly modes = ['invalid', 'checked', ['invalid', 'checked']];

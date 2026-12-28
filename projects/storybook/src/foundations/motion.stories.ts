@@ -5,7 +5,7 @@ import {TuiMotionShowcase} from './motion-showcase.component';
 
 const meta = {
     id: 'foundations-motion',
-    title: 'Основы/Эффекты/Движение',
+    title: 'Основы/Эффекты/Движение/Motion Overview',
     tags: ['autodocs'],
     component: TuiFoundationsStory,
     args: {section: 'motion'},
@@ -14,10 +14,10 @@ const meta = {
 
 export default meta;
 
-export const Tokens: StoryObj<TuiFoundationsStory> = {name: 'Motion'};
+export const Tokens: StoryObj<TuiFoundationsStory> = {name: 'Motion Tokens'};
 
 export const Components: StoryObj<TuiFoundationsStory> = {
-    name: 'Components',
+    name: 'Motion Levels',
     decorators: [moduleMetadata({imports: [TuiMotionShowcase]})],
     render: () => ({template: '<tui-motion-showcase />'}),
     parameters: {controls: {disable: true}},

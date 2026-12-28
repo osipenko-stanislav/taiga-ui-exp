@@ -142,20 +142,22 @@ test('destructive buttons keep the semantic negative background in every theme a
                     `/iframe.html?id=components-button--playground&viewMode=story&args=appearance:destructive;size:${size}&globals=theme:${theme};motion:${motion}`,
                 );
 
-                const result = await page.locator('button[tuiButton]').evaluate((element) => {
-                    const backdrop = element.querySelector('.t-motion-backdrop');
-                    const visibleBackground = backdrop
-                        ? getComputedStyle(backdrop).backgroundColor
-                        : getComputedStyle(element).backgroundColor;
+                const result = await page
+                    .locator('button[tuiButton]')
+                    .evaluate((element) => {
+                        const backdrop = element.querySelector('.t-motion-backdrop');
+                        const visibleBackground = backdrop
+                            ? getComputedStyle(backdrop).backgroundColor
+                            : getComputedStyle(element).backgroundColor;
 
-                    return {
-                        appearance: element.getAttribute('data-appearance'),
-                        visibleBackground,
-                        negativeBackground: getComputedStyle(element).getPropertyValue(
-                            '--tui-status-negative',
-                        ),
-                    };
-                });
+                        return {
+                            appearance: element.getAttribute('data-appearance'),
+                            visibleBackground,
+                            negativeBackground: getComputedStyle(
+                                element,
+                            ).getPropertyValue('--tui-status-negative'),
+                        };
+                    });
 
                 expect(result.appearance).toBe('primary-destructive');
                 expect(result.negativeBackground).not.toBe('');
@@ -306,7 +308,14 @@ test('keeps the native Taiga appearance and metrics in every interaction state',
         const reference = await button.evaluate((element) => {
             const native = element.cloneNode(false) as HTMLElement;
 
-            native.classList.remove('t-motion-button', 't-motion-hover');
+            // The reference keeps Taiga state and appearance but has no OTUS surface.
+            native.classList.remove(
+                ...Array.from(native.classList).filter((name) =>
+                    name.startsWith('t-motion-'),
+                ),
+            );
+            native.removeAttribute('data-button-motion');
+            native.removeAttribute('data-otus-motion-level');
             native.textContent = 'Continue';
             element.parentElement!.append(native);
             const styles = getComputedStyle(native);
@@ -400,15 +409,21 @@ test('reduced motion keeps Brand text static', async ({page}) => {
     const button = page.getByRole('button', {name: 'Continue', exact: true});
 
     await button.hover();
-    await expect(button.locator('.t-motion-backdrop')).toHaveCSS('top', '2px');
+    await expect(button.locator('.t-motion-backdrop, .t-motion-letter')).toHaveCount(0);
+    await expect(button).toHaveCSS('transition-duration', '0s');
+    await expect(button).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(button).toHaveAccessibleName('Continue');
+
+    const background = await button.evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+    );
+
+    await page.emulateMedia({reducedMotion: 'no-preference'});
     await expect(button.locator('.t-motion-backdrop')).toHaveCSS(
-        'transition-duration',
-        '0s',
+        'background-color',
+        background,
     );
-    await expect(button.locator('.t-motion-letter').first()).toHaveCSS(
-        'transform',
-        'none',
-    );
+    await expect(button.locator('.t-motion-letter')).toHaveCount(8);
 });
 
 test('touch does not trigger hover animation', async ({browser}) => {
@@ -454,4 +469,111 @@ test('keyboard focus rolls the label without changing the normal Taiga color', a
     await expect(button).toBeFocused();
     await expect(backdrop).toHaveCSS('top', '2px');
     await expect(backdrop).toHaveCSS('background-color', color);
+});
+
+test('Button transfers its static appearance to the motion backdrop', async ({page}) => {
+    await page.goto(
+        '/iframe.html?id=components-button--playground&viewMode=story&globals=motion:medium',
+    );
+    const button = page.locator('button[tuiButton]').first();
+    const backdrop = button.locator('.t-motion-backdrop');
+
+    await expect(backdrop).toBeVisible();
+    await expect(backdrop).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+
+    const background = await backdrop.evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+    );
+
+    await button.evaluate((element) =>
+        element.closest('[data-otus-motion]')!.setAttribute('data-otus-motion', 'none'),
+    );
+    await expect(backdrop).toHaveCount(0);
+    await expect(button).toHaveCSS('background-color', background);
+});
+
+test('Opposite uses the Taiga appearance backed by accent-opposite', async ({page}) => {
+    await page.goto(
+        '/iframe.html?id=components-button--playground&viewMode=story&args=appearance:opposite&globals=motion:medium',
+    );
+    const button = page.locator('button[tuiButton]').first();
+
+    await expect(button).toBeVisible();
+    expect(await button.getAttribute('data-appearance')).toBe('primary-grayscale');
+    await expect(button.locator('.t-motion-backdrop')).not.toHaveCSS(
+        'background-color',
+        'rgba(0, 0, 0, 0)',
+    );
+});
+
+test('only an Angular directive attaches Button Motion', async ({page}) => {
+    await page.goto(
+        '/iframe.html?id=components-button--without-motion&viewMode=story&globals=motion:expressive',
+    );
+    const button = page.getByRole('button', {name: 'Continue', exact: true});
+
+    await button.hover();
+    await expect(button).not.toHaveClass(/t-motion-button/);
+    await expect(button).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(button.locator('.t-motion-backdrop, .t-motion-label')).toHaveCount(0);
+});
+
+test('motion survives interrupted interaction and changes to the bound label', async ({
+    page,
+}) => {
+    await page.goto(
+        '/iframe.html?id=components-button--playground&viewMode=story&globals=motion:expressive',
+    );
+    const button = page.locator('button[tuiButton][otusMotion]').first();
+
+    await button.hover();
+    await page.mouse.move(0, 0);
+    await button.hover();
+    await button.evaluate((element) => {
+        element.querySelector('.t-motion-source')!.firstChild!.textContent = ' Confirm ';
+    });
+    await expect(button).toHaveAccessibleName('Confirm');
+    await expect(button.locator('.t-motion-backdrop')).toHaveCount(1);
+    await expect(button.locator('.t-motion-label')).toHaveCount(1);
+    await expect(button.locator('.t-motion-letter')).toHaveCount(7);
+    await expect(button.locator('.t-motion-backdrop')).toHaveCSS('top', '2px');
+});
+
+test('switching Motion off preserves native scroll timelines and Button geometry', async ({
+    page,
+}) => {
+    const errors: string[] = [];
+
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(
+        '/iframe.html?id=components-button--with-icons&viewMode=story&globals=motion:expressive',
+    );
+    const button = page.getByRole('button', {name: 'Continue', exact: true});
+
+    await button.hover();
+    await expect(button.locator('.t-motion-backdrop')).toHaveCSS('top', '2px');
+
+    const width = await button.evaluate(
+        (element) => element.getBoundingClientRect().width,
+    );
+
+    for (const level of ['none', 'medium', 'minimal', 'expressive']) {
+        await button.evaluate(
+            (element, value) =>
+                element
+                    .closest('[data-otus-motion]')!
+                    .setAttribute('data-otus-motion', value),
+            level,
+        );
+        await expect(button.locator('.t-motion-backdrop')).toHaveCount(
+            level === 'none' ? 0 : 1,
+        );
+        expect(
+            await button.evaluate((element) => element.getBoundingClientRect().width),
+        ).toBe(width);
+    }
+
+    await expect(button.locator('.t-motion-letter')).toHaveCount(8);
+    expect(errors).toEqual([]);
 });

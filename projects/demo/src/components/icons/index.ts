@@ -3,12 +3,13 @@ import {TuiDocAPIItem} from '@taiga-ui/addon-doc';
 import {TuiTitle} from '@taiga-ui/core';
 
 @Component({
-    selector: 'tbody[tuiDocIcons]',
+    selector: 'tbody[tuiDocIcons], div[tuiDocIcons]',
     imports: [TuiDocAPIItem, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocIcons {
+    public readonly context = input(false);
     protected readonly icons = [
         '',
         '@otus.outline.search-md-lined',

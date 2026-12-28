@@ -1,0 +1,95 @@
+<label [tuiInputFiles]="size">
+    <input
+        #validator="tuiInputFilesValidator"
+        tuiInputFiles
+        [accept]="accept"
+        [formControl]="control"
+        [invalid]="controlDoc.invalid"
+        [maxFileSize]="maxFileSize"
+        [multiple]="multiple"
+        [tuiDisabled]="controlDoc.disabled"
+        (reject)="updateRejected($event); reject($event)"
+    />
+</label>
+<tui-files
+    class="tui-space_top-2"
+    [max]="maxFilesCount"
+    [(expanded)]="expanded"
+>
+    @for (file of files$ | async; track file) {
+        <tui-file
+            *tuiItem
+            [file]="file"
+            [showDelete]="showDelete"
+            [showSize]="showSize"
+            [size]="size"
+            (remove)="removeFile(file); remove($event)"
+        />
+    }
+
+    @for (file of rejected; track file) {
+        <tui-file
+            *tuiItem
+            state="error"
+            [file]="(file | tuiFileRejected: validator | async) || file"
+            [showDelete]="showDelete"
+            [showSize]="showSize"
+            [size]="size"
+            (remove)="removeFile(file); remove($event)"
+        />
+    }
+</tui-files>
+<div
+    context="true"
+    name="[accept]"
+    tuiDocAPIItem
+    type="string"
+    [items]="acceptVariants"
+    [(value)]="accept"
+>
+    allowed formats
+</div>
+<div
+    context="true"
+    name="[maxFileSize]"
+    tuiDocAPIItem
+    type="number"
+    [items]="maxFileSizeVariants"
+    [(value)]="maxFileSize"
+>
+    max file size in bytes (30 MB by default — 30 * 1000 * 1000)
+</div>
+<div
+    context="true"
+    name="[multiple]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="multiple"
+    (valueChange)="multipleChange($event ?? false)"
+>
+    allows to upload several files
+</div>
+<div
+    context="true"
+    name="[tuiInputFiles]"
+    tuiDocAPIItem
+    type="TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="size"
+>
+    drop zone size
+</div>
+<div
+    context="true"
+    name="(reject)"
+    tuiDocAPIItem
+    type="TuiFileLike[]"
+>
+    emits files that were rejected.
+</div>
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+    [hiddenOptions]="['readonly']"
+></div>

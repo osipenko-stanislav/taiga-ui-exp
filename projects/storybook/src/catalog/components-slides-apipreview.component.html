@@ -1,0 +1,27 @@
+<tui-textfield [style.width.rem]="15">
+    <label tuiLabel>Current slide</label>
+    <input
+        tuiInputNumber
+        [max]="2"
+        [min]="0"
+        [step]="1"
+        [(ngModel)]="current"
+    />
+</tui-textfield>
+<p [tuiSlides]="direction">
+    @for (_ of '-'.repeat(3); track $index) {
+        @if ($index === current) {
+            <div>Slide #{{ $index }}</div>
+        }
+    }
+</p>
+<div
+    context="true"
+    name="[tuiSlides]"
+    tuiDocAPIItem
+    type="number"
+    [items]="directions"
+    [(value)]="direction"
+>
+    transition direction
+</div>

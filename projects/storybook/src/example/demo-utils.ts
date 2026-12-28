@@ -9,12 +9,25 @@ import {
 import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {TuiAddonDoc} from '@taiga-ui/addon-doc';
 import {TuiLink, TuiNotification} from '@taiga-ui/core';
+import {Directive, input} from '@angular/core';
 
-import {TuiDisabledDirective} from '../../../demo/src/utils/disabled.directive';
+@Directive({selector: '[tuiDisabled]', inputs: ['tuiDisabled']})
+export class TuiDisabledDirective {
+    private disabled = false;
 
-export {TuiDisabledDirective};
-export {TuiFont} from '../../../demo/src/utils/font.component';
-export {assets} from '../../../demo/src/utils/load-assets';
+    set tuiDisabled(value: boolean) {
+        this.disabled = value;
+    }
+}
+
+@Directive({selector: 'tr[tuiFont]'})
+export class TuiFont {
+    readonly tuiFont = input('');
+}
+
+export function assets(path: TemplateStringsArray): string {
+    return `./assets/${path.join('')}`;
+}
 
 export const TuiDemo = [
     ...TuiAddonDoc,

@@ -1,0 +1,64 @@
+<tui-textfield
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+>
+    @if (textfieldDoc.size !== 's') {
+        <label tuiLabel>Choose color</label>
+    }
+
+    <input
+        list="colors"
+        tuiInputColor
+        [align]="align"
+        [format]="format"
+        [formControl]="control"
+        [placeholder]="textfieldDoc.size === 's' ? 'Choose color' : ''"
+        [readonly]="controlDoc.readonly"
+        [tuiDisabled]="controlDoc.disabled"
+    />
+    <datalist id="colors">
+        <option value="#800000"></option>
+        <option value="#8B0000"></option>
+        <option value="#A52A2A"></option>
+        <option value="#DC143C"></option>
+    </datalist>
+</tui-textfield>
+<div
+    context="true"
+    name="[align]"
+    tuiDocAPIItem
+    type="TuiHorizontalDirection"
+    [items]="aligns"
+    [(value)]="align"
+>
+    alignment of the color picker
+</div>
+<div
+    context="true"
+    name="[format]"
+    tuiDocAPIItem
+    type="'hex' | 'hexa'"
+    [items]="formats"
+    [(value)]="format"
+>
+    color format
+</div>
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+></div>
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

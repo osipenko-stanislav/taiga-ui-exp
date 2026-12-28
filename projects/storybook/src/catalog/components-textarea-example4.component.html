@@ -1,0 +1,11 @@
+<tui-textfield iconStart="@otus.outline.pencil-01-lined">
+    <label tuiLabel>Your best thought</label>
+    <textarea
+        placeholder="Write something..."
+        required
+        tuiTextarea
+        [max]="4"
+        [min]="4"
+        [(ngModel)]="value"
+    ></textarea>
+</tui-textfield>

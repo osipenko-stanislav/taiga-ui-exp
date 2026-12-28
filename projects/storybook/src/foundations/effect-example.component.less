@@ -1,0 +1,112 @@
+@import './motion-example.less';
+
+.t-specimen {
+    display: grid;
+    inline-size: 100%;
+    place-items: center;
+    min-inline-size: 0;
+}
+
+.t-sample {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    margin: 0;
+}
+
+.t-button,
+.t-icons,
+.t-phrases span {
+    display: inline-flex;
+}
+
+.t-button {
+    color: var(--tui-text-primary-on-accent-1);
+    border-radius: var(--tui-radius-l);
+}
+
+.t-text,
+.t-phrases {
+    font: var(--otus-typography-heading-h3);
+    font-family: var(--otus-typography-family-display);
+}
+
+.t-numbers {
+    font: var(--otus-typography-heading-h1);
+    font-family: var(--otus-typography-family-display);
+    font-variant-numeric: tabular-nums;
+}
+
+.t-caption {
+    margin: 0 0 0.25rem;
+    color: var(--tui-text-secondary);
+    font: var(--otus-typography-body-s);
+    font-family: var(--otus-typography-family-text);
+}
+
+.t-phrases,
+.t-image {
+    overflow: hidden;
+}
+
+.t-image {
+    inline-size: min(16rem, 100%);
+    aspect-ratio: 3/2;
+    border-radius: var(--tui-radius-l);
+}
+
+.t-image img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.t-height,
+.t-page,
+.t-scroll {
+    inline-size: min(16rem, 100%);
+}
+
+.t-height p,
+.t-page p {
+    margin: 0;
+    color: var(--tui-text-secondary);
+}
+
+.t-scroll {
+    overflow: auto;
+    block-size: 9rem;
+    overscroll-behavior: contain;
+}
+
+.t-list,
+.t-scroll {
+    background: var(--tui-background-base);
+    border-radius: var(--tui-radius-l);
+}
+
+.t-list {
+    display: grid;
+    list-style: none;
+    padding: 0;
+    inline-size: 13rem;
+}
+
+.t-list li,
+.t-scroll [tuiCell] {
+    padding-inline: 1rem;
+    background: var(--tui-background-base);
+    border-radius: inherit;
+}
+
+.t-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1rem);
+    gap: 0.5rem;
+}
+
+.t-grid i {
+    block-size: 1rem;
+    border-radius: var(--tui-radius-xs);
+    background: var(--otus-background-accent-2);
+}

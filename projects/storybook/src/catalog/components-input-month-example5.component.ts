@@ -1,0 +1,23 @@
+// Generated from demo/src/pages/components/input-month/examples/5/index.ts. Edit the demo source instead.
+import {Component, inject, LOCALE_ID} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {changeDetection} from '../example/compat';
+import {encapsulation} from '../example/compat';
+import {type TuiContext, TuiMonth, type TuiStringHandler} from '@taiga-ui/cdk';
+import {TuiInputMonth} from '@taiga-ui/kit';
+@Component({
+    imports: [FormsModule, TuiInputMonth],
+    templateUrl: './components-input-month-example5.component.html',
+    encapsulation,
+    changeDetection,
+})
+export default class Example {
+    private readonly formatter = Intl.DateTimeFormat(inject(LOCALE_ID), {
+        year: '2-digit',
+        month: 'short',
+    });
+    protected value: TuiMonth | null = TuiMonth.currentLocal().append({month: -1});
+    protected readonly stringify: TuiStringHandler<TuiContext<TuiMonth>> = ({
+        $implicit,
+    }) => this.formatter.format($implicit.toLocalNativeDate());
+}

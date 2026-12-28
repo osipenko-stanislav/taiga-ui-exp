@@ -1,0 +1,26 @@
+// Generated from demo/src/pages/components/pdf-viewer/examples/1/index.ts. Edit the demo source instead.
+import {OtusMotionDirective} from '@otus-ui/core';
+import {Component, inject} from '@angular/core';
+import {DomSanitizer} from '@angular/platform-browser';
+import {changeDetection} from '../example/compat';
+import {encapsulation} from '../example/compat';
+import {WA_IS_MOBILE} from '@ng-web-apis/platform';
+import {TuiButton, TuiDialog, TuiTitle} from '@taiga-ui/core';
+import {TuiPdfViewer} from '@taiga-ui/layout';
+@Component({
+    imports: [OtusMotionDirective, TuiButton, TuiDialog, TuiPdfViewer, TuiTitle],
+    templateUrl: './components-pdf-viewer-example1.component.html',
+    encapsulation,
+    changeDetection,
+})
+export default class Example {
+    private readonly sanitizer = inject(DomSanitizer);
+    protected readonly isMobile = inject(WA_IS_MOBILE);
+    protected readonly pdf = '/assets/media/taiga.pdf';
+    protected open = false;
+    protected readonly url = this.sanitizer.bypassSecurityTrustResourceUrl(
+        this.isMobile
+            ? `https://drive.google.com/viewerng/viewer?embedded=true&url=https://taiga-ui.dev/${this.pdf}`
+            : this.pdf,
+    );
+}

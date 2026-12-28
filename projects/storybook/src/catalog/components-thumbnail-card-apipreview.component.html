@@ -1,0 +1,39 @@
+<span
+    tuiThumbnailCard
+    [iconEnd]="controlIcons.iconEnd"
+    [iconStart]="controlIcons.iconStart"
+    [paymentSystem]="paymentSystem"
+    [size]="size"
+    [style.background]="background"
+>
+    {{ contentProjection }}
+</span>
+<div
+    #controlIcons
+    context="true"
+    tuiDocIcons
+></div>
+<div
+    context="true"
+    name="[paymentSystem]"
+    tuiDocAPIItem
+    type="TuiPaymentSystem | null"
+    [items]="paymentSystemVariants"
+    [(value)]="paymentSystem"
+></div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeXS | TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="size"
+></div>
+
+<div
+    context="true"
+    name="[style.background]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="background"
+></div>

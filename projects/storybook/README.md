@@ -1,12 +1,12 @@
-# Taiga UI Storybook
+# Storybook OTUS UI
 
 Published: <https://osipenko-stanislav.github.io/taiga-ui-exp/>.
 
 GitHub Pages rebuilds from `main` using `storybook-pages.yml`. To build the same project path locally, run
 `STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
 
-OTUS icon resolution and `otus-core` button motion are library defaults. In Storybook, Motion takes precedence over the
-legacy direction setting. See the [OTUS motion plan](MOTION.md) for profile behavior and upgrade checks.
+Запустите `npx nx run storybook:storybook` из корня проекта. Начните с раздела «Начало работы». В Directives → Motion
+можно проверить глобальные и локальные настройки. Для разработки см. [проверки Motion](MOTION.md).
 
 The OTUS dimensions gallery documents the 38 Figma dimension primitives. `--otus-dimension-*` variables ship with the
 shared theme via `projects/styles/mixins/theme/otus-dimensions.less`. Values use exact rem conversions at a 16px root
@@ -87,8 +87,8 @@ shared `TuiExampleHost` path when a generated component needs Storybook args ass
 
 Every example renders its actual story source in the code block. The source block follows the Carbon pattern: preview,
 formatted dark code block, then actions below the code. Copy and visibility controls stay below the code and never sit
-in a side column. Change the generator or `OtusDocsPage`, then regenerate the catalog. Never edit `src/generated`
-files directly.
+in a side column. Change the generator or `OtusDocsPage`, then regenerate the catalog. Never edit `src/generated` files
+directly.
 
 Numbered examples load the original standalone components on demand. API Preview stories retain the demo's live
 controls, template references, state and component styles. Generated API components extract the complete API tab while
@@ -156,8 +156,8 @@ every browser, including the native underline, the filled style and TabsWithMore
 reliably interpolate used geometry. Vertical tabs measure the active item for a single moving indicator, transitioning
 its top and height and updating on container resize. Bind `tuiAppearance` to the selected `primary` or `accent`
 appearance for the active tab and `outline-grayscale` for the others using the existing `activeItemIndex`. The
-`[appearance]` API selector updates all OTUS examples and preserves selection. The opt-in directive reuses
-`TuiButtonMotion` and `TUI_BUTTON_MOTION`; it adds no selection or keyboard logic.
+`[appearance]` API selector updates all OTUS examples and preserves selection. Выбор вкладки и управление с клавиатуры
+остаются у Taiga.
 
 Regular tabs are 48px high with 18px inline padding; compact tabs and viewports below 1024px use 40px height, 12px
 inline padding and 12/18px text. Both use 8px radii and 4px gaps. Figma's mobile tabline instance still references
@@ -294,3 +294,10 @@ This validates references against the existing palette, writes `projects/styles/
 regenerates the shared LESS aliases. Rebuild Storybook and the library afterward. To restore the library defaults, use
 `{"schemaVersion": 1, "overrides": []}` in that configuration file and regenerate colors. After importing a draft, reset
 the browser-local draft so the table shows the new library values.
+
+Браузерные проверки публичного Motion API (Button, Tabs, эффекты и наследование) запускаются командой
+`npm run test:motion:core` из корня после `npm ci`. Нужен Google Chrome (канал `chrome` в конфигурации Playwright). При
+необходимости установите его через `npx playwright install chrome`. Тесты поднимают Storybook на порту 6006 или
+используют запущенный экземпляр. Команда `npm run test:motion` дополнительно запускает проверки Accordion, Dialog,
+экспериментальных вкладок и прежних адаптеров. Для проверки статической сборки задайте её адрес в переменной
+`STORYBOOK_URL`.

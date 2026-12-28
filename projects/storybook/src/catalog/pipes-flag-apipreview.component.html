@@ -1,0 +1,14 @@
+<img
+    alt=""
+    [src]="countryIsoCode | tuiFlag"
+/>
+<div
+    context="true"
+    name="Country code"
+    tuiDocAPIItem
+    type="TuiCountryIsoCode"
+    [items]="countryIsoCodeVariants"
+    [(value)]="countryIsoCode"
+>
+    ISO code of the country
+</div>

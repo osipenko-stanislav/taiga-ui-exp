@@ -6,7 +6,7 @@ import {
     type ColorOverride,
     validateColorOverrides,
 } from '../../../styles/scripts/otus-color-overrides.mjs';
-import {OTUS_COLOR_MAPPING} from '../generated/catalog';
+import {OTUS_COLOR_MAPPING} from '../catalog/catalog';
 
 const STORAGE_KEY = 'otus-color-mapping-draft-v1';
 

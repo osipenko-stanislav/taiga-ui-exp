@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {
     afterRenderEffect,
     ChangeDetectionStrategy,
@@ -12,7 +13,7 @@ import {TuiAccordion} from '@taiga-ui/kit';
 
 @Component({
     selector: 'otus-process-example',
-    imports: [TuiAccordion, TuiButton],
+    imports: [TuiAccordion, OtusMotionDirective, TuiButton],
     templateUrl: './process.component.html',
     styleUrl: './process.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

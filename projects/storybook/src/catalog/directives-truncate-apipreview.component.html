@@ -1,0 +1,50 @@
+<div
+    class="demo"
+    [style.font-size.px]="fontSize"
+    [style.padding.px]="padding"
+    [style.word-break]="wordBreak"
+    [tuiTruncate]="lines"
+>
+    {{ content }}
+</div>
+<div
+    context="true"
+    name="<ng-content />"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="content"
+>
+    content
+</div>
+<div
+    context="true"
+    name="[tuiTruncate]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="lines"
+>
+    visible lines
+</div>
+
+<div
+    context="true"
+    name="[style.padding.px]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="padding"
+></div>
+<div
+    context="true"
+    name="[style.font-size.px]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="fontSize"
+></div>
+<div
+    context="true"
+    name="[style.word-break]"
+    tuiDocAPIItem
+    type="string"
+    [items]="wordBreakStyles"
+    [(value)]="wordBreak"
+></div>

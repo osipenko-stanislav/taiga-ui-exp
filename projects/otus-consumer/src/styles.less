@@ -1,5 +1,6 @@
-@import '@taiga-ui/styles/taiga-ui-theme.less';
 @import '../../../dist/otus-ui/styles/otus-ui.less';
+
+@import '../../../dist/otus-ui/styles/themes.less';
 
 html,
 body {
@@ -13,4 +14,19 @@ main {
     display: grid;
     gap: 1rem;
     padding: 2rem;
+    background: var(--tui-background-base);
+    color: var(--tui-text-primary);
+    min-block-size: 100dvh;
+    align-content: start;
+    box-sizing: border-box;
+}
+
+main > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+h2 {
+    font: var(--tui-typography-body-m);
 }

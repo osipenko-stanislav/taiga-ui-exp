@@ -1,41 +1,43 @@
-<tr>
-    <td colspan="3">
-        <span tuiTitle>
-            <strong>Control</strong>
-        </span>
-    </td>
-</tr>
+@if (!context()) {
+    <tr>
+        <td colspan="3">
+            <span tuiTitle>
+                <strong>Control</strong>
+            </span>
+        </td>
+    </tr>
 
-@if (!hiddenOptions().includes('readonly')) {
-    <tr
-        name="[readonly]"
-        tuiDocAPIItem
-        type="boolean"
-        [(value)]="readonly"
-    >
-        readonly state
-    </tr>
-}
-@if (!hiddenOptions().includes('disabled')) {
-    <tr
-        name="[disabled]"
-        tuiDocAPIItem
-        type="boolean"
-        [(value)]="disabled"
-    >
-        disabled state (use
-        <code>formControl.disable()/.enable()</code>
-        for reactive forms)
-    </tr>
-}
-@if (!hiddenOptions().includes('invalid')) {
-    <tr
-        name="[invalid]"
-        tuiDocAPIItem
-        type="boolean | null"
-        [items]="[true, false]"
-        [(value)]="invalid"
-    >
-        manual invalid state
-    </tr>
+    @if (!hiddenOptions().includes('readonly')) {
+        <tr
+            name="[readonly]"
+            tuiDocAPIItem
+            type="boolean"
+            [(value)]="readonly"
+        >
+            readonly state
+        </tr>
+    }
+    @if (!hiddenOptions().includes('disabled')) {
+        <tr
+            name="[disabled]"
+            tuiDocAPIItem
+            type="boolean"
+            [(value)]="disabled"
+        >
+            disabled state (use
+            <code>formControl.disable()/.enable()</code>
+            for reactive forms)
+        </tr>
+    }
+    @if (!hiddenOptions().includes('invalid')) {
+        <tr
+            name="[invalid]"
+            tuiDocAPIItem
+            type="boolean | null"
+            [items]="[true, false]"
+            [(value)]="invalid"
+        >
+            manual invalid state
+        </tr>
+    }
 }

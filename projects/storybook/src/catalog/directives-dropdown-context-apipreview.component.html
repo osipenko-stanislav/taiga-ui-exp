@@ -1,0 +1,29 @@
+<p
+    tuiDropdownContext
+    [tuiDropdown]="dropdownContent"
+    [tuiDropdownAlign]="dropdown.align"
+    [tuiDropdownDirection]="dropdown.direction"
+    [tuiDropdownMaxHeight]="dropdown.maxHeight"
+    [tuiDropdownMinHeight]="dropdown.minHeight"
+    [tuiDropdownOffset]="dropdown.offset"
+    [tuiDropdownSided]="dropdown.dropdownSided"
+    [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"
+>
+    Right click on me to
+    <strong>see a dropdown</strong>
+    <ng-template #dropdownContent>Hello there!</ng-template>
+</p>
+<div
+    context="true"
+    name="[tuiDropdown]"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+>
+    content of the dropdown
+</div>
+<div
+    #dropdown
+    context="true"
+    tuiDocDropdown
+    [hiddenOptions]="['open', 'tuiDropdownEnabled', 'tuiDropdownLimitWidth']"
+></div>

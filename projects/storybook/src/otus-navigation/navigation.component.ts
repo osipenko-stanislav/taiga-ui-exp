@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {NgTemplateOutlet} from '@angular/common';
 import {
     afterNextRender,
@@ -45,6 +46,7 @@ import {TuiOtusToolsNavigation} from './tools-navigation.component';
         NgTemplateOutlet,
         TuiAvatar,
         TuiBadgeNotification,
+        OtusMotionDirective,
         TuiButton,
         TuiDropdown,
         TuiInput,

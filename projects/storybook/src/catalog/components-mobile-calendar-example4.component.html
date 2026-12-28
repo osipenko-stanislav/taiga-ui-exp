@@ -1,0 +1,18 @@
+<div class="wrapper">
+    <button
+        appearance="secondary"
+        iconStart="@otus.outline.calendar-lined"
+        tuiIconButton
+        type="button"
+        [style.border-radius.%]="100"
+        (click)="onClick()"
+    >
+        Calendar
+    </button>
+    <span
+        class="date"
+        [class.date_empty]="empty"
+    >
+        {{ date$ | async }}
+    </span>
+</div>

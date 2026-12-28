@@ -1,0 +1,138 @@
+<tui-textfield
+    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"
+    [iconStart]="icons.iconStart"
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiDropdownAlign]="dropdown.align"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+    [(open)]="dropdown.open"
+>
+    @if (textfieldDoc.size !== 's') {
+        <label tuiLabel>Choose range</label>
+    }
+
+    <input
+        tuiInputDateRange
+        [formControl]="control"
+        [max]="max"
+        [maxLength]="maxLength"
+        [min]="min"
+        [minLength]="minLength"
+        [placeholder]="textfieldDoc.size === 's' ? 'Choose range' : ''"
+        [readonly]="controlDoc.readonly"
+        [tuiDisabled]="controlDoc.disabled"
+    />
+
+    <tui-calendar-range
+        *tuiDropdown
+        [items]="selectedPeriodList ?? []"
+        [listSize]="listSize"
+    />
+</tui-textfield>
+<div
+    context="true"
+    name="[min]"
+    tuiDocAPIItem
+    type="TuiDay"
+    [items]="dates"
+    [(value)]="min"
+>
+    min date
+</div>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="TuiDay"
+    [items]="dates"
+    [(value)]="max"
+>
+    max date
+</div>
+<div
+    context="true"
+    name="[minLength]"
+    tuiDocAPIItem
+    type="TuiDayLike | null"
+    [items]="limits"
+    [(value)]="minLength"
+>
+    min length of the range
+</div>
+<div
+    context="true"
+    name="[maxLength]"
+    tuiDocAPIItem
+    type="TuiDayLike | null"
+    [items]="limits"
+    [(value)]="maxLength"
+>
+    max length of the range
+</div>
+<div
+    context="true"
+    name="[items]"
+    tuiDocAPIItem
+    type="TuiDayRangePeriod[]"
+    [items]="periodListItems"
+    [(value)]="selectedPeriodList"
+>
+    period list items
+</div>
+<div
+    context="true"
+    name="[listSize]"
+    tuiDocAPIItem
+    type="TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="listSize"
+>
+    period list size
+</div>
+<div
+    #itemsHandlers
+    context="true"
+    tuiDocItemsHandlers
+    [disabledItemHandler]="handler"
+    [hiddenOptions]="['stringify', 'identityMatcher']"
+></div>
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+></div>
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+<div
+    #icons
+    context="true"
+    tuiDocIcons
+    [hiddenOptions]="['iconEnd']"
+></div>
+<div
+    #dropdown
+    context="true"
+    tuiDocDropdown
+    [hiddenOptions]="[
+        'tuiDropdownEnabled',
+        'limitWidth',
+        'appearance',
+        'maxHeight',
+        'minHeight',
+        'offset',
+        'direction',
+        'dropdownSided',
+        'dropdownSidedOffset',
+    ]"
+></div>
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

@@ -1,0 +1,42 @@
+<tui-tabs
+    otusMotion
+    [(activeItemIndex)]="activeItemIndex"
+>
+    <button
+        iconStart="@otus.outline.credit-card-01-lined"
+        tuiTab
+        type="button"
+        (click)="onClick('Maps')"
+    >
+        Maps
+    </button>
+    <button
+        disabled
+        iconStart="@otus.outline.phone-lined"
+        tuiTab
+        type="button"
+        (click)="onClick('Calls')"
+    >
+        Calls
+    </button>
+    <button
+        iconStart="@otus.outline.settings-01-lined"
+        tuiTab
+        type="button"
+        (click)="onClick('Settings')"
+    >
+        Settings
+    </button>
+</tui-tabs>
+
+<tui-textfield class="tui-space_top-4">
+    <label tuiLabel>activeItemIndex</label>
+
+    <input
+        tuiInputNumber
+        [max]="2"
+        [min]="0"
+        [step]="1"
+        [(ngModel)]="activeItemIndex"
+    />
+</tui-textfield>

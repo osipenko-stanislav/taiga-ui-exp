@@ -1,0 +1,74 @@
+<tui-tabs-with-more
+    [itemsLimit]="itemsLimit"
+    [moreContent]="moreContent"
+    [size]="size"
+    [underline]="underline"
+    [(activeItemIndex)]="activeItemIndex"
+>
+    @for (button of buttons; track button) {
+        <button
+            *tuiItem
+            tuiTab
+            type="button"
+        >
+            {{ button }}
+        </button>
+    }
+</tui-tabs-with-more>
+<div
+    context="true"
+    name="[(activeItemIndex)]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="activeItemIndex"
+></div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeM | TuiSizeL"
+    [items]="sizes"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[itemsLimit]"
+    tuiDocAPIItem
+    type="number"
+    [(value)]="itemsLimit"
+>
+    visible tabs count limit
+    <strong>
+        for
+        <code>TabsWithMore</code>
+        only
+    </strong>
+</div>
+<div
+    context="true"
+    name="[moreContent]"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+    [items]="moreContentVariants"
+    [(value)]="moreContent"
+>
+    "More" button content
+    <strong>
+        for
+        <code>TabsWithMore</code>
+        only
+    </strong>
+</div>
+<div
+    context="true"
+    name="[dropdownContent]"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+>
+    "More" button dropdown content
+    <strong>
+        for
+        <code>TabsWithMore</code>
+        only
+    </strong>
+</div>

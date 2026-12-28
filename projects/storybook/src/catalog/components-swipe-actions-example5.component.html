@@ -1,0 +1,65 @@
+<tui-swipe-actions>
+    <div
+        appearance="floating"
+        tuiCardLarge
+        tuiCell
+    >
+        <div
+            appearance="primary"
+            tuiAvatar="@otus.outline.currency-dollar-lined"
+        ></div>
+        <div tuiTitle>
+            <strong>{{ 10000 | tuiAmount: 'USD' }}</strong>
+            <div tuiSubtitle>Dollar account</div>
+        </div>
+    </div>
+
+    <button
+        appearance="flat"
+        iconStart="@otus.outline.dots-vertical-lined"
+        size="s"
+        tuiDropdownAuto
+        tuiIconButton
+        type="button"
+        class="fallback"
+        [tuiDropdown]="content"
+    >
+        Actions
+    </button>
+
+    <ng-template #content>
+        <tui-data-list>
+            <button
+                tuiOption
+                type="button"
+            >
+                Hide
+            </button>
+            <button
+                tuiOption
+                type="button"
+            >
+                Edit
+            </button>
+        </tui-data-list>
+    </ng-template>
+
+    <button
+        iconStart="@otus.outline.eye-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Show
+    </button>
+    <button
+        iconStart="@otus.outline.pencil-line-lined"
+        size="m"
+        tuiIconButton
+        tuiSwipeAction
+        type="button"
+    >
+        Edit
+    </button>
+</tui-swipe-actions>

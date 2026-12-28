@@ -1,0 +1,23 @@
+<tui-badged-content [style.--tui-radius]="radius">
+    <tui-badge-notification tuiSlot="top">1</tui-badge-notification>
+    <div
+        size="l"
+        tuiAvatar="@otus.outline.user-01-lined"
+        [round]="radius === '50%'"
+    >
+        <img
+            alt=""
+            src="https://avatars.githubusercontent.com/u/11832552"
+        />
+    </div>
+</tui-badged-content>
+<div
+    context="true"
+    name="style.--t-radius"
+    tuiDocAPIItem
+    type="string"
+    [items]="radiusVariants"
+    [(value)]="radius"
+>
+    border radius
+</div>

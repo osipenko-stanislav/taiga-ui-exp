@@ -14,12 +14,13 @@ import {
 } from '@taiga-ui/core';
 
 @Component({
-    selector: 'tbody[tuiDocDropdown]',
+    selector: 'tbody[tuiDocDropdown], div[tuiDocDropdown]',
     imports: [RouterLink, TuiDocAPIItem, TuiDropdown, TuiLink, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocDropdown {
+    public readonly context = input(false);
     private readonly options = inject(TUI_DROPDOWN_OPTIONS);
 
     protected readonly routes = DemoRoute;

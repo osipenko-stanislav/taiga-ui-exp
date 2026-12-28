@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {DOCUMENT} from '@angular/common';
 import {
     afterRenderEffect,
@@ -16,13 +17,13 @@ import {
     type ColorOverride,
     type ColorSchool,
 } from '../../../styles/scripts/otus-color-overrides.mjs';
-import {OTUS_COLOR_MAPPING} from '../generated/catalog';
+import {OTUS_COLOR_MAPPING} from '../catalog/catalog';
 import {TuiStorybookRoot} from '../root/root.component';
 import {TuiColorMappingEditor} from './color-mapping-editor.service';
 
 @Component({
     selector: 'otus-color-mapping',
-    imports: [TuiButton, TuiInput],
+    imports: [OtusMotionDirective, TuiButton, TuiInput],
     templateUrl: './color-mapping.component.html',
     styleUrl: './color-mapping.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

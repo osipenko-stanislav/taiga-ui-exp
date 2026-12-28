@@ -1,4 +1,5 @@
 import {type StorybookConfig} from '@storybook/angular';
+import {resolve} from 'node:path';
 
 // Preserve shared links when Storybook pages move or merge.
 const storyRedirects = `<script>
@@ -27,7 +28,24 @@ const storyRedirects = `<script>
 </script>`;
 
 const config: StorybookConfig = {
-    stories: ['../src/**/*.stories.ts'],
+    stories: [
+        '../src/catalog/**/*.stories.ts',
+        '../src/badge/**/*.stories.ts',
+        '../src/brand-colors/**/*.stories.ts',
+        '../src/button/**/*.stories.ts',
+        '../src/checkbox/**/*.stories.ts',
+        '../src/color-mapping/**/*.stories.ts',
+        '../src/control-typography/**/*.stories.ts',
+        '../src/directives/**/*.stories.ts',
+        '../src/foundations/**/*.stories.ts',
+        '../src/getting-started/**/*.stories.ts',
+        '../src/otus-dimensions/**/*.stories.ts',
+        '../src/otus-navigation/**/*.stories.ts',
+        '../src/otus-tabs/**/*.stories.ts',
+        '../src/overview-system/**/*.stories.ts',
+        '../src/site-examples/**/*.stories.ts',
+        '../src/textfield/**/*.stories.ts',
+    ],
     addons: ['@storybook/addon-docs'],
     framework: {name: '@storybook/angular', options: {}},
     staticDirs: [
@@ -36,7 +54,6 @@ const config: StorybookConfig = {
             to: '/assets/taiga-ui/icons/flags',
         },
         {from: '../../icons/src', to: '/assets/taiga-ui/icons'},
-        {from: '../../demo/src/assets', to: '/assets'},
         {from: '../src/site-examples/assets', to: '/assets/univer-site'},
     ],
     core: {disableTelemetry: true},
@@ -54,6 +71,12 @@ const config: StorybookConfig = {
     previewHead: (head) =>
         `${head}${storyRedirects}<base href="${process.env['STORYBOOK_BASE_HREF'] ?? '/'}" />`,
     webpackFinal: (configuration) => {
+        configuration.resolve ??= {};
+        configuration.resolve.alias = {
+            ...configuration.resolve.alias,
+            '@otus-ui/core': resolve(process.cwd(), 'dist/otus-ui'),
+        };
+
         configuration.module ??= {rules: []};
         configuration.module.rules ??= [];
         configuration.module.rules.push({

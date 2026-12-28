@@ -1,10 +1,19 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
 import {TuiButton, TuiDialog, TuiExpand} from '@taiga-ui/core';
 import {TuiAccordion, TuiCopy, TuiTabs} from '@taiga-ui/kit';
 
 @Component({
     selector: 'tui-motion-showcase',
-    imports: [TuiAccordion, TuiButton, TuiCopy, TuiDialog, TuiExpand, TuiTabs],
+    imports: [
+        TuiAccordion,
+        OtusMotionDirective,
+        TuiButton,
+        TuiCopy,
+        TuiDialog,
+        TuiExpand,
+        TuiTabs,
+    ],
     templateUrl: './motion-showcase.component.html',
     styleUrl: './motion-showcase.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

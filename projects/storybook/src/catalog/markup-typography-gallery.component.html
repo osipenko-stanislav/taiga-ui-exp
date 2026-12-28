@@ -1,0 +1,140 @@
+@for (tab of tabs; track tab) {
+    <section
+        class="t-section"
+        [attr.aria-label]="sections[tab].title"
+    >
+        <h2>{{ sections[tab].title }}</h2>
+        <p class="t-description">{{ sections[tab].description }}</p>
+        @if (tab === 'UI') {
+            <div class="t-comparison">
+                <div>
+                    <h3>Regular content · Body M</h3>
+                    <p class="t-comparison-caption">400 · 16/24 px</p>
+                    <p class="t-comparison-body">
+                        @for (line of comparison; track line) {
+                            <span>{{ line }}</span>
+                        }
+                    </p>
+                </div>
+                <div>
+                    <h3>Reduced line height · UI M</h3>
+                    <p class="t-comparison-caption">400 · 16/20 px</p>
+                    <p class="t-comparison-ui">
+                        @for (line of comparison; track line) {
+                            <span>{{ line }}</span>
+                        }
+                    </p>
+                </div>
+            </div>
+            <p class="t-description">
+                В обоих образцах Medeo 400, размер 16 px и одинаковый текст. Отличается только высота строки: 24 px у
+                Body и 20 px у UI. Три строки занимают 72 и 60 px соответственно.
+            </p>
+        }
+        <div
+            role="region"
+            tabindex="0"
+            class="t-table"
+            [attr.aria-label]="sections[tab].title"
+        >
+            <table tuiTable>
+                <colgroup>
+                    <col class="t-col-sample" />
+                    <col class="t-col-token" />
+                    <col class="t-col-weight" />
+                    <col class="t-col-size" />
+                    <col class="t-col-line" />
+                    <col class="t-col-tracking" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th
+                            scope="col"
+                            tuiTh
+                        >
+                            Образец
+                        </th>
+                        <th
+                            scope="col"
+                            tuiTh
+                        >
+                            Токен
+                        </th>
+                        <th
+                            scope="col"
+                            tuiTh
+                        >
+                            Вес
+                        </th>
+                        <th
+                            scope="col"
+                            tuiTh
+                        >
+                            Размер
+                        </th>
+                        <th
+                            scope="col"
+                            tuiTh
+                        >
+                            Интерлиньяж
+                        </th>
+                        <th
+                            scope="col"
+                            tuiTh
+                        >
+                            Трекинг
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (font of groups[tab]; track font) {
+                        <tr [tuiFont]="font">Образование начинается с&nbsp;любопытства</tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+@for (typeface of typefaces; track typeface.name) {
+    <section
+        class="t-typeface"
+        [attr.aria-label]="typeface.name"
+    >
+        <h2>{{ typeface.name }}</h2>
+        <p class="t-description">Начертание CU Serif в существующей размерной шкале.</p>
+        <div
+            class="t-typeface-samples"
+            [style.font-family]="typeface.family"
+            [style.font-stretch]="typeface.stretch"
+            [style.font-style]="typeface.style"
+            [style.font-weight]="typeface.weight"
+        >
+            <h3 class="t-typeface-label">Заголовки</h3>
+            @for (font of groups.Headings; track font) {
+                <div class="t-typeface-row">
+                    <code>{{ font }}</code>
+                    <p
+                        class="t-typeface-heading"
+                        [style.--t-typeface-font]="'var(' + font + ')'"
+                    >
+                        Образование начинается с&nbsp;любопытства
+                    </p>
+                </div>
+            }
+            <h3 class="t-typeface-label">Наборный текст</h3>
+            @for (font of groups.Body; track font) {
+                <div class="t-typeface-row">
+                    <code>{{ font }}</code>
+                    <p
+                        class="t-typeface-body"
+                        [style.--t-typeface-font]="'var(' + font + ')'"
+                    >
+                        Учимся новому каждый день. Обмениваемся идеями и находим решения вместе. Образование помогает
+                        задавать вопросы, исследовать мир и создавать новое.
+                    </p>
+                </div>
+            }
+        </div>
+    </section>
+}

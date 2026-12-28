@@ -1,4 +1,5 @@
-import {type Meta, type StoryObj} from '@storybook/angular';
+import {type Meta, moduleMetadata, type StoryObj} from '@storybook/angular';
+import {TuiButton} from '@taiga-ui/core';
 
 import {TuiButtonStory} from './button.component';
 
@@ -90,3 +91,13 @@ export const WithIcons: Story = {
 export const Hover: Story = {args: {state: 'hover'}};
 export const Active: Story = {args: {state: 'active'}};
 export const Focus: Story = {args: {focus: true}};
+
+export const WithoutMotion: Story = {
+    name: 'Без директивы otusMotion',
+    parameters: {controls: {include: ['label']}},
+    decorators: [moduleMetadata({imports: [TuiButton]})],
+    render: ({label}) => ({
+        props: {label},
+        template: '<button tuiButton type="button">{{ label }}</button>',
+    }),
+};

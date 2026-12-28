@@ -1,0 +1,23 @@
+<label>
+    Are you satisfied with Taiga UI?
+    <tui-rating
+        class="rating"
+        [attr.data-value]="value"
+        [icon]="icon"
+        [max]="3"
+        [(ngModel)]="value"
+    />
+    @if (value) {
+        <button
+            appearance="icon"
+            iconStart="@otus.outline.x-lined"
+            size="s"
+            tuiIconButton
+            type="button"
+            class="button"
+            (click)="value = 0"
+        >
+            Clear
+        </button>
+    }
+</label>

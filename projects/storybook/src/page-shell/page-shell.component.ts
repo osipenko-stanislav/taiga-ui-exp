@@ -1,10 +1,11 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {DOCUMENT} from '@angular/common';
 import {ChangeDetectionStrategy, Component, inject, input, signal} from '@angular/core';
 import {TuiButton} from '@taiga-ui/core';
 
 @Component({
     selector: 'otus-page-shell',
-    imports: [TuiButton],
+    imports: [OtusMotionDirective, TuiButton],
     templateUrl: './page-shell.component.html',
     styleUrl: './page-shell.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

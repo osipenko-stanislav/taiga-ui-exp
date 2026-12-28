@@ -1,0 +1,151 @@
+<tui-textfield
+    [iconEnd]="icons.iconEnd"
+    [iconStart]="icons.iconStart"
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+>
+    @if (textfieldDoc.size !== 's') {
+        <label tuiLabel>Enter a number</label>
+    }
+
+    <input
+        tuiInputNumber
+        [formControl]="control"
+        [max]="max"
+        [min]="min"
+        [placeholder]="textfieldDoc.size === 's' ? 'Enter a number' : ''"
+        [postfix]="postfix"
+        [prefix]="prefix"
+        [quantum]="quantum"
+        [readonly]="controlDoc.readonly"
+        [step]="step"
+        [tuiDisabled]="controlDoc.disabled"
+        [tuiNumberFormat]="{
+            thousandSeparator: numberFormatDoc.thousandSeparator(),
+            thousandSeparatorPattern: numberFormatDoc.thousandSeparatorPattern(),
+            decimalSeparator: numberFormatDoc.decimalSeparator(),
+            precision: numberFormatDoc.precision(),
+            decimalMode: numberFormatDoc.decimalMode(),
+            rounding: numberFormatDoc.rounding(),
+            negativePattern: numberFormatDoc.negativePattern(),
+        }"
+    />
+</tui-textfield>
+<div context="true">
+    <div
+        context="true"
+        name="[min]"
+        tuiDocAPIItem
+        type="number | bigint | null"
+        [items]="minVariants"
+        [(value)]="min"
+    >
+        the
+        <strong>lowest</strong>
+        value in the range of permitted values
+    </div>
+
+    <div
+        context="true"
+        name="[max]"
+        tuiDocAPIItem
+        type="number | bigint | null"
+        [items]="maxVariants"
+        [(value)]="max"
+    >
+        the
+        <strong>greatest</strong>
+        value in the range of permitted values
+    </div>
+
+    <div
+        context="true"
+        name="[step]"
+        tuiDocAPIItem
+        type="number | bigint"
+        [tuiNumberFormat]="{precision: 3}"
+        [(value)]="step"
+    >
+        step to increase/decrease value with keyboard and buttons on the side
+    </div>
+
+    <div
+        context="true"
+        name="[prefix]"
+        tuiDocAPIItem
+        type="string"
+        [(value)]="prefix"
+    >
+        uneditable text
+        <strong>before</strong>
+        number
+    </div>
+
+    <div
+        context="true"
+        name="[postfix]"
+        tuiDocAPIItem
+        type="string"
+        [(value)]="postfix"
+    >
+        uneditable text
+        <strong>after</strong>
+        number
+    </div>
+
+    <div
+        context="true"
+        name="[quantum]"
+        tuiDocAPIItem
+        type="number | bigint"
+        [(value)]="quantum"
+    >
+        minimum indivisible value
+
+        <p>
+            Use
+            <code>0</code>
+            (default value) to disable this feature and allow any value (that satisfies
+            <code>min</code>
+            /
+            <code>max</code>
+            /
+            <code>precision</code>
+            constraints)
+        </p>
+    </div>
+</div>
+
+<div
+    #numberFormatDoc
+    context="true"
+    tuiDocNumberFormat
+></div>
+
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+></div>
+
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+
+<div
+    #icons
+    context="true"
+    tuiDocIcons
+></div>
+
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

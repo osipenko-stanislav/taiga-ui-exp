@@ -1,3 +1,4 @@
+import {OtusMotionDirective} from '@otus-ui/core';
 import {ChangeDetectionStrategy, Component, computed, input} from '@angular/core';
 import {TuiButton} from '@taiga-ui/core';
 import {TuiAvatar} from '@taiga-ui/kit';
@@ -7,7 +8,7 @@ import {type TuiOtusNavigationMenu, type TuiOtusNavigationSize} from './navigati
 
 @Component({
     selector: 'otus-mobile-navigation',
-    imports: [TuiAvatar, TuiButton, TuiFloatingContainer],
+    imports: [TuiAvatar, OtusMotionDirective, TuiButton, TuiFloatingContainer],
     templateUrl: './mobile-navigation.component.html',
     styleUrl: './mobile-navigation.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,

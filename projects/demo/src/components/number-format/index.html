@@ -1,160 +1,162 @@
-<tr>
-    <td colspan="3">
-        <span tuiTitle>
-            <a
-                target="_blank"
-                tuiLink
-                [routerLink]="routes.NumberFormat"
-            >
-                <strong>TuiNumberFormat</strong>
-            </a>
-            <div tuiSubtitle>
-                <code>[tuiNumberFormat]="&#123;thousandSeparator, decimalSeparator, ..., rounding&#125;"</code>
-            </div>
-        </span>
-    </td>
-</tr>
-
-@if (!hiddenOptions().includes('thousandSeparator')) {
-    <tr
-        name="[thousandSeparator]"
-        tuiDocAPIItem
-        type="string"
-        [(value)]="thousandSeparator"
-    >
-        symbol for separating thousands
+@if (!context()) {
+    <tr>
+        <td colspan="3">
+            <span tuiTitle>
+                <a
+                    target="_blank"
+                    tuiLink
+                    [routerLink]="routes.NumberFormat"
+                >
+                    <strong>TuiNumberFormat</strong>
+                </a>
+                <div tuiSubtitle>
+                    <code>[tuiNumberFormat]="&#123;thousandSeparator, decimalSeparator, ..., rounding&#125;"</code>
+                </div>
+            </span>
+        </td>
     </tr>
-}
 
-@if (!hiddenOptions().includes('thousandSeparatorPattern')) {
-    <tr
-        name="[thousandSeparatorPattern]"
-        tuiDocAPIItem
-        type="(digits: string) => readonly string[]"
-        [items]="thousandSeparatorPatternVariants"
-        [(value)]="thousandSeparatorPattern"
-    >
-        splits digits of the integer part into groups which are separated by
-        <code>[thousandSeparator]</code>
-        (groups of three digits by default)
-    </tr>
-}
+    @if (!hiddenOptions().includes('thousandSeparator')) {
+        <tr
+            name="[thousandSeparator]"
+            tuiDocAPIItem
+            type="string"
+            [(value)]="thousandSeparator"
+        >
+            symbol for separating thousands
+        </tr>
+    }
 
-@if (!hiddenOptions().includes('decimalSeparator')) {
-    <tr
-        name="[decimalSeparator]"
-        tuiDocAPIItem
-        type="string"
-        [(value)]="decimalSeparator"
-    >
-        symbol for separating fractions
-    </tr>
-}
+    @if (!hiddenOptions().includes('thousandSeparatorPattern')) {
+        <tr
+            name="[thousandSeparatorPattern]"
+            tuiDocAPIItem
+            type="(digits: string) => readonly string[]"
+            [items]="thousandSeparatorPatternVariants"
+            [(value)]="thousandSeparatorPattern"
+        >
+            splits digits of the integer part into groups which are separated by
+            <code>[thousandSeparator]</code>
+            (groups of three digits by default)
+        </tr>
+    }
 
-@if (!hiddenOptions().includes('precision')) {
-    <tr
-        name="[precision]"
-        tuiDocAPIItem
-        type="number"
-        [(value)]="precision"
-    >
-        a number of digits after
-        <code>[decimalSeparator]</code>
-        (
-        <code>Infinity</code>
-        for an untouched decimal part)
-    </tr>
-}
+    @if (!hiddenOptions().includes('decimalSeparator')) {
+        <tr
+            name="[decimalSeparator]"
+            tuiDocAPIItem
+            type="string"
+            [(value)]="decimalSeparator"
+        >
+            symbol for separating fractions
+        </tr>
+    }
 
-@if (!hiddenOptions().includes('decimalMode')) {
-    <tr
-        name="[decimalMode]"
-        tuiDocAPIItem
-        type="TuiDecimalMode"
-        [items]="decimalVariants"
-        [(value)]="decimalMode"
-    >
-        <dl>
-            <dt>
-                <code>always</code>
-            </dt>
-            <dd>
-                number of digits after
-                <code>[decimalSeparator]</code>
-                is
-                <b>always</b>
-                equal to the precision.
-            </dd>
-            <dt>
-                <code>pad</code>
-            </dt>
-            <dd>pads trailing zeroes up to precision, if the number is fractional</dd>
-            <dt>
-                <code>not-zero</code>
-            </dt>
-            <dd>drops trailing zeroes</dd>
-        </dl>
-    </tr>
-}
+    @if (!hiddenOptions().includes('precision')) {
+        <tr
+            name="[precision]"
+            tuiDocAPIItem
+            type="number"
+            [(value)]="precision"
+        >
+            a number of digits after
+            <code>[decimalSeparator]</code>
+            (
+            <code>Infinity</code>
+            for an untouched decimal part)
+        </tr>
+    }
 
-@if (!hiddenOptions().includes('rounding')) {
-    <tr
-        name="[rounding]"
-        tuiDocAPIItem
-        type="TuiRounding"
-        [items]="roundingVariants"
-        [(value)]="rounding"
-    >
-        <dl>
-            <dt>
-                <code>round</code>
-            </dt>
-            <dd>
-                rounds to the
-                <strong>nearest</strong>
-                number with the specified
-                <code>[precision]</code>
-            </dd>
-            <dt>
-                <code>floor</code>
-            </dt>
-            <dd>
-                rounds down (the
-                <strong>largest</strong>
-                number with the specified
-                <code>[precision]</code>
-                less than or equal to a given number)
-            </dd>
-            <dt>
-                <code>ceil</code>
-            </dt>
-            <dd>
-                rounds up (the
-                <strong>smallest</strong>
-                number with the specified
-                <code>[precision]</code>
-                greater than or equal to a given number)
-            </dd>
-            <dt>
-                <code>truncate</code>
-            </dt>
-            <dd>
-                returns the number with the specified
-                <code>[precision]</code>
-                by just removing extra fractional digits
-            </dd>
-        </dl>
-    </tr>
-}
+    @if (!hiddenOptions().includes('decimalMode')) {
+        <tr
+            name="[decimalMode]"
+            tuiDocAPIItem
+            type="TuiDecimalMode"
+            [items]="decimalVariants"
+            [(value)]="decimalMode"
+        >
+            <dl>
+                <dt>
+                    <code>always</code>
+                </dt>
+                <dd>
+                    number of digits after
+                    <code>[decimalSeparator]</code>
+                    is
+                    <b>always</b>
+                    equal to the precision.
+                </dd>
+                <dt>
+                    <code>pad</code>
+                </dt>
+                <dd>pads trailing zeroes up to precision, if the number is fractional</dd>
+                <dt>
+                    <code>not-zero</code>
+                </dt>
+                <dd>drops trailing zeroes</dd>
+            </dl>
+        </tr>
+    }
 
-@if (!hiddenOptions().includes('negativePattern')) {
-    <tr
-        name="[negativePattern]"
-        tuiDocAPIItem
-        type="'minusFirst' | 'prefixFirst'"
-        [items]="['minusFirst', 'prefixFirst']"
-        [(value)]="negativePattern"
-    >
-        order of prefix and minus sign
-    </tr>
+    @if (!hiddenOptions().includes('rounding')) {
+        <tr
+            name="[rounding]"
+            tuiDocAPIItem
+            type="TuiRounding"
+            [items]="roundingVariants"
+            [(value)]="rounding"
+        >
+            <dl>
+                <dt>
+                    <code>round</code>
+                </dt>
+                <dd>
+                    rounds to the
+                    <strong>nearest</strong>
+                    number with the specified
+                    <code>[precision]</code>
+                </dd>
+                <dt>
+                    <code>floor</code>
+                </dt>
+                <dd>
+                    rounds down (the
+                    <strong>largest</strong>
+                    number with the specified
+                    <code>[precision]</code>
+                    less than or equal to a given number)
+                </dd>
+                <dt>
+                    <code>ceil</code>
+                </dt>
+                <dd>
+                    rounds up (the
+                    <strong>smallest</strong>
+                    number with the specified
+                    <code>[precision]</code>
+                    greater than or equal to a given number)
+                </dd>
+                <dt>
+                    <code>truncate</code>
+                </dt>
+                <dd>
+                    returns the number with the specified
+                    <code>[precision]</code>
+                    by just removing extra fractional digits
+                </dd>
+            </dl>
+        </tr>
+    }
+
+    @if (!hiddenOptions().includes('negativePattern')) {
+        <tr
+            name="[negativePattern]"
+            tuiDocAPIItem
+            type="'minusFirst' | 'prefixFirst'"
+            [items]="['minusFirst', 'prefixFirst']"
+            [(value)]="negativePattern"
+        >
+            order of prefix and minus sign
+        </tr>
+    }
 }

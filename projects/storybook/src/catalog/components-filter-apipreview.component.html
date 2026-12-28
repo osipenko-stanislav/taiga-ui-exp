@@ -1,0 +1,81 @@
+<tui-filter
+    [badgeHandler]="badgeHandler"
+    [disabledItemHandler]="disabledItemHandler"
+    [formControl]="control"
+    [items]="items"
+    [size]="size"
+    (toggledItem)="itemToggle($event)"
+/>
+<div
+    context="true"
+    name="[badgeHandler]"
+    tuiDocAPIItem
+    type="TuiHandler<T>"
+    [items]="badgeHandlerVariants"
+    [(value)]="badgeHandler"
+>
+    function that gets an item and returns a badge value. Uses
+    <code>valueOf</code>
+    to get a number to show by default
+</div>
+<div
+    context="true"
+    name="[content]"
+    tuiDocAPIItem
+    type="PolymorpheusContent"
+>
+    template for custom content in filter
+</div>
+<div
+    context="true"
+    name="[disabledItemHandler]"
+    tuiDocAPIItem
+    type="TuiBooleanHandler"
+    [items]="disabledItemHandlerVariants"
+    [(value)]="disabledItemHandler"
+>
+    a handler that gets an item and returns true if it is disabled.
+    <strong>Must be a pure function</strong>
+</div>
+<div
+    context="true"
+    name="[identityMatcher]"
+    tuiDocAPIItem
+    type="TuiIdentityMatcher"
+>
+    function that matches value and items, e.g. if objects are copied. Uses
+    <code>===</code>
+    by default.
+
+    <strong>Must be a pure function</strong>
+</div>
+<div
+    context="true"
+    name="[items]"
+    tuiDocAPIItem
+    type="T[]"
+    [items]="itemsVariants"
+    [(value)]="items"
+>
+    filter items. Can be an array of strings or an array of objects. If no custom template provided, it uses
+    <code>toString</code>
+    for view
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeS | TuiSizeL"
+    [items]="sizeVariants"
+    [(value)]="size"
+>
+    size of items
+</div>
+<div
+    context="true"
+    name="(toggledItem)"
+    tuiDocAPIItem
+    type="T"
+>
+    toggled event for an item
+</div>

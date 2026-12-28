@@ -1,0 +1,102 @@
+<tui-textfield
+    [iconStart]="icons.iconStart"
+    [invalid]="controlDoc.invalid"
+    [tuiAppearanceFocus]="appearance.focus"
+    [tuiAppearanceState]="appearance.state"
+    [tuiDropdownAlign]="dropdown.align"
+    [tuiDropdownDirection]="dropdown.direction"
+    [tuiDropdownMinHeight]="dropdown.minHeight"
+    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
+    [tuiTextfieldSize]="textfieldDoc.size"
+    [(open)]="dropdown.open"
+>
+    @if (textfieldDoc.size !== 's') {
+        <label tuiLabel>Choose date</label>
+    }
+
+    <input
+        tuiInputDateTime
+        [formControl]="control"
+        [max]="max"
+        [min]="min"
+        [placeholder]="textfieldDoc.size === 's' ? 'Choose date' : ''"
+        [readonly]="controlDoc.readonly"
+        [timeMode]="timeMode"
+        [tuiDisabled]="controlDoc.disabled"
+        [tuiTimeFormat]="{dayPeriod: timeFormatDoc.dayPeriod(), separators: timeFormatDoc.separators()}"
+    />
+
+    <tui-calendar *tuiDropdown />
+</tui-textfield>
+<div
+    context="true"
+    name="[timeMode]"
+    tuiDocAPIItem
+    type="MaskitoTimeMode"
+    [items]="timeModeVariants"
+    [(value)]="timeMode"
+>
+    time format mode for SS and MS support
+</div>
+
+<div
+    context="true"
+    name="[min]"
+    tuiDocAPIItem
+    type="TuiDay | [TuiDay, TuiTime] | null"
+    [items]="dates"
+    [(value)]="min"
+>
+    min date
+</div>
+<div
+    context="true"
+    name="[max]"
+    tuiDocAPIItem
+    type="TuiDay | [TuiDay, TuiTime] | null"
+    [items]="dates"
+    [(value)]="max"
+>
+    max date
+</div>
+<div
+    #timeFormatDoc
+    context="true"
+    tuiDocTimeFormat
+></div>
+<div
+    #textfieldDoc
+    context="true"
+    tuiDocTextfield
+></div>
+<div
+    #appearance
+    context="true"
+    tuiDocAppearance
+    [hiddenOptions]="['appearance', 'mode']"
+></div>
+<div
+    #icons
+    context="true"
+    tuiDocIcons
+    [hiddenOptions]="['iconEnd']"
+></div>
+<div
+    #dropdown
+    context="true"
+    tuiDocDropdown
+    [hiddenOptions]="[
+        'tuiDropdownEnabled',
+        'limitWidth',
+        'appearance',
+        'maxHeight',
+        'offset',
+        'dropdownSided',
+        'dropdownSidedOffset',
+    ]"
+></div>
+<div
+    #controlDoc
+    context="true"
+    tuiDocControl
+></div>

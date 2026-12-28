@@ -1,0 +1,33 @@
+<button
+    iconStart="@otus.outline.plus-lined"
+    size="s"
+    tuiButton
+    type="button"
+    (click)="addTemplate(someTemplate)"
+>
+    Add
+</button>
+
+<button
+    appearance="secondary"
+    iconStart="@otus.outline.trash-01-lined"
+    size="s"
+    tuiButton
+    type="button"
+    class="tui-space_left-3"
+    (click)="removeTemplate()"
+>
+    Remove
+</button>
+
+<ng-template #someTemplate>
+    <div class="template">
+        <div class="greeting">
+            Hello Taiga UI
+            <tui-icon
+                icon="@otus.outline.heart-lined"
+                class="icon"
+            />
+        </div>
+    </div>
+</ng-template>

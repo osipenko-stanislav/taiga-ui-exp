@@ -1,6 +1,15 @@
 import {defineConfig} from '@playwright/test';
 
 export default defineConfig({
+    webServer: process.env['STORYBOOK_URL']
+        ? undefined
+        : {
+              command: 'npm run storybook -- --ci',
+              cwd: '../..',
+              url: 'http://127.0.0.1:6006/index.json',
+              reuseExistingServer: true,
+              timeout: 180_000,
+          },
     testDir: './tests',
     outputDir: './tests-results',
     reporter: 'list',

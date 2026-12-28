@@ -1,0 +1,70 @@
+Links by default have
+<button
+    iconStart="@otus.outline.edit-01-lined"
+    tuiLink
+    type="button"
+>
+    <span>action</span>
+</button>
+appearance which you can override with
+<button
+    appearance="action-grayscale"
+    tuiLink
+    type="button"
+>
+    action-grayscale
+</button>
+or
+<button
+    appearance="action-destructive"
+    iconEnd="@otus.outline.trash-01-lined"
+    tuiLink
+    type="button"
+    [textContent]="'action-destructive'"
+></button>
+<p>
+    If you use no appearance, links would
+    <button
+        appearance=""
+        iconEnd="@otus.outline.link-external-01-lined"
+        tuiLink
+        type="button"
+    >
+        <span>inherit text color</span>
+    </button>
+    in tandem with an underline decoration to make them visible.
+</p>
+<p tuiTheme="dark">
+    It would also work well together with
+    <a
+        appearance=""
+        iconStart="@otus.outline.brush-01-lined"
+        tuiLink
+    >
+        <span>dark theme</span>
+    </a>
+    and other text colors
+</p>
+
+If you want, you can
+<button
+    iconStart="@otus.outline.heart-lined"
+    tuiLink
+    type="button"
+    [style.text-decoration-line]="'underline'"
+>
+    <span>enable</span>
+</button>
+dashed underline for any appearance using
+<code>text-decoration-line: underline</code>
+or switch
+<button
+    appearance=""
+    tuiLink
+    type="button"
+    [style.text-decoration-style]="'dashed'"
+>
+    inherited
+</button>
+link underline to dashed style by
+<code>text-decoration-style: dashed</code>

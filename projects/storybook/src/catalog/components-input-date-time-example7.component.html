@@ -1,0 +1,10 @@
+<tui-textfield>
+    <label tuiLabel>Custom time format</label>
+    <input
+        timeMode="HH:MM"
+        tuiInputDateTime
+        [tuiTimeFormat]="{dayPeriod: ['AM', 'PM'], separators: ['h']}"
+        [(ngModel)]="value"
+    />
+    <tui-calendar *tuiDropdown />
+</tui-textfield>

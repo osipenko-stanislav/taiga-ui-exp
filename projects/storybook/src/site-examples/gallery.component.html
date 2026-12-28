@@ -1,0 +1,38 @@
+<section
+    class="t-gallery"
+    [attr.aria-label]="label()"
+>
+    @if (items().length) {
+        @let item = items()[index() % items().length];
+        <div class="t-viewport">
+            @if (item.type === 'video') {
+                <video
+                    controls
+                    muted
+                    [autoplay]="autoplay()"
+                    [poster]="item.poster"
+                    [src]="item.src"
+                ></video>
+            } @else {
+                <img
+                    [alt]="item.alt || item.title"
+                    [src]="item.src"
+                />
+            }
+        </div>
+        <p>{{ item.title }}</p>
+        <nav aria-label="Слайды">
+            @for (slide of items(); track $index) {
+                <button
+                    type="button"
+                    [class.t-active]="$index === index()"
+                    (click)="index.set($index)"
+                >
+                    {{ slide.title }}
+                </button>
+            }
+        </nav>
+    } @else {
+        <p>Материалы не добавлены</p>
+    }
+</section>

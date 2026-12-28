@@ -1,0 +1,54 @@
+<tui-textfield iconEnd="@otus.outline.expand-01-lined">
+    <label tuiLabel>Container</label>
+    <input
+        postfix="px"
+        tuiInputSlider
+        [max]="48"
+        [min]="16"
+        [(ngModel)]="container"
+    />
+    <input
+        tuiSlider
+        type="range"
+    />
+</tui-textfield>
+
+<tui-textfield iconEnd="@otus.outline.image-up-lined">
+    <label tuiLabel>Icon</label>
+    <input
+        postfix="px"
+        tuiInputSlider
+        [max]="48"
+        [min]="16"
+        [(ngModel)]="icon"
+    />
+    <input
+        tuiSlider
+        type="range"
+    />
+</tui-textfield>
+
+<tui-textfield iconEnd="@otus.outline.line-chart-up-01-lined">
+    <label tuiLabel>Stroke</label>
+    <input
+        postfix="px"
+        tuiInputSlider
+        [max]="3"
+        [min]="1"
+        [tuiNumberFormat]="{precision: 1}"
+        [(ngModel)]="thickness"
+    />
+    <input
+        tuiSlider
+        type="range"
+        [step]="0.1"
+    />
+</tui-textfield>
+
+<tui-icon
+    icon="@otus.outline.user-01-lined"
+    [style.--tui-stroke-width.px]="thickness"
+    [style.block-size.px]="container"
+    [style.font-size.px]="icon"
+    [style.inline-size.px]="container"
+/>

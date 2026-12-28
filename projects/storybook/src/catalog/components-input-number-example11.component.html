@@ -1,0 +1,10 @@
+<tui-textfield>
+    <label tuiLabel>Amount in yen</label>
+
+    <input
+        prefix="¥"
+        tuiInputNumber
+        [tuiNumberFormat]="numberFormat"
+        [(ngModel)]="value"
+    />
+</tui-textfield>

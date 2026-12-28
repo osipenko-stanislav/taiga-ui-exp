@@ -1,0 +1,47 @@
+<h2>{{ effect() === 'press' ? 'Press' : effect() === 'text' ? 'Text Roll' : 'Text Reveal' }}</h2>
+<p class="t-intro">Наведите указатель или перейдите к кнопке клавишей Tab.</p>
+<div class="t-stage">
+    <button
+        appearance="primary"
+        tuiChip
+        type="button"
+        class="t-sample"
+        [otusMotion]="level()"
+        [otusMotionEffect]="effect()"
+        [style.--otus-button-bg]="effect() === 'press' ? timing() : null"
+        [style.--otus-motion-press-inset]="effect() === 'press' && amount() !== undefined ? amount() + 'px' : null"
+        [style.--otus-motion-roll-distance]="
+            effect() !== 'press' && rollDistance() !== undefined ? rollDistance() + '%' : null
+        "
+        [style.--otus-motion-stagger-limit]="effect() !== 'press' && limit() !== undefined ? limit() + 'ms' : null"
+        [style.--otus-motion-stagger-step]="effect() !== 'press' && amount() !== undefined ? amount() + 'ms' : null"
+        [style.--otus-text-roll]="effect() !== 'press' ? timing() : null"
+    >
+        Продолжить
+    </button>
+</div>
+@if (showCode()) {
+    @if (effect() !== 'press') {
+        <p>В Expressive графемы сменяются последовательно. В Minimal и Medium подпись остаётся неподвижной.</p>
+    }
+    <section class="t-source">
+        <header>
+            <strong>Пример подключения</strong>
+            <button
+                appearance="flat"
+                iconStart="@otus.outline.copy-01-lined"
+                otusMotion="none"
+                size="s"
+                tuiButton
+                type="button"
+                class="t-copy"
+                (click)="copy()"
+            >
+                Скопировать пример
+            </button>
+        </header>
+        <pre><code>{{ code() }}</code></pre>
+    </section>
+    <p class="t-access">При none и системном ограничении движения подпись остаётся на месте.</p>
+    <span role="status">{{ feedback() }}</span>
+}

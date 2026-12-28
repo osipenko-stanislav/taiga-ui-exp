@@ -1,0 +1,46 @@
+// Generated from demo/src/pages/components/axes/examples/2/index.ts. Edit the demo source instead.
+import {Component} from '@angular/core';
+import {changeDetection} from '../example/compat';
+import {encapsulation} from '../example/compat';
+import {
+    TUI_ALWAYS_DASHED,
+    TUI_ALWAYS_NONE,
+    TuiAxes,
+    TuiBarChart,
+    TuiChartHint,
+} from '@taiga-ui/addon-charts';
+import {TuiAmountPipe} from '@taiga-ui/addon-commerce';
+import {tuiCeil} from '@taiga-ui/cdk';
+@Component({
+    imports: [TuiAmountPipe, TuiAxes, TuiBarChart, TuiChartHint],
+    templateUrl: './components-axes-example2.component.html',
+    encapsulation,
+    changeDetection,
+})
+export default class Example {
+    private readonly setNames = ['cdk', 'core', 'kit', 'charts'];
+    protected readonly value: ReadonlyArray<[number, number, number, number]> = [
+        [10, 20, 3, 7],
+        [15, 18, 24, 1],
+        [34, 23, 12, 9],
+        [30, 14, 18, 14],
+    ];
+    protected readonly maxValue = 40;
+    protected readonly axisYSecondaryLabels = [
+        '',
+        `${getMax(this.value) / 2} k`,
+        `${getMax(this.value)} k`,
+    ];
+    protected readonly axisXLabels = ['Q1', 'Q2', 'Q3', 'Q4'];
+    protected readonly horizontalLinesHandler = TUI_ALWAYS_DASHED;
+    protected readonly verticalLinesHandler = TUI_ALWAYS_NONE;
+    protected getSetName(index: number): string {
+        return this.setNames[index] ?? '';
+    }
+}
+function getMax(value: ReadonlyArray<[number, number, number, number]>): number {
+    return tuiCeil(
+        value.reduce((max, value) => Math.max(...value, max), 0),
+        -1,
+    );
+}

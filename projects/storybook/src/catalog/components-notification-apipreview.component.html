@@ -1,0 +1,102 @@
+<div
+    tuiNotification
+    [appearance]="appearance.appearance"
+    [icon]="icon"
+    [size]="size"
+>
+    <div tuiTitle>
+        Title
+        <div tuiSubtitle>I'm a subtitle secondary text</div>
+        <footer>
+            <button
+                tuiButton
+                type="button"
+                (click)="notifications.open('I am content', this).subscribe()"
+            >
+                Show popover
+            </button>
+        </footer>
+    </div>
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="TuiSizeS | TuiSizeL"
+    [items]="sizes"
+    [(value)]="size"
+></div>
+<div
+    context="true"
+    name="[icon]"
+    tuiDocAPIItem
+    type="TuiStringHandler<string> | string"
+    [items]="icons"
+    [(value)]="icon"
+>
+    icon name or a function to match appearance to the icon
+</div>
+<div
+    #appearance
+    context="true"
+    [hiddenOptions]="['mode', 'state', 'focus']"
+    [tuiDocAppearance]="['info', 'warning', 'negative', 'positive', 'neutral']"
+></div>
+<div context="true">
+    <div
+        context="true"
+        name="[label]"
+        tuiDocAPIItem
+        type="string"
+        [(value)]="label"
+    >
+        heading
+    </div>
+    <div
+        context="true"
+        name="[data]"
+        tuiDocAPIItem
+        type="I"
+    >
+        arbitrary input data for the notification
+    </div>
+    <div
+        context="true"
+        name="[autoClose]"
+        tuiDocAPIItem
+        type="TuiNumberHandler<string> | number"
+        [items]="autoCloseVariants"
+        [(value)]="autoClose"
+    >
+        auto close timeout, 0 for no auto close
+    </div>
+    <div
+        context="true"
+        name="[closable]"
+        tuiDocAPIItem
+        type="boolean"
+        [(value)]="closable"
+    >
+        display close button
+    </div>
+    <div
+        context="true"
+        name="[block]"
+        tuiDocAPIItem
+        type="'start' | 'end'"
+        [items]="blockVariants"
+        [(value)]="block"
+    >
+        block position
+    </div>
+    <div
+        context="true"
+        name="[inline]"
+        tuiDocAPIItem
+        type="'start' | 'center' | 'end'"
+        [items]="inlineVariants"
+        [(value)]="inline"
+    >
+        inline position
+    </div>
+</div>

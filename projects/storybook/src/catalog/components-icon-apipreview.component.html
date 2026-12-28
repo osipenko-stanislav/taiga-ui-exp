@@ -1,0 +1,36 @@
+<tui-icon
+    [background]="background"
+    [badge]="badge"
+    [icon]="icon"
+    [style.background]="background ? 'var(--tui-status-info-pale-hover)' : ''"
+/>
+<div
+    context="true"
+    name="[icon]"
+    tuiDocAPIItem
+    type="string"
+    [items]="iconVariants"
+    [(value)]="icon"
+>
+    icon name
+</div>
+<div
+    context="true"
+    name="[background]"
+    tuiDocAPIItem
+    type="string"
+    [items]="backgroundVariants"
+    [(value)]="background"
+>
+    icon used as a mask to produce 2-color icons
+</div>
+<div
+    context="true"
+    name="[badge]"
+    tuiDocAPIItem
+    type="string"
+    [items]="backgroundVariants"
+    [(value)]="badge"
+>
+    second icon used as a smaller badge in bottom right corner
+</div>

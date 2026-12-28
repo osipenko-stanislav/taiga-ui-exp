@@ -1,0 +1,126 @@
+<button
+    size="m"
+    tuiButton
+    type="button"
+    (click)="showDialog(template)"
+>
+    Show
+</button>
+<ng-template
+    #template
+    let-completeWith="completeWith"
+    let-data="data"
+    let-observer
+>
+    <form
+        tuiForm
+        (submit.prevent)="completeWith(input.value)"
+    >
+        <tui-textfield>
+            <label tuiLabel>Your name</label>
+            <input
+                #input
+                tuiAutoFocus
+                tuiInput
+                [value]="data"
+            />
+        </tui-textfield>
+        <footer>
+            <button
+                appearance="secondary"
+                tuiButton
+                type="button"
+                (click)="observer.complete()"
+            >
+                Cancel
+            </button>
+            <button
+                tuiButton
+                type="submit"
+            >
+                Submit
+            </button>
+        </footer>
+    </form>
+</ng-template>
+<div
+    context="true"
+    name="[appearance]"
+    tuiDocAPIItem
+    type="string"
+    [items]="appearances"
+    [(value)]="appearance"
+>
+    appearance of the dialog
+</div>
+<div
+    context="true"
+    name="[closable]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="closable"
+>
+    show a cross to close dialog.
+    <p>
+        Pass
+        <code [textContent]="'Observable<boolean>'"></code>
+        if you want prevent closing, for example, with a confirmation prompt. Be careful, passing
+        <code [textContent]="'Observable<boolean>'"></code>
+        will always display cross button even if it emits
+        <code>false</code>
+        value!
+    </p>
+</div>
+<div
+    context="true"
+    name="[dismissible]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="dismissible"
+>
+    dialog can be canceled with Escape key or with a click outside. Pass
+    <code [textContent]="'Observable<boolean>'"></code>
+    if you want prevent closing, for example, with a confirmation prompt.
+</div>
+<div
+    context="true"
+    name="[data]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="data"
+>
+    input data for dialog, arbitrary type
+    <code [textContent]="'<I>'"></code>
+</div>
+<div
+    context="true"
+    name="[label]"
+    tuiDocAPIItem
+    type="string"
+    [(value)]="label"
+>
+    heading of dialog
+</div>
+<div
+    context="true"
+    name="[required]"
+    tuiDocAPIItem
+    type="boolean"
+    [(value)]="required"
+>
+    cross click, overlay click or Escape click emits an error into
+    <code>Observable</code>
+    (you can catch it with "catch" operator or onError handler)
+</div>
+<div
+    context="true"
+    name="[size]"
+    tuiDocAPIItem
+    type="null | TuiSizeS | TuiSizeL"
+    [items]="sizes"
+    [(value)]="size"
+>
+    Pass
+    <code>null</code>
+    to make the dialog width fit its content.
+</div>

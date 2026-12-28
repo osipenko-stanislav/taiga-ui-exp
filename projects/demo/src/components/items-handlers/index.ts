@@ -9,12 +9,13 @@ import {
 import {TUI_ITEMS_HANDLERS, type TuiItemsHandlers, TuiTitle} from '@taiga-ui/core';
 
 @Component({
-    selector: 'tbody[tuiDocItemsHandlers]',
+    selector: 'tbody[tuiDocItemsHandlers], div[tuiDocItemsHandlers]',
     imports: [TuiDocAPIItem, TuiTitle],
     templateUrl: './index.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiDocItemsHandlers implements TuiItemsHandlers<unknown> {
+    public readonly context = input(false);
     protected readonly options = inject(TUI_ITEMS_HANDLERS);
 
     protected readonly stringifyVariants: Array<TuiStringHandler<any>> = [
