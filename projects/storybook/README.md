@@ -2,9 +2,9 @@
 
 Published: <https://osipenko-stanislav.github.io/taiga-ui-exp/>.
 
-После push в `main` или `otus-extension` процесс `storybook-pages.yml` обновляет один сайт GitHub Pages. На сайте
-доступна последняя успешно опубликованная сборка. Для локальной сборки с тем же путём выполните
-`STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
+После push в `main` или `otus-extension` процесс `storybook-pages.yml` обновляет один сайт GitHub Pages. Для pull
+request в эти ветки выполняются только проверки. На сайте доступна последняя успешно опубликованная сборка. Для
+локальной сборки с тем же путём выполните `STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
 
 Запустите `npx nx run storybook:storybook` из корня проекта. Начните с раздела «Начало работы». В Directives → Motion
 можно проверить глобальные и локальные настройки. Для разработки см. [проверки Motion](MOTION.md).
@@ -30,7 +30,7 @@ tokens are defined. Font families and the Heading, Body and UI roles also have O
 `--tui-typography-body-m` resolves through `--otus-typography-body-m`. Set overrides at the theme boundary.
 
 Storybook использует официальные npm-пакеты Taiga UI, стили и публичный API собранного пакета OTUS. Шрифты поставляет
-OTUS, иконки — пакет `@taiga-ui/icons`.
+OTUS, иконки — пакет `@taiga-ui/icons` и локальные наборы OTUS из задачи `icons:prepare-icons`.
 
 Run from the repository root with Node and npm matching `package.json`:
 

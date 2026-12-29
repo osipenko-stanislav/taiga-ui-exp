@@ -118,6 +118,9 @@
         }
     },
     "jest": {
+        "moduleNameMapper": {
+            "^@taiga-ui/icons$": "<rootDir>/projects/icons/index.ts"
+        },
         "preset": "@taiga-ui/jest-config",
         "workerIdleMemoryLimit": "256MB"
     },

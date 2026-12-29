@@ -35,6 +35,12 @@
             "outputs": ["{options.outputDir}"]
         },
         "generate-catalog": {
+            "dependsOn": [
+                {
+                    "projects": ["icons"],
+                    "target": "prepare-icons"
+                }
+            ],
             "executor": "nx:run-commands",
             "options": {
                 "command": "node projects/storybook/scripts/generate-catalog.mjs"
