@@ -16,7 +16,7 @@
         "test": {
             "executor": "@nx/jest:jest",
             "options": {
-                "jestConfig": "projects/otus-ui/jest.config.ts",
+                "jestConfig": "package.json",
                 "testMatch": ["<rootDir>/projects/otus-ui/**/*.spec.ts"]
             }
         }

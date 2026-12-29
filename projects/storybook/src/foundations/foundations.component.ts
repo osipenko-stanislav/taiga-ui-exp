@@ -12,7 +12,12 @@ import {
 import {TUI_DARK_MODE, TuiButton, TuiIcon} from '@taiga-ui/core';
 import {OTUS_ICON_SETS} from '@otus-ui/core';
 
-import {CATALOG, ICON_NAMES, INJECTION_TOKENS, STYLE_TOKENS} from '../catalog/catalog';
+import {
+    CATALOG,
+    ICON_NAMES,
+    INJECTION_TOKENS,
+    STYLE_TOKENS,
+} from '../catalog/manifest';
 
 export type TuiFoundationSection =
     | 'colors'

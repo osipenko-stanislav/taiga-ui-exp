@@ -17,7 +17,7 @@ import {
     type ColorOverride,
     type ColorSchool,
 } from '../../../styles/scripts/otus-color-overrides.mjs';
-import {OTUS_COLOR_MAPPING} from '../catalog/catalog';
+import {OTUS_COLOR_MAPPING} from '../catalog/manifest';
 import {TuiStorybookRoot} from '../root/root.component';
 import {TuiColorMappingEditor} from './color-mapping-editor.service';
 

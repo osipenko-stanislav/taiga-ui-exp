@@ -74,9 +74,9 @@ without an API Preview receive a Playground based on the first standalone exampl
 into one story row when separate stories make the page easier to scan.
 
 All component descriptions belong to `projects/storybook/src/docs/page-metadata.ts` when they need product-specific
-wording. The catalog fallback in `scripts/catalog-metadata.mjs` must still provide a useful description for every
-generated component. Descriptions explain the component's purpose and the scenarios covered by the page. Avoid empty,
-placeholder or implementation-only descriptions.
+wording. The tracked catalog in `src/catalog/` must still provide a useful description for every generated component.
+Descriptions explain the component's purpose and the scenarios covered by the page. Avoid empty, placeholder or
+implementation-only descriptions.
 
 Interactive component properties belong in Storybook Controls. Do not add settings panels, theme switches or API
 property editors inside a component's canvas. API tables in generated previews are read-only documentation. Use the
@@ -84,8 +84,9 @@ shared `TuiExampleHost` path when a generated component needs Storybook args ass
 
 Every example renders its actual story source in the code block. The source block follows the Carbon pattern: preview,
 formatted dark code block, then actions below the code. Copy and visibility controls stay below the code and never sit
-in a side column. Change the generator or `OtusDocsPage`, then regenerate the catalog. Never edit `src/generated` files
-directly.
+in a side column. Change the generator or `OtusDocsPage`, then regenerate the catalog. The generator creates missing
+local examples and previews from `projects/demo`, refreshes stale stories and keeps the tracked catalog in `src/catalog`
+in sync.
 
 Нумерованные примеры загружают локальные standalone-компоненты по мере открытия.
 
@@ -99,7 +100,8 @@ has a fixed base URL pointing to the hosting root so lazy imports keep working a
 Demo images and SVGs are served locally. Medeo and the repository's customized palette and textfield styles apply
 throughout the previews.
 
-Перед запуском и сборкой задача `storybook:generate-catalog` проверяет состав `src/catalog` и импорты примеров. Тема,
+Перед запуском и сборкой задача `storybook:generate-catalog` собирает недостающие локальные примеры и preview-компоненты
+из `projects/demo`, обновляет страницы с неполным набором историй и синхронизирует `CATALOG` в `src/catalog`. Тема,
 шрифты и маппинг подключаются из собранного пакета OTUS. Стили компонентов Taiga компилируются в области
 `data-tui-version`. Флаги поставляет `@taiga-ui/design-tokens`.
 

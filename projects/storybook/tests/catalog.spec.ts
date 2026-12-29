@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-import {CATALOG} from '../src/catalog/catalog';
+import {CATALOG} from '../src/catalog/manifest';
 
 test('component and experimental groups expose Docs and Playground', async ({
     request,

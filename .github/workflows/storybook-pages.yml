@@ -39,10 +39,38 @@ jobs:
           npx jest --config package.json --runInBand --coverage=false --runTestsByPath
           projects/core/tokens/test/otus-defaults.spec.ts
           projects/core/components/button/test/button-motion.directive.spec.ts projects/icons/test/otus-icons.spec.ts
+          projects/otus-ui/src/motion.spec.ts projects/otus-ui/src/mapping.spec.ts projects/otus-ui/src/button-motion.spec.ts
+          projects/otus-ui/src/motion.directive.spec.ts projects/otus-ui/src/icons.spec.ts
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: github.event_name != 'pull_request'
         with:
           path: dist/storybook
+
+  playwright:
+    if: github.repository == 'osipenko-stanislav/taiga-ui-exp'
+    runs-on: ubuntu-latest
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+      NX_DAEMON: 'false'
+      NX_ISOLATE_PLUGINS: 'false'
+      NX_NO_CLOUD: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build:storybook
+      - run: npx playwright install-deps chrome
+      - name: Run Playwright specs against the static build
+        run: |
+          python3 -m http.server 6008 --directory dist/storybook > /tmp/storybook-http.log 2>&1 &
+          server=$!
+          trap 'kill $server' EXIT
+          sleep 2
+          files=$(ls projects/storybook/tests/*.spec.ts | grep -v '/visual-regression.spec.ts$')
+          STORYBOOK_URL=http://127.0.0.1:6008 npx playwright test --config projects/storybook/playwright.config.ts --workers=4 $files
 
   deploy:
     needs: build
