@@ -1,11 +1,10 @@
 <tui-textfield
     #textfield
-    [content]="textfield.focused() ? '' : textfieldDoc.content"
-    [iconEnd]="icons.iconEnd"
-    [iconStart]="icons.iconStart"
-    [invalid]="controlDoc.invalid"
-    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
-    [tuiTextfieldSize]="textfieldDoc.size"
+    [iconEnd]="iconEnd"
+    [iconStart]="iconStart"
+    [invalid]="invalid"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
 >
     <input
         tuiInputSlider
@@ -16,17 +15,7 @@
         [postfix]="postfix"
         [prefix]="prefix"
         [quantum]="quantum"
-        [readonly]="controlDoc.readonly"
-        [tuiDisabled]="controlDoc.disabled"
-        [tuiNumberFormat]="{
-            thousandSeparator: numberFormatDoc.thousandSeparator(),
-            thousandSeparatorPattern: numberFormatDoc.thousandSeparatorPattern(),
-            decimalSeparator: numberFormatDoc.decimalSeparator(),
-            precision: numberFormatDoc.precision(),
-            decimalMode: numberFormatDoc.decimalMode(),
-            rounding: numberFormatDoc.rounding(),
-            negativePattern: numberFormatDoc.negativePattern(),
-        }"
+        [readonly]="readonly"
     />
     <input
         tuiSlider
@@ -37,160 +26,3 @@
         [style.--tui-thumb-size.px]="thumbSize"
     />
 </tui-textfield>
-<div context="true">
-    <div
-        context="true"
-        name="[min]"
-        tuiDocAPIItem
-        type="number"
-        [(value)]="min"
-    >
-        the
-        <strong>lowest</strong>
-        value in the range of permitted values
-    </div>
-
-    <div
-        context="true"
-        name="[max]"
-        tuiDocAPIItem
-        type="number"
-        [(value)]="max"
-    >
-        the
-        <strong>greatest</strong>
-        value in the range of permitted values
-    </div>
-
-    <div
-        context="true"
-        name="[prefix]"
-        tuiDocAPIItem
-        type="string"
-        [(value)]="prefix"
-    >
-        uneditable text
-        <strong>before</strong>
-        number
-    </div>
-
-    <div
-        context="true"
-        name="[postfix]"
-        tuiDocAPIItem
-        type="string"
-        [(value)]="postfix"
-    >
-        uneditable text
-        <strong>after</strong>
-        number
-    </div>
-
-    <div
-        context="true"
-        name="[quantum]"
-        tuiDocAPIItem
-        type="number"
-        [(value)]="quantum"
-    >
-        minimum indivisible value
-
-        <p>
-            Use
-            <code>0</code>
-            (default value) to disable this feature and allow any value (that satisfies
-            <code>min</code>
-            /
-            <code>max</code>
-            /
-            <code>precision</code>
-            constraints)
-        </p>
-    </div>
-</div>
-
-<div context="true">
-    <div
-        context="true"
-        name="[step]"
-        tuiDocAPIItem
-        type="number"
-        [(value)]="step"
-    >
-        granularity of each discrete slider step and value of increase/decrease on keyboard arrows
-
-        <p>
-            For non-linear slider (
-            <code>[keySteps]</code>
-            property is enabled)
-            <code>[step]</code>
-            means percentage of total track length.
-        </p>
-    </div>
-
-    <div
-        context="true"
-        name="[segments]"
-        tuiDocAPIItem
-        type="number[] | number"
-        [items]="segmentsVariants"
-        [(value)]="segments"
-    >
-        a number of visual segments or an array, in which every number - is ratio of slider's track length in range (0;
-        1) where to put tick
-        <p>
-            (use
-            <code>1</code>
-            for no ticks)
-        </p>
-    </div>
-
-    <div
-        context="true"
-        name="[keySteps]"
-        tuiDocAPIItem
-        type="TuiKeySteps | null"
-        [items]="keyStepsVariants()"
-        [(value)]="keySteps"
-    >
-        anchor points of non-uniform format between value and position
-    </div>
-</div>
-
-<div
-    #numberFormatDoc
-    context="true"
-    tuiDocNumberFormat
-></div>
-
-<div
-    #textfieldDoc
-    context="true"
-    tuiDocTextfield
-    [contentVariants]="textfieldContentVariants()"
-    [hiddenOptions]="['cleaner', 'rows']"
-></div>
-
-<div
-    #icons
-    context="true"
-    tuiDocIcons
-></div>
-
-<div
-    #controlDoc
-    context="true"
-    tuiDocControl
-></div>
-
-<div context="true">
-    <div
-        context="true"
-        name="[style.--tui-thumb-size.px]"
-        tuiDocAPIItem
-        type="number"
-        [(value)]="thumbSize"
-    >
-        size of thumb
-    </div>
-</div>

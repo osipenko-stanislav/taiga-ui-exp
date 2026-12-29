@@ -18,11 +18,45 @@ bootstrapApplication(AppComponent, {
 Для общей конфигурации OTUS можно передать Motion через `provideOtusUi({motion: 'medium'})`. Если одновременно задан
 `provideOtusMotion`, его `level` имеет приоритет.
 
-Подключите `styles/otus-ui.less` из пакета в сборке приложения. Он включает семантические переменные OTUS, Motion и
-локальные файлы Medeo и CU Serif.
+## Оформление
 
-Для школьных тем подключите также `styles/themes.less`. Задайте на контейнере `data-brand` и `tuiTheme`, например
-`data-brand="otus-tech" tuiTheme="light"`.
+Подключите один раз в глобальном Less приложения.
+
+```less
+@import '@otus-ui/core/styles/otus-ui.less';
+```
+
+Задайте область OTUS на `tui-root`, чтобы диалоги и выпадающие списки наследовали ту же тему.
+
+```html
+<tui-root
+  data-design-system="otus"
+  data-brand="otus-tech"
+  tuiTheme="light"
+>
+  <button
+    tuiButton
+    type="button"
+    appearance="accent"
+  >
+    Продолжить
+  </button>
+</tui-root>
+```
+
+Для перехода с прежней версии добавьте `data-design-system="otus"` на корневой контейнер. Отдельный импорт
+`styles/themes.less` больше не нужен. Соседние области без маркера сохраняют оформление Taiga. Школу задаёт `data-brand`
+(`otus-university` по умолчанию, `otus-tech`, `otus-design`, `otus-nature`), тему — `tuiTheme` (`light` или `dark`).
+Настройки провайдера сами по себе не устанавливают атрибуты DOM.
+
+Компоненты используют Medeo. Для акцентных заголовков доступно семейство `var(--otus-font-serif)` с начертаниями CU
+Serif Regular, Italic, Bold и Condensed. Задавайте переопределения семантических переменных на границе темы. Например,
+`--otus-radius-m` определяет `--tui-radius-m`. Встроенные `size`, `appearance` и привязки форм остаются у Taiga.
+
+В поле размера S подпись уступает место значению при вводе и фокусе. Свяжите `label[tuiLabel]` и `input[tuiInput]` через
+`for` и `id`, чтобы у поля оставалось доступное имя.
+
+## Motion
 
 Импортируйте `TuiButton` из `@taiga-ui/core` и `OtusMotionDirective` из `@otus-ui/core` в массив `imports` компонента.
 
@@ -60,6 +94,9 @@ Angular подключает Motion к кнопкам `tuiButton` и `tuiIconBut
 Примеры с актуальным кодом и параметрами находятся в Storybook → Основы → Эффекты → Движение → Каталог.
 
 ## Совместимость и миграция
+
+Пружинные эффекты используют `motion-dom`, который устанавливается вместе с `@otus-ui/core`. Дополнительная конфигурация
+приложения для них не требуется.
 
 Пакет рассчитан на Angular 19 и Taiga UI 5. Angular и Taiga UI остаются peer-зависимостями. OTUS Motion не требует
 обязательных wrappers и не меняет штатный API Taiga. Подключайте `OtusMotionDirective` только в тех standalone шаблонах,

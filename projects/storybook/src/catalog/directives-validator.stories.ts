@@ -10,8 +10,34 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Validator — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Директива задаёт валидаторы формы прямо в шаблоне.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда набор валидаторов зависит от значений других полей или меняется динамически.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiValidator',
+                    type: 'ValidatorFn | ValidatorFn[]',
+                    defaultValue: '—',
+                    description: 'Валидатор или массив валидаторов для поля.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/validator',
+            usageUrl: 'https://taiga-ui.dev/directives/validator',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/validator',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/validator/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Appearances — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Страница о том, как компоненты Taiga UI используют оформления для интерактивных состояний.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Изучите её, чтобы понять, какие значения appearance доступны компонентам и как их переопределять.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/appearances',
+            usageUrl: 'https://taiga-ui.dev/customization/appearances',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/customization/appearances',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/appearances/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

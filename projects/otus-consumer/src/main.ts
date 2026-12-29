@@ -5,16 +5,42 @@ import {
     provideExperimentalZonelessChangeDetection,
     signal,
 } from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {bootstrapApplication} from '@angular/platform-browser';
 import {OtusMotionDirective, OtusMotionService, provideOtusMotion} from '@otus-ui/core';
-import {provideTaiga, TuiButton, TuiRoot} from '@taiga-ui/core';
-import {TuiButtonLoading} from '@taiga-ui/kit';
+import {
+    provideTaiga,
+    TuiAppearance,
+    TuiButton,
+    TuiCheckbox,
+    TuiInput,
+    TuiLabel,
+    TuiRoot,
+    TuiTitle,
+} from '@taiga-ui/core';
+import {TuiBadge, TuiButtonLoading, TuiChip, TuiSwitch} from '@taiga-ui/kit';
 
 import {CourseTabs} from './course-tabs';
 
 @Component({
     selector: 'otus-consumer',
-    imports: [TuiRoot, TuiButton, TuiButtonLoading, CourseTabs, OtusMotionDirective],
+    imports: [
+        ReactiveFormsModule,
+        TuiRoot,
+        TuiAppearance,
+        TuiButton,
+        TuiButtonLoading,
+        TuiCheckbox,
+        TuiInput,
+        TuiLabel,
+        TuiTitle,
+        TuiBadge,
+        TuiChip,
+        TuiSwitch,
+        CourseTabs,
+        OtusMotionDirective,
+    ],
     templateUrl: './main.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -26,6 +52,7 @@ class OtusConsumer {
         'otus-tech',
         'otus-design',
         'otus-nature',
+        'otus-business',
     ];
     protected readonly sizes = ['xs', 's', 'm', 'l', 'xl'] as const;
     protected readonly appearances = [
@@ -41,11 +68,21 @@ class OtusConsumer {
         'primary-grayscale',
     ];
     protected readonly school = signal('otus-university');
-    protected readonly dark = signal(false);
+    protected readonly darkControl = new FormControl(false, {nonNullable: true});
+    protected readonly dark = toSignal(this.darkControl.valueChanges, {
+        initialValue: false,
+    });
     protected readonly size = signal<(typeof this.sizes)[number]>('l');
     protected readonly appearance = signal('primary');
-    protected readonly disabled = signal(false);
-    protected readonly loading = signal(false);
+    protected readonly disabledControl = new FormControl(false, {nonNullable: true});
+    protected readonly disabled = toSignal(this.disabledControl.valueChanges, {
+        initialValue: false,
+    });
+    protected readonly loadingControl = new FormControl(false, {nonNullable: true});
+    protected readonly loading = toSignal(this.loadingControl.valueChanges, {
+        initialValue: false,
+    });
+    protected readonly course = signal('Дизайн интерфейсов');
     protected readonly next = signal(false);
 
     protected advance(): void {

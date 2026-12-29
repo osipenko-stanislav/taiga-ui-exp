@@ -1,21 +1,18 @@
-// Generated from demo/src/pages/components/cell/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
-import {tuiDocExampleOptionsProvider} from '@taiga-ui/addon-doc';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiCell, type TuiCellOptions, TuiTitle} from '@taiga-ui/core';
 import {TuiAvatar} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiAvatar, TuiCell, TuiDemo, TuiTitle],
+    imports: [TuiAvatar, TuiCell, TuiTitle],
     templateUrl: './components-cell-apipreview.component.html',
-    changeDetection,
-    providers: [tuiDocExampleOptionsProvider({fullsize: true})],
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected sizes = ['l', 'm', 's'] as const;
-    protected size: TuiCellOptions['size'] = this.sizes[0];
+    @Input() protected size: TuiCellOptions['size'] = this.sizes[0];
     protected heights = ['normal', 'compact', 'spacious'] as const;
-    protected height: TuiCellOptions['height'] = this.heights[0];
+    @Input() protected height: TuiCellOptions['height'] = this.heights[0];
     protected readonly examples = [
         'Basic',
         'Label',

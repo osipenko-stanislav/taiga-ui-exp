@@ -102,6 +102,7 @@ for (const theme of ['light', 'dark']) {
             'otus-tech',
             'otus-design',
             'otus-nature',
+            'otus-business',
         ]) {
             await page.goto(`${preview}&globals=theme:${theme};brand:${brand}`);
             const active = page.locator('tui-tabs[tuiOtusTabs] button').first();

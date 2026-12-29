@@ -112,7 +112,6 @@ export const ApiPreview: Story = {
         linesLimit: {control: 'number', description: 'number'},
         showHint: {control: 'boolean', description: 'boolean'},
         maxWidth: {control: 'number', description: 'number'},
-        overflownChange: {control: false, action: 'overflownChange'},
     },
 
     parameters: {
@@ -123,7 +122,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-line-clamp\n                [content]="content || defaultExampleContent"\n                [lineHeight]="lineHeight"\n                [linesLimit]="linesLimit"\n                [showHint]="showHint"\n                [style.maxWidth.px]="maxWidth"\n                (overflownChange)="overflownChange.emitEvent($event)"\n            />\n            <ng-template #defaultExampleContent>\n                Lorem ipsum\n                <br />\n                Gaudeamus igitur\n                <br />\n                <strong>Carpe diem</strong>\n                <br />\n                Veni, vidi, vici\n            </ng-template>',
+                code: '<tui-line-clamp\n    [content]="content || defaultExampleContent"\n    [lineHeight]="lineHeight"\n    [linesLimit]="linesLimit"\n    [showHint]="showHint"\n    [style.maxWidth.px]="maxWidth"\n    (overflownChange)="overflowing = $event"\n/>\n<ng-template #defaultExampleContent>\n    Lorem ipsum\n    <br />\n    Gaudeamus igitur\n    <br />\n    <strong>Carpe diem</strong>\n    <br />\n    Veni, vidi, vici\n</ng-template>\n@if (overflowing != null) { <output>Текст обрезан: {{ overflowing }}</output> }\n',
                 language: 'html',
             },
         },

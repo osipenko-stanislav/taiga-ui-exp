@@ -1,11 +1,8 @@
-// Generated from demo/src/pages/components/input-month/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {encapsulation} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
 import {
     TUI_FALSE_HANDLER,
     type TuiBooleanHandler,
@@ -19,14 +16,12 @@ const TAIGA_BIRTHDAY = new TuiDay(2020, 8, 20);
 const TAIGA_V3 = new TuiDay(2022, 7, 30);
 const TAIGA_V4 = new TuiDay(2024, 7, 9);
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInputMonth, TuiTitle],
+    imports: [ReactiveFormsModule, TuiInputMonth, TuiTitle],
     templateUrl: './components-input-month-apipreview.component.html',
     encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected readonly routes = DemoRoute;
     protected readonly control = new FormControl(null);
     public readonly examples = [
         'Basic',
@@ -61,4 +56,12 @@ export default class PageComponent {
     protected year = this.yearVariants[0];
     protected disabledItemHandler: TuiBooleanHandler<TuiMonth> =
         this.disabledItemHandlerVariants[0];
+    @Input() invalid = false;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
 }

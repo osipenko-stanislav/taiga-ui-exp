@@ -11,7 +11,49 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'ActiveZone — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива отслеживает область, с которой взаимодействует пользователь.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, чтобы закрывать выпадающие панели, когда фокус уходит за их пределы.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiActiveZone',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description:
+                        'Сообщает, находится ли фокус внутри отслеживаемой области.',
+                },
+                {
+                    name: 'tuiActiveZoneChange',
+                    type: 'boolean',
+                    defaultValue: '—',
+                    description:
+                        'Событие при входе и выходе фокуса из области взаимодействия.',
+                },
+                {
+                    name: 'tuiActiveZoneParent',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description:
+                        'Учитывает активность родительской зоны при вычислении состояния.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/active-zone',
+            usageUrl: 'https://taiga-ui.dev/directives/active-zone',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/active-zone',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/active-zone/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

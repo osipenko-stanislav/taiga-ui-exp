@@ -1,27 +1,15 @@
-// Generated from demo/src/pages/directives/dropdown/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
-import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiActiveZone, TuiObscured} from '@taiga-ui/cdk';
 import {TuiButton, TuiDropdown} from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [
-        TuiActiveZone,
-        OtusMotionDirective,
-        TuiButton,
-        TuiDemo,
-        TuiDropdown,
-        TuiObscured,
-    ],
+    imports: [TuiActiveZone, OtusMotionDirective, TuiButton, TuiDropdown, TuiObscured],
     templateUrl: './directives-dropdown-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected readonly routes = DemoRoute;
     protected readonly examples = [
         'Basic',
         'Interesting',
@@ -29,7 +17,7 @@ export default class PageComponent {
         'Appearance',
         'Mobile',
     ];
-    protected open = false;
+    @Input() protected open = false;
     protected onClick(): void {
         this.open = !this.open;
     }

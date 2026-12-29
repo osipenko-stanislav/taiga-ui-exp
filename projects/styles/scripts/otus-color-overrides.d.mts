@@ -1,5 +1,10 @@
 export type ColorTheme = 'dark' | 'light';
-export type ColorSchool = 'otus-design' | 'otus-nature' | 'otus-tech' | 'otus-university';
+export type ColorSchool =
+    | 'otus-business'
+    | 'otus-design'
+    | 'otus-nature'
+    | 'otus-tech'
+    | 'otus-university';
 
 export interface ColorOverride {
     readonly token: string;

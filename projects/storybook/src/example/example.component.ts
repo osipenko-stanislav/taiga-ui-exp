@@ -1,10 +1,16 @@
-import {ChangeDetectionStrategy, Component, input, type Type} from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    input,
+    type Type,
+} from '@angular/core';
 
-import {TuiExampleHost} from './example-host.directive';
+import {NgComponentOutlet} from '@angular/common';
 
 @Component({
     selector: 'tui-example-story',
-    imports: [TuiExampleHost],
+    imports: [NgComponentOutlet],
     templateUrl: './example.component.html',
     styleUrl: './example.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,4 +41,11 @@ export class TuiExampleStory {
         'variations',
     ]);
     public readonly exampleInputs = input<Record<string, unknown>>({});
+
+    protected readonly bindings = computed(() => {
+        const {pageTitle, pageDescription, figmaUrl, related, sections, ...inputs} =
+            this.exampleInputs();
+
+        return inputs;
+    });
 }

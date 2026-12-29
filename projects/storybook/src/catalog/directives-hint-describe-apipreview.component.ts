@@ -1,15 +1,12 @@
-// Generated from demo/src/pages/directives/hint-describe/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiHint} from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [TuiDemo, TuiHint],
+    imports: [TuiHint],
     templateUrl: './directives-hint-describe-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected id = '';
+    @Input() protected id = '';
 }

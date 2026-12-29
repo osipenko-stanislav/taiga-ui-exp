@@ -120,7 +120,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-legend-item\n                [active]="active"\n                [color]="color"\n                [disabled]="disabled"\n                [size]="size"\n                [text]="text"\n            >\n                <span>{{ 123456 | tuiAmount: \'RUB\' }}</span>\n            </tui-legend-item>\n            <p>\n                <code>tuiAmount</code>\n                pipe is used to format currency and fraction\n            </p>',
+                code: '<tui-legend-item\n    [active]="active"\n    [color]="color"\n    [disabled]="disabled"\n    [size]="size"\n    [text]="text"\n>\n    <span>{{ 123456 | tuiAmount: \'RUB\' }}</span>\n</tui-legend-item>\n<p>\n    <code>tuiAmount</code>\n    pipe is used to format currency and fraction\n</p>\n',
                 language: 'html',
             },
         },

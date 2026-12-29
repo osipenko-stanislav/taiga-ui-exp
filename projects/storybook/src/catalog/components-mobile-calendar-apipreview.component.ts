@@ -1,9 +1,7 @@
-// Generated from demo/src/pages/components/mobile-calendar/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TUI_CALENDAR_DATE_STREAM, TuiMobileCalendar} from '@taiga-ui/addon-mobile';
 import {
     TUI_FALSE_HANDLER,
@@ -17,9 +15,9 @@ import {
 import {type TuiMarkerHandler} from '@taiga-ui/core';
 import {type Observable} from 'rxjs';
 @Component({
-    imports: [TuiDemo, TuiMobileCalendar],
+    imports: [TuiMobileCalendar],
     templateUrl: './components-mobile-calendar-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
         {
             deps: [Page],
@@ -41,8 +39,8 @@ export default class Page {
         new TuiDay(2300, 0, 1),
     ];
     protected max = this.maxVariants[0]!;
-    protected single = true;
-    protected multi = false;
+    @Input() protected single = true;
+    @Input() protected multi = false;
     protected readonly disabledItemHandlerVariants: ReadonlyArray<
         TuiBooleanHandler<TuiDay>
     > = [TUI_FALSE_HANDLER, ({day}) => day % 3 === 0];
@@ -53,7 +51,6 @@ export default class Page {
     protected markerHandler: TuiMarkerHandler | null = null;
     protected control = new FormControl<TuiDay | TuiDayRange | null>(null);
     protected stream = tuiControlValue<TuiDay>(this.control);
-    protected readonly routes = DemoRoute;
     protected readonly examples = [
         'Custom dropdown',
         'Range',

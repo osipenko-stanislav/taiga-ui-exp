@@ -118,7 +118,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-arc-chart\n                class="chart"\n                [max]="max"\n                [maxLabel]="maxLabel"\n                [minLabel]="minLabel"\n                [size]="size"\n                [value]="value"\n                [(activeItemIndex)]="activeItemIndex"\n            />',
+                code: '<tui-arc-chart\n    class="chart"\n    [max]="max"\n    [maxLabel]="maxLabel"\n    [minLabel]="minLabel"\n    [size]="size"\n    [value]="value"\n    [(activeItemIndex)]="activeItemIndex"\n/>\n',
                 language: 'html',
             },
         },

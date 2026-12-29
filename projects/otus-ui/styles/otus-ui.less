@@ -1,3 +1,4 @@
+@import '@taiga-ui/styles/utils.less';
 @import '@taiga-ui/styles/taiga-ui-theme.less';
 @import './fonts.less';
 @import './otus-motion-profile.generated.less';
@@ -5,23 +6,16 @@
 :root,
 :host,
 [data-otus-motion] {
-    --otus-background-base: var(--tui-background-base);
-    --otus-text-primary: var(--tui-text-primary);
-    --otus-text-secondary: var(--tui-text-secondary);
-    --otus-font-sans: 'Medeo', var(--tui-font-family);
-    --otus-font-mono: 'Medeo Mono', var(--tui-font-family-code);
     --otus-motion-stagger-step: calc(1s / 150);
     --otus-motion-stagger-limit: 200ms;
     --otus-motion-press-inset: 2px;
     --otus-motion-roll-distance: 110%;
-    --otus-font-serif: 'CU Serif', serif;
     --otus-motion-duration-active: var(--otus-motion-duration-minimal);
     --otus-motion-curve-active: var(--otus-motion-curve-feedback);
 }
 
-[data-design-system='otus'] {
-    font-family: var(--otus-font-sans);
-}
+@import './themes.less';
+@import './mapping.less';
 
 :is([tuiButton], [tuiIconButton]).t-motion-button {
     transition: color var(--otus-motion-duration-active) var(--otus-motion-curve-active);
@@ -255,4 +249,14 @@ tui-tabs[data-otus-motion-level]:not([data-otus-motion-level='none']) {
     margin-block-end: -2px;
     background: currentColor;
     inline-size: calc(100% * var(--otus-scroll-progress, 0));
+}
+
+.t-motion-draggable {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &:active {
+        cursor: grabbing;
+    }
 }

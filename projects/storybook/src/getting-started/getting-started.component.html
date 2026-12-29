@@ -30,12 +30,18 @@
             </p>
             <p>
                 Подключите
-                <code>@otus-ui/core/styles/otus-ui.less</code>
-                в глобальных стилях. Для оформления школ добавьте
-                <code>@otus-ui/core/styles/themes.less</code>
-                . При переходе с прежней версии используйте
+                <code>&#64;otus-ui/core/styles/otus-ui.less</code>
+                в глобальных стилях. На корневом элементе
+                <code>tui-root</code>
+                задайте
+                <code>data-design-system="otus"</code>
+                . Школу и тему можно менять на этом же элементе через
+                <code>data-brand="otus-tech"</code>
+                и
+                <code>tuiTheme="dark"</code>
+                . Отдельный импорт школьных тем больше не нужен. Для отключения движения используйте
                 <code>none</code>
-                для отключения эффектов и проверьте импорты в шаблонах по
+                и проверьте импорты в шаблонах по
                 <a
                     href="./?path=/docs/directives-motion--docs"
                     target="_top"

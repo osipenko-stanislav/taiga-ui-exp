@@ -1,13 +1,25 @@
+import {motionReference} from './motion-references';
 import {
+    afterNextRender,
     ChangeDetectionStrategy,
     Component,
     computed,
+    DestroyRef,
     ElementRef,
+    inject,
     input,
     signal,
     viewChild,
 } from '@angular/core';
-import {TuiButton, TuiCell, TuiIcon, TuiTitle} from '@taiga-ui/core';
+import {
+    TuiAppearance,
+    TuiButton,
+    TuiCell,
+    TuiIcon,
+    TuiLink,
+    TuiTitle,
+} from '@taiga-ui/core';
+import {TuiChip} from '@taiga-ui/kit';
 import {TuiCardLarge} from '@taiga-ui/layout';
 import {
     OtusMotionDirective,
@@ -17,6 +29,14 @@ import {
 } from '@otus-ui/core';
 
 import {samples} from './effect-examples';
+
+const autoplayEffects: readonly OtusMotionEffect[] = [
+    'gradient',
+    'text-highlight',
+    'shimmering',
+    'splitting',
+    'typing',
+];
 
 export function effectCode(
     effect: OtusMotionEffect,
@@ -35,19 +55,33 @@ export function effectCode(
     if (sample === 'image' || sample === 'phrases') args.push('style="overflow: hidden"');
     if (sample === 'grid')
         args.push(
-            'style="display: grid; grid-template-columns: repeat(6, 1rem); gap: .5rem"',
+            'style="display: grid; grid-template-columns: repeat(7, .5rem); gap: .25rem"',
         );
     return samples[sample].replace('BIND', args.join('\n    '));
 }
 
 @Component({
     selector: 'otus-effect-example',
-    imports: [OtusMotionDirective, TuiButton, TuiCell, TuiIcon, TuiTitle, TuiCardLarge],
+    imports: [
+        OtusMotionDirective,
+        TuiAppearance,
+        TuiButton,
+        TuiCell,
+        TuiIcon,
+        TuiTitle,
+        TuiLink,
+        TuiCardLarge,
+        TuiChip,
+    ],
     templateUrl: './effect-example.component.html',
     styleUrl: './effect-example.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EffectExample {
+    private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+    private readonly destroyRef = inject(DestroyRef);
+    readonly referenceUrl = computed(() => motionReference(this.effect()).url);
+    readonly referenceMode = input(false);
     readonly effect = input.required<OtusMotionEffect>();
     readonly heading = input.required<string>();
     readonly purpose = input.required<string>();
@@ -57,6 +91,22 @@ export class EffectExample {
     readonly experimental = input(false);
     private readonly scrollHost = viewChild<ElementRef<HTMLElement>>('scrollHost');
     readonly revision = signal(0);
+
+    constructor() {
+        // Живые текстовые превью проигрываются при первом появлении в видимой области, как демо Animate UI.
+        afterNextRender(() => {
+            if (!autoplayEffects.includes(this.effect())) return;
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const observer = new IntersectionObserver((entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                observer.disconnect();
+                window.setTimeout(() => this.play(), 350);
+            });
+            observer.observe(this.host.nativeElement);
+            this.destroyRef.onDestroy(() => observer.disconnect());
+        });
+    }
+
     readonly changed = computed(() => Boolean(this.revision() % 2));
     readonly iconName = computed(() => {
         let icon: string;
@@ -65,8 +115,9 @@ export class EffectExample {
                 icon = this.revision() ? 'check' : 'copy-01';
                 break;
             case 'toggle-transition':
-                icon = this.changed() ? 'bookmark-check' : 'bookmark';
-                break;
+                return this.changed()
+                    ? '@otus.flat.heart-filled'
+                    : '@otus.outline.heart-lined';
             case 'icon-animation':
                 icon = 'bell-01';
                 break;
@@ -76,6 +127,13 @@ export class EffectExample {
         return '@otus.outline.' + icon + '-lined';
     });
     readonly label = computed(() => {
+        if (
+            ['gradient', 'text-highlight', 'shimmering', 'splitting'].includes(
+                this.effect(),
+            )
+        )
+            return 'Дизайн';
+        if (this.effect() === 'morphing') return this.changed() ? 'Обучаем' : 'Изучаем';
         if (this.effect() === 'typing')
             return this.changed() ? 'Дизайн ✦' : 'Разработка 👩🏽‍💻';
         return this.changed() ? 'Дизайн' : 'Разработка';
@@ -85,7 +143,7 @@ export class EffectExample {
             ? ['Практика', 'Теория', 'Разбор']
             : ['Теория', 'Разбор', 'Практика'],
     );
-    readonly cells = Array.from({length: 24}, (_, i) => i);
+    readonly cells = Array.from({length: 49}, (_, i) => i);
     readonly lessons = Array.from({length: 14}, (_, i) => 'Модуль ' + (i + 1));
     readonly feedback = signal('');
     readonly code = computed(() =>
@@ -98,7 +156,7 @@ export class EffectExample {
             case 'pinned-list':
                 return this.changed() ? 'Открепить практику' : 'Закрепить практику';
             case 'toggle-transition':
-                return 'Переключить отметку';
+                return 'Нравится';
             case 'scroll-fade':
             case 'scroll-progress':
                 return 'Прокрутить список';
@@ -117,6 +175,10 @@ export class EffectExample {
                 return;
             }
         }
+        this.play();
+    }
+
+    private play(): void {
         const scroll = this.scrollHost()?.nativeElement;
         if (scroll)
             scroll.scrollTop =

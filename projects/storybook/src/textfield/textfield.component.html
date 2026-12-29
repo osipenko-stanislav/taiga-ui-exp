@@ -8,11 +8,16 @@
     [tuiTextfieldCleaner]="cleaner()"
     [tuiTextfieldSize]="size()"
 >
-    <label tuiLabel>{{ label() }}</label>
+    <label
+        tuiLabel
+        [attr.for]="fieldId"
+    >
+        {{ label() }}
+    </label>
     <input
         tuiInput
-        [attr.aria-label]="label()"
         [formControl]="control"
+        [id]="fieldId"
         [placeholder]="placeholder()"
         [readonly]="readonly()"
     />

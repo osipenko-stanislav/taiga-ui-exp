@@ -1,9 +1,8 @@
-// Generated from demo/src/pages/components/notification/index.ts. Edit the demo source instead.
+import {TuiNotification} from '@taiga-ui/core';
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
-import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {Component, inject} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_NOTIFICATION_OPTIONS,
     TuiButton,
@@ -11,10 +10,9 @@ import {
     TuiTitle,
 } from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [OtusMotionDirective, TuiButton, TuiDemo, TuiTitle],
+    imports: [TuiNotification, OtusMotionDirective, TuiButton, TuiTitle],
     templateUrl: './components-notification-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly notifications = inject(TuiNotificationService);
@@ -32,10 +30,11 @@ export default class Page {
         'Service',
     ];
     public size = this.options.size;
-    public icon = this.options.icon;
+    @Input() public icon = this.options.icon;
     public closable = true;
     public label = '';
     public autoClose = 0;
-    public block = this.blockVariants[0];
-    public inline = this.inlineVariants[2];
+    @Input() public block = this.blockVariants[0];
+    @Input() public inline = this.inlineVariants[2];
+    @Input() appearance = 'primary';
 }

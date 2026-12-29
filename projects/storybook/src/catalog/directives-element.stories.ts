@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Element — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива даёт ссылку на нативный элемент через переменную шаблона.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужен доступ к DOM-элементу без ViewChild и запросов в коде компонента.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiElement',
+                    type: 'ElementRef<T>',
+                    defaultValue: '—',
+                    description: 'Ссылка на нативный элемент как переменная шаблона.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/element',
+            usageUrl: 'https://taiga-ui.dev/directives/element',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/element',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/element/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

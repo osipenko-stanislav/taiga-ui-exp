@@ -88,7 +88,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-badge-notification [size]="size">11</tui-badge-notification>\n        \n        <label\n            tuiLabel="Content type"\n            class="tui-space_vertical-3"\n        ></label>',
+                code: '<tui-badge-notification [size]="size">11</tui-badge-notification>\n',
                 language: 'html',
             },
         },

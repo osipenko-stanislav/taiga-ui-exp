@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'KeyboardService — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Сервис отслеживает, была ли нажата клавиатура, и управляет её виртуальным состоянием.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его, когда нужно показать или скрыть виртуальную клавиатуру при вводе в мобильном интерфейсе.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/services/keyboard-service',
+            usageUrl: 'https://taiga-ui.dev/services/keyboard-service',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/services/keyboard-service',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/services/keyboard-service/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

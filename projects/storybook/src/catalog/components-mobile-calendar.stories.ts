@@ -137,7 +137,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-mobile-calendar\n                class="calendar"\n                [disabledItemHandler]="disabledItemHandler"\n                [markerHandler]="markerHandler"\n                [max]="max"\n                [min]="min"\n                [multi]="multi"\n                [single]="single"\n            />',
+                code: '<tui-mobile-calendar\n    class="calendar"\n    [disabledItemHandler]="disabledItemHandler"\n    [markerHandler]="markerHandler"\n    [max]="max"\n    [min]="min"\n    [multi]="multi"\n    [single]="single"\n/>\n',
                 language: 'html',
             },
         },

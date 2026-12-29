@@ -105,8 +105,6 @@ export const ApiPreview: Story = {
     },
     argTypes: {
         length: {control: 'number', description: 'number'},
-        confirmed: {control: false, action: 'confirmed'},
-        finished: {control: false, action: 'finished'},
     },
 
     parameters: {
@@ -117,7 +115,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-textfield>\n                <input\n                    tuiPincode\n                    [formControl]="control"\n                    [invalid]="invalid()"\n                    [maxLength]="length"\n                    [type]="type()"\n                    (confirmed)="confirmed.emitEvent($event)"\n                    (finished)="finished.emitEvent($event); onFinished()"\n                />\n            </tui-textfield>',
+                code: '<tui-textfield>\n    <input\n        tuiPincode\n        [formControl]="control"\n        [invalid]="invalid()"\n        [maxLength]="length"\n        [type]="type()"\n        (confirmed)="isConfirmed = $event"\n        (finished)="onFinished()"\n    />\n</tui-textfield>\n@if (isConfirmed != null) { <output>Подтверждение: {{ isConfirmed }}</output> }\n',
                 language: 'html',
             },
         },

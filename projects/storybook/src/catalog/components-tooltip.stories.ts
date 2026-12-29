@@ -89,7 +89,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-icon\n                [size]="size"\n                [tuiHintAppearance]="hint.appearance"\n                [tuiHintCentered]="hint.centered"\n                [tuiHintDirection]="hint.direction"\n                [tuiTooltip]="content"\n            />',
+                code: '<tui-icon\n    [size]="size"\n    [tuiTooltip]="content"\n/>\n',
                 language: 'html',
             },
         },

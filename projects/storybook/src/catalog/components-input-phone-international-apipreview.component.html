@@ -1,18 +1,9 @@
 <tui-textfield
-    [invalid]="control.invalid"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiDropdownAlign]="dropdown.align"
-    [tuiDropdownAppearance]="dropdown.appearance"
-    [tuiDropdownDirection]="dropdown.direction"
-    [tuiDropdownLimitWidth]="dropdown.limitWidth"
-    [tuiDropdownMaxHeight]="dropdown.maxHeight"
-    [tuiDropdownMinHeight]="dropdown.minHeight"
-    [tuiDropdownOffset]="dropdown.offset"
-    [tuiTextfieldCleaner]="textfield.cleaner"
-    [tuiTextfieldSize]="textfield.size"
+    [invalid]="invalid"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
 >
-    @if (textfield.size !== 's') {
+    @if (fieldSize !== 's') {
         <label tuiLabel>Type a phone number</label>
     }
     <input
@@ -20,60 +11,8 @@
         [countries]="countries"
         [countrySearch]="countrySearch"
         [formControl]="formControl"
-        [placeholder]="textfield.size === 's' ? 'Type a phone number' : ''"
-        [readonly]="control.readonly"
-        [tuiDisabled]="control.disabled"
+        [placeholder]="fieldSize === 's' ? 'Type a phone number' : ''"
+        [readonly]="readonly"
         [(countryIsoCode)]="countryIsoCode"
     />
 </tui-textfield>
-<div
-    context="true"
-    name="[countries]"
-    tuiDocAPIItem
-    type="ReadonlyArray<TuiCountryIsoCode>"
-    [items]="countriesVariants"
-    [(value)]="countries"
->
-    array of ISO-codes of countries to choose
-</div>
-<div
-    context="true"
-    name="[countrySearch]"
-    tuiDocAPIItem
-    type="boolean"
-    [(value)]="countrySearch"
->
-    enable filter input for countries
-</div>
-<div
-    context="true"
-    name="[(countryIsoCode)]"
-    tuiDocAPIItem
-    type="boolean"
-    [items]="countryIsoCodeVariants"
-    [(value)]="countryIsoCode"
->
-    ISO-code of selected country
-</div>
-<div
-    #textfield
-    context="true"
-    tuiDocTextfield
-></div>
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-<div
-    #control
-    context="true"
-    tuiDocControl
-></div>
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['open', 'tuiDropdownEnabled', 'dropdownSided', 'dropdownSidedOffset']"
-></div>

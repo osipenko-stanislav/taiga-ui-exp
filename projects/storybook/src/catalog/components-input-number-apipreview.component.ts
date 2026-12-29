@@ -1,23 +1,17 @@
-// Generated from demo/src/pages/components/input-number/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
-import {changeDetection} from '../example/compat';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {encapsulation} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
-import {type TuiRawLoaderContent} from '@taiga-ui/addon-doc';
 import {TuiNumberFormat} from '@taiga-ui/core';
 import {TuiInputNumber} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInputNumber, TuiNumberFormat],
+    imports: [ReactiveFormsModule, TuiInputNumber, TuiNumberFormat],
     templateUrl: './components-input-number-apipreview.component.html',
     encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected readonly routes = DemoRoute;
     protected readonly control = new FormControl(null, Validators.required);
     protected readonly maxVariants: readonly number[] = [
         Number.MAX_SAFE_INTEGER,
@@ -32,10 +26,20 @@ export default class PageComponent {
         5,
         25,
     ];
-    protected min = this.minVariants[0]!;
-    protected max = this.maxVariants[0]!;
-    protected step = 0;
-    protected prefix = '';
-    protected postfix = '';
-    protected quantum = 0;
+    @Input() protected min = this.minVariants[0]!;
+    @Input() protected max = this.maxVariants[0]!;
+    @Input() protected step = 0;
+    @Input() protected prefix = '';
+    @Input() protected postfix = '';
+    @Input() protected quantum = 0;
+    @Input() iconEnd = '';
+    @Input() iconStart = '';
+    @Input() invalid = false;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
 }

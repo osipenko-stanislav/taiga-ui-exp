@@ -11,7 +11,35 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'HoveredChange — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива сообщает, наведён ли указатель на элемент или ушёл с него.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда состояние нужно отслеживать в коде компонента, а не через CSS.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiHoveredChange',
+                    type: 'boolean',
+                    defaultValue: '—',
+                    description:
+                        'Событие, которое срабатывает при наведении и при уходе указателя.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/hovered-change',
+            usageUrl: 'https://taiga-ui.dev/directives/hovered-change',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/hovered-change',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/hovered-change/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

@@ -1,13 +1,12 @@
-// Generated from demo/src/pages/components/compass/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiTitle} from '@taiga-ui/core';
 import {TuiCompass} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiCompass, TuiDemo, TuiTitle],
+    imports: [TuiCompass, TuiTitle],
     templateUrl: './components-compass-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected colorVariants = [
@@ -16,7 +15,7 @@ export default class Page {
         'var(--tui-status-positive)',
         '',
     ];
-    protected color = this.colorVariants[0]!;
-    protected degrees = 90;
+    @Input() protected color = this.colorVariants[0]!;
+    @Input() protected degrees = 90;
     public readonly examples = ['Basic', 'Direction'];
 }

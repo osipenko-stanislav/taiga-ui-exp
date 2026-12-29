@@ -1,7 +1,6 @@
-// Generated from demo/src/pages/components/axes/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_ALWAYS_DASHED,
     TUI_ALWAYS_SOLID,
@@ -10,9 +9,9 @@ import {
     type TuiLineType,
 } from '@taiga-ui/addon-charts';
 @Component({
-    imports: [TuiAxes, TuiDemo],
+    imports: [TuiAxes],
     templateUrl: './components-axes-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = ['Cool one', 'With bars', 'With horizontal bars'];
@@ -39,16 +38,16 @@ export default class Page {
         TUI_ALWAYS_DASHED,
         (index) => (index % 2 ? 'dashed' : 'solid'),
     ];
-    protected centeredXLabels = false;
+    @Input() protected centeredXLabels = false;
     protected axisXLabels = this.labelsXVariants[0]!;
-    protected axisYInset = false;
-    protected axisYLabels = this.labelsYVariants[0]!;
-    protected axisYName = '';
-    protected axisYSecondaryInset = false;
-    protected axisYSecondaryLabels = this.labelsYVariants[0]!;
-    protected axisYSecondaryName = '';
-    protected horizontalLines = 1;
+    @Input() protected axisYInset = false;
+    @Input() protected axisYLabels = this.labelsYVariants[0]!;
+    @Input() protected axisYName = '';
+    @Input() protected axisYSecondaryInset = false;
+    @Input() protected axisYSecondaryLabels = this.labelsYVariants[0]!;
+    @Input() protected axisYSecondaryName = '';
+    @Input() protected horizontalLines = 1;
     protected horizontalLinesHandler = this.handlerVariants[0]!;
-    protected verticalLines = 1;
+    @Input() protected verticalLines = 1;
     protected verticalLinesHandler = this.handlerVariants[1]!;
 }

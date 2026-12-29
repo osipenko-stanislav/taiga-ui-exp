@@ -1,8 +1,5 @@
-// Generated from demo/src/pages/components/table/examples/11/index.ts. Edit the demo source instead.
-import {Component, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {encapsulation} from '../example/compat';
 import {WA_IS_MOBILE} from '@ng-web-apis/platform';
 import {TuiInputCardGroup} from '@taiga-ui/addon-commerce';
 import {TuiTable} from '@taiga-ui/addon-table';
@@ -19,6 +16,7 @@ import {
     TuiSelect,
     TuiTextarea,
 } from '@taiga-ui/kit';
+
 @Component({
     imports: [
         FormsModule,
@@ -37,10 +35,9 @@ import {
         TuiTextarea,
     ],
     templateUrl: './components-table-example11.component.html',
-    encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class Example {
+export default class TuiTableExample11 {
     protected textarea = '';
     protected number = null;
     protected numberStep = null;
@@ -52,6 +49,6 @@ export default class Example {
     protected slider = null;
     protected range = null;
     protected card = null;
-    protected readonly items = ['One', 'Two', 'Three', 'Four', 'Five'];
+    protected readonly items = ['Алгебра', 'Анализ', 'Геометрия', 'Физика', 'История'];
     protected readonly isMobile = inject(WA_IS_MOBILE);
 }

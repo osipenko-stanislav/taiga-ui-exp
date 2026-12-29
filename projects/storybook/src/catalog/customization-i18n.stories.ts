@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'i18n — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Страница о локализации встроенных текстов компонентов Taiga UI.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Изучите её, чтобы переключить язык интерфейса через токен TUI_LANGUAGE и настроить переключение языков.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/i18n',
+            usageUrl: 'https://taiga-ui.dev/customization/i18n',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/customization/i18n',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/i18n/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

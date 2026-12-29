@@ -1,9 +1,7 @@
-// Generated from demo/src/pages/components/calendar/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_FALSE_HANDLER,
     TUI_FIRST_DAY,
@@ -20,9 +18,9 @@ const TWO_DOTS: [string, string] = [
 ];
 const ONE_DOT: [string] = ['var(--tui-status-positive)'];
 @Component({
-    imports: [RouterModule, TuiCalendar, TuiDemo],
+    imports: [RouterModule, TuiCalendar],
     templateUrl: './components-calendar-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly examples = [
@@ -34,7 +32,7 @@ export default class Example {
         'Select multiple dates',
         'Open in year view',
     ];
-    protected showAdjacent = true;
+    @Input() protected showAdjacent = true;
     protected readonly minVariants = [
         TUI_FIRST_DAY,
         new TuiDay(2017, 2, 5),
@@ -75,5 +73,4 @@ export default class Example {
     protected value: TuiDay | TuiDayRange | null = null;
     protected month = TuiMonth.currentLocal();
     protected hoveredItem: TuiDay | null = null;
-    protected readonly routes = DemoRoute;
 }

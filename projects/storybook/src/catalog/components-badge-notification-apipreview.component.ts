@@ -1,13 +1,12 @@
-// Generated from demo/src/pages/components/badge-notification/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiLabel, type TuiSizeL, type TuiSizeXS} from '@taiga-ui/core';
 import {TuiBadgeNotification} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiBadgeNotification, TuiDemo, TuiLabel],
+    imports: [TuiBadgeNotification, TuiLabel],
     templateUrl: './components-badge-notification-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly sizeVariants: ReadonlyArray<TuiSizeL | TuiSizeXS> = [
@@ -16,6 +15,6 @@ export default class Example {
         's',
         'xs',
     ];
-    protected size = this.sizeVariants[0]!;
+    @Input() protected size = this.sizeVariants[0]!;
     protected readonly examples = ['Basic', 'Custom color'];
 }

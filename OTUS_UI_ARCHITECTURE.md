@@ -61,9 +61,20 @@ background, border color or shadow. A single decorative backdrop paints those pr
 Minimal changes color only. Medium insets the surface by 2 px. Expressive uses the spring curve and staggered grapheme
 roll. The accessible name comes from the original label. Taiga retains focus, keyboard, disabled and loading behavior.
 
-The package ships `styles/otus-ui.less` and `styles/themes.less`. The latter applies generated school colors to
-`data-brand` and `tuiTheme` scopes. Storybook already consumes the same mapping through its workspace palette. Load it
-once.
+## Visual mapping
+
+`styles/otus-ui.less` includes the official Taiga theme, fonts, school palettes and `styles/mapping.less`. The visual
+scope starts at `data-design-system="otus"` on `tui-root`. Set `data-brand` and `tuiTheme` there so overlays share the
+same tokens. A sibling Taiga root retains its own defaults. Storybook and Consumer both load this entry from the built
+package.
+
+Taiga 5.27 supplies the appearance states, focus rules, shadow scale and control behavior. The mapping assigns semantic
+colors, type, heights, padding and radii to public Taiga variables. Component selectors cover visual properties that
+Taiga hardcodes, including Button weight and CardLarge radii. For size S, a floating label cannot share 32 px with the
+value. The adapter keeps the label accessible and hides it on focus or when filled. Taiga 5.27 exposes no public
+empty-state attribute for multi fields or inputs without a placeholder. Recheck the scoped `_empty` fallback on upgrades
+and remove it when Taiga supports this layout. Associate each label and input using `for` and `id`. The heading
+reference in `OTUS_TAIGA_MAPPING.typography.heading` resolves to `--tui-typography-heading-h5`.
 
 ## Motion responsibilities
 

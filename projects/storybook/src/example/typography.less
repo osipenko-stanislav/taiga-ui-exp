@@ -1,0 +1,62 @@
+tui-example-story:has(.t-typeface-samples) {
+    h2 {
+        font: var(--tui-typography-heading-h4);
+        letter-spacing: -0.015em;
+    }
+
+    .t-description {
+        color: var(--tui-text-secondary);
+    }
+
+    .t-table {
+        overflow-x: auto;
+    }
+
+    table {
+        table-layout: fixed;
+        inline-size: 100%;
+        min-inline-size: 60rem;
+    }
+
+    th {
+        text-align: start;
+    }
+
+    .t-col-sample {
+        inline-size: 37%;
+    }
+
+    .t-col-token {
+        inline-size: 27%;
+    }
+
+    .t-comparison {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+
+        span {
+            display: block;
+            box-shadow: inset 0 -1px var(--tui-border-normal);
+        }
+    }
+
+    .t-comparison-body {
+        font: var(--tui-typography-body-m);
+    }
+
+    .t-comparison-ui {
+        font: var(--tui-typography-ui-m);
+    }
+
+    .t-typeface-heading,
+    .t-typeface-body {
+        font: var(--t-typeface-font);
+        font-family: inherit;
+        font-style: inherit;
+        font-weight: inherit;
+        font-stretch: inherit;
+        letter-spacing: normal;
+        overflow-wrap: anywhere;
+    }
+}

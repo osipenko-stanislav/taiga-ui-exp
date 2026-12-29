@@ -60,27 +60,27 @@
             </label>
         </div>
         <div>
-            <label>
+            <label tuiLabel>
                 <input
-                    #theme
+                    tuiSwitch
                     type="checkbox"
-                    (change)="dark.set(theme.checked)"
+                    [formControl]="darkControl"
                 />
                 Тёмная тема
             </label>
-            <label>
+            <label tuiLabel>
                 <input
-                    #busy
+                    tuiCheckbox
                     type="checkbox"
-                    (change)="loading.set(busy.checked)"
+                    [formControl]="loadingControl"
                 />
                 Загрузка
             </label>
-            <label>
+            <label tuiLabel>
                 <input
-                    #off
+                    tuiCheckbox
                     type="checkbox"
-                    (change)="disabled.set(off.checked)"
+                    [formControl]="disabledControl"
                 />
                 Недоступна
             </label>
@@ -133,6 +133,43 @@
                 [loading]="loading()"
                 (click)="advance()"
             ></button>
+        </section>
+        <section
+            tuiAppearance="floating"
+            class="t-course"
+        >
+            <h2 tuiTitle>{{ course() }}</h2>
+            <tui-textfield [tuiTextfieldCleaner]="false">
+                <label
+                    for="course-name"
+                    tuiLabel
+                >
+                    Название курса
+                </label>
+                <input
+                    #name
+                    id="course-name"
+                    required
+                    tuiInput
+                    [disabled]="disabled()"
+                    [value]="course()"
+                    (input)="course.set(name.value)"
+                />
+            </tui-textfield>
+            <div>
+                <span
+                    appearance="secondary"
+                    tuiChip
+                >
+                    Практика
+                </span>
+                <span
+                    appearance="positive"
+                    tuiBadge
+                >
+                    Открыта
+                </span>
+            </div>
         </section>
     </main>
 </tui-root>

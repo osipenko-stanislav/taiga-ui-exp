@@ -1,15 +1,12 @@
-// Generated from demo/src/pages/components/input-phone/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiInputPhone} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInputPhone],
+    imports: [ReactiveFormsModule, TuiInputPhone],
     templateUrl: './components-input-phone-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
     protected phoneMasks = [
@@ -17,8 +14,8 @@ export default class PageComponent {
         '+850 (####)-#############',
         '+1 ### ###-####',
     ];
-    protected filler = '';
-    protected phoneMask = this.phoneMasks[0]!;
+    @Input() protected filler = '';
+    @Input() protected phoneMask = this.phoneMasks[0]!;
     public control = new FormControl('', [Validators.required, Validators.minLength(12)]);
     public readonly examples = [
         'Basic',
@@ -26,4 +23,14 @@ export default class PageComponent {
         'Value transformer',
         'With flag',
     ];
+    @Input() iconEnd = '';
+    @Input() iconStart = '';
+    @Input() invalid = false;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
 }

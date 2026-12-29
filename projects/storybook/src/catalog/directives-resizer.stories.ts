@@ -11,7 +11,41 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Resizer — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива позволяет изменять размер контейнера перетаскиванием.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для областей, размер которых пользователь должен настраивать вручную.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiResizer',
+                    type: 'string',
+                    defaultValue: "''",
+                    description:
+                        'Разрешённые направления изменения размера, например horizontal или vertical.',
+                },
+                {
+                    name: 'tuiSizeChange',
+                    type: '[number, number]',
+                    defaultValue: '—',
+                    description: 'Событие с новыми размерами контейнера по осям X и Y.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/resizer',
+            usageUrl: 'https://taiga-ui.dev/directives/resizer',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/resizer',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/resizer/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

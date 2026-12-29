@@ -1,13 +1,12 @@
-// Generated from demo/src/pages/components/error/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component, type TemplateRef, viewChild} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiValidationError} from '@taiga-ui/cdk';
 import {TuiError} from '@taiga-ui/core';
 @Component({
-    imports: [TuiDemo, TuiError],
+    imports: [TuiError],
     templateUrl: './components-error-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly errorContent = viewChild<TemplateRef<unknown>>('errorContent');
@@ -25,7 +24,7 @@ export default class Page {
         'Error as string',
         'Error as HTML content',
     ];
-    protected selectedError = this.errorVariants[0]!;
+    @Input() protected selectedError = this.errorVariants[0]!;
     protected get error(): TuiValidationError | string | null {
         return this.selectedError === this.errorVariants[1]
             ? new TuiValidationError(this.errorContent())

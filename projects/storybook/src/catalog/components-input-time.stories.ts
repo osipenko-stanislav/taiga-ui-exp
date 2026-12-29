@@ -93,6 +93,11 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         prefix: {control: 'text', description: 'string'},
         postfix: {control: 'text', description: 'string'},
     },
@@ -105,7 +110,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    <input\n                        placeholder="Pick a time"\n                        tuiInputTime\n                        [accept]="accept"\n                        [formControl]="control"\n                        [mode]="mode"\n                        [postfix]="postfix"\n                        [prefix]="prefix"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                        [tuiTimeFormat]="{dayPeriod: timeFormatDoc.dayPeriod(), separators: timeFormatDoc.separators()}"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    <input\n        placeholder="Pick a time"\n        tuiInputTime\n        [accept]="accept"\n        [formControl]="control"\n        [mode]="mode"\n        [postfix]="postfix"\n        [prefix]="prefix"\n        [readonly]="readonly"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

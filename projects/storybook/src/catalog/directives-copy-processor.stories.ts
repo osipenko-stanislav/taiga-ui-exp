@@ -10,8 +10,35 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'CopyProcessor — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Директива обрабатывает текст при копировании в буфер обмена.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, чтобы преобразовывать копируемый текст, например добавлять подпись или убирать лишние символы.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiCopyProcessor',
+                    type: '(text: string) => string',
+                    defaultValue: '—',
+                    description:
+                        'Функция, преобразующая текст перед записью в буфер обмена.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/copy-processor',
+            usageUrl: 'https://taiga-ui.dev/directives/copy-processor',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/copy-processor',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/copy-processor/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

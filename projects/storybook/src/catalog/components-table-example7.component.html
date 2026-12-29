@@ -1,40 +1,48 @@
-<table
-    tuiTable
-    [style.width.rem]="36"
+<div
+    aria-label="Стажировка"
+    role="region"
+    style="max-width: 100%; overflow: auto"
+    tabindex="0"
 >
-    <caption tuiCaption>
-        <span>999 rows</span>
-        <button
-            appearance="flat"
-            tuiButton
-            tuiButtonSelect
-            [(ngModel)]="size"
-        >
-            {{ index * size + 1 }}-{{ (index + 1) * size }} rows
-            <tui-data-list-wrapper
-                *tuiDropdown
-                [itemContent]="content"
-                [items]="items"
+    <table
+        tuiTable
+        [style.width.rem]="36"
+    >
+        <caption tuiCaption>
+            <span>Всего заявок — {{ students.length }}</span>
+            <button
+                appearance="flat"
+                tuiButton
+                tuiButtonSelect
+                [ngModel]="size"
+                (ngModelChange)="size = $event; index = 0"
+            >
+                {{ index * size + 1 }}–{{ index * size + data.length }}
+                <tui-data-list-wrapper
+                    *tuiDropdown
+                    [itemContent]="content"
+                    [items]="items"
+                />
+            </button>
+            <tui-pagination
+                [length]="length"
+                [style.float]="'right'"
+                [(index)]="index"
             />
-        </button>
-        <tui-pagination
-            [length]="length"
-            [style.float]="'right'"
-            [(index)]="index"
-        />
-    </caption>
-    <thead>
-        <tr>
-            <th tuiTh>Name</th>
-            <th tuiTh>Balance</th>
-        </tr>
-    </thead>
-    <tbody tuiTbody>
-        @for (item of data; track item) {
+        </caption>
+        <thead>
             <tr>
-                <td tuiTd>{{ item.name }}</td>
-                <td tuiTd>{{ item.balance | tuiFormatNumber }}</td>
+                <th tuiTh>Заявка на стажировку</th>
+                <th tuiTh>Баллы за тест</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody tuiTbody>
+            @for (item of data; track item) {
+                <tr>
+                    <td tuiTd>{{ item.name }}</td>
+                    <td tuiTd>{{ item.balance | tuiFormatNumber }}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,14 +1,11 @@
-// Generated from demo/src/pages/components/message/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiMessage} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [TuiDemo, TuiMessage],
+    imports: [TuiMessage],
     templateUrl: './components-message-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly examples = [
@@ -18,4 +15,5 @@ export default class Example {
         'Chat messages',
         'Inside cells',
     ];
+    @Input() appearance = 'primary';
 }

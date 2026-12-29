@@ -1,16 +1,7 @@
 <tui-textfield
-    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"
-    [invalid]="controlDoc.invalid"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiDropdownAlign]="dropdown.align"
-    [tuiDropdownAppearance]="dropdown.appearance"
-    [tuiDropdownDirection]="dropdown.direction"
-    [tuiDropdownMaxHeight]="dropdown.maxHeight"
-    [tuiDropdownMinHeight]="dropdown.minHeight"
-    [tuiDropdownOffset]="dropdown.offset"
-    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
-    [tuiTextfieldSize]="textfieldDoc.size"
+    [invalid]="invalid"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
 >
     <input
         placeholder="Put your birthday"
@@ -18,57 +9,7 @@
         [formControl]="control"
         [max]="max"
         [min]="min"
-        [readonly]="controlDoc.readonly"
-        [tuiDisabled]="controlDoc.disabled"
+        [readonly]="readonly"
     />
     <tui-calendar-year *tuiDropdown />
 </tui-textfield>
-<div
-    context="true"
-    name="[min]"
-    tuiDocAPIItem
-    type="number"
-    [items]="minVariants"
-    [(value)]="min"
->
-    minimum year
-</div>
-<div
-    context="true"
-    name="[max]"
-    tuiDocAPIItem
-    type="number"
-    [items]="maxVariants"
-    [(value)]="max"
->
-    maximum year
-</div>
-<div
-    #itemsHandlers
-    context="true"
-    tuiDocItemsHandlers
-    [disabledItemHandler]="handler"
-    [hiddenOptions]="['stringify', 'identityMatcher']"
-></div>
-<div
-    #textfieldDoc
-    context="true"
-    tuiDocTextfield
-></div>
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['tuiDropdownEnabled', 'limitWidth', 'dropdownSided', 'dropdownSidedOffset']"
-></div>
-<div
-    #controlDoc
-    context="true"
-    tuiDocControl
-></div>

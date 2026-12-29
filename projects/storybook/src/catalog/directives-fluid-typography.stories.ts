@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Адаптивная типографика — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива подстраивает размер шрифта, чтобы текст поместился в контейнер.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для длинных заголовков и подписей, которые должны целиком помещаться в ограниченную ширину.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiFluidTypography',
+                    type: 'number',
+                    defaultValue: '—',
+                    description: 'Минимальный размер шрифта в процентах от исходного.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/fluid-typography',
+            usageUrl: 'https://taiga-ui.dev/directives/fluid-typography',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/fluid-typography',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/fluid-typography/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

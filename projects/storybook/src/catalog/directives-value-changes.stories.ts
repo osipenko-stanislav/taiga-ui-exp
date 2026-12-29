@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'ValueChanges — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива публикует изменения значения формы или контейнера как событие.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужно реагировать на изменение значения поля в шаблоне, без подписки в коде компонента.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiValueChanges',
+                    type: 'T',
+                    defaultValue: '—',
+                    description: 'Событие с новым значением поля или контейнера.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/value-changes',
+            usageUrl: 'https://taiga-ui.dev/directives/value-changes',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/value-changes',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/value-changes/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

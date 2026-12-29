@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Dark Mode — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Страница о переключении тёмной темы с сохранением выбора пользователя.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Изучите её, чтобы подключить тёмную тему через сигнал TUI_DARK_MODE и учесть системные настройки.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/dark-mode',
+            usageUrl: 'https://taiga-ui.dev/customization/dark-mode',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/customization/dark-mode',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/dark-mode/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

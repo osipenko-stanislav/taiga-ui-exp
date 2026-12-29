@@ -11,7 +11,35 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Skeleton — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива показывает скелетон-заглушку, пока загружается контент.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для блоков и строк, которые заполнятся данными после загрузки.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiSkeleton',
+                    type: 'string | number | boolean',
+                    defaultValue: 'true',
+                    description:
+                        'Включает скелетон или задаёт текст-заполнитель для многострочного контента.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/skeleton',
+            usageUrl: 'https://taiga-ui.dev/directives/skeleton',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/skeleton',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/skeleton/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

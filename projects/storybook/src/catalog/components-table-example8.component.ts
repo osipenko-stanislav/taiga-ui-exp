@@ -1,11 +1,9 @@
-// Generated from demo/src/pages/components/table/examples/8/index.ts. Edit the demo source instead.
-import {Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {encapsulation} from '../example/compat';
 import {TuiTable} from '@taiga-ui/addon-table';
 import {TuiTextfield} from '@taiga-ui/core';
 import {TuiInputChip, TuiInputNumber} from '@taiga-ui/kit';
+
 @Component({
     imports: [
         FormsModule,
@@ -16,20 +14,19 @@ import {TuiInputChip, TuiInputNumber} from '@taiga-ui/kit';
         TuiTextfield,
     ],
     templateUrl: './components-table-example8.component.html',
-    encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class Example {
+export default class TuiTableExample8 {
     protected readonly data = [
         {
-            name: 'Alex Inkin',
+            name: 'Алексей Ильин',
             balance: 1323525,
-            items: ['Wallet', 'Phone'],
+            items: ['Ноутбук', 'Планшет'],
         },
         {
-            name: 'Roman Sedov',
+            name: 'Роман Седов',
             balance: '',
-            items: ['Wallet'],
+            items: ['Ноутбук'],
         },
     ];
 }

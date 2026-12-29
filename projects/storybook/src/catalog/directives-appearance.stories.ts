@@ -11,7 +11,54 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Appearance — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива задаёт визуальные состояния интерактивных компонентов.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужно переопределить состояние наведения, нажатия или фокуса компонента.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiAppearance',
+                    type: 'string',
+                    defaultValue: "''",
+                    description: 'Название визуального пресета оформления компонента.',
+                },
+                {
+                    name: 'tuiAppearanceState',
+                    type: 'TuiInteractiveState | null',
+                    defaultValue: 'null',
+                    description:
+                        'Ручное переопределение интерактивного состояния: hover, active, disabled.',
+                },
+                {
+                    name: 'tuiAppearanceFocus',
+                    type: 'boolean | null',
+                    defaultValue: 'null',
+                    description: 'Ручное переопределение состояния фокуса.',
+                },
+                {
+                    name: 'tuiAppearanceMode',
+                    type: 'string',
+                    defaultValue: "''",
+                    description:
+                        'Режим оформления, например light или dark для вложенных областей.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/appearance',
+            usageUrl: 'https://taiga-ui.dev/directives/appearance',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/appearance',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/appearance/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -61,7 +108,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                tuiButton\n                type="button"\n                [appearance]="appearance"\n                [tuiAppearanceFocus]="focus"\n                [tuiAppearanceState]="state"\n            >\n                Appearance\n            </button>',
+                code: '<button\n    tuiButton\n    type="button"\n    [appearance]="appearance"\n    [tuiAppearanceFocus]="focus"\n    [tuiAppearanceState]="state"\n>\n    Appearance\n</button>\n',
                 language: 'html',
             },
         },

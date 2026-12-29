@@ -121,7 +121,6 @@ export const ApiPreview: Story = {
     argTypes: {
         maxLength: {control: 'number', description: 'number'},
         minLength: {control: 'number', description: 'number'},
-        documentationPropertyMonthClick: {control: false, action: 'monthClick'},
     },
 
     parameters: {
@@ -132,7 +131,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-calendar-month\n                [disabledItemHandler]="disabledItemHandler"\n                [max]="max"\n                [maxLength]="maxLength"\n                [min]="min"\n                [minLength]="minLength"\n                [value]="value"\n                [year]="year"\n                (monthClick)="documentationPropertyMonthClick.emitEvent($event)"\n            />',
+                code: '<tui-calendar-month\n    [disabledItemHandler]="disabledItemHandler"\n    [max]="max"\n    [maxLength]="maxLength"\n    [min]="min"\n    [minLength]="minLength"\n    [value]="value"\n    [year]="year"\n    (monthClick)="value = $event"\n/>\n',
                 language: 'html',
             },
         },

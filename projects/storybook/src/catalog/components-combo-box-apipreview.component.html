@@ -1,114 +1,23 @@
 <tui-textfield
     #textfield
     tuiChevron
-    [content]="!textfield.focused() && control.value ? textfieldDoc.content : ''"
-    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"
-    [iconStart]="icons.iconStart"
-    [identityMatcher]="itemsHandlers.identityMatcher()"
-    [invalid]="controlDoc.invalid"
-    [stringify]="itemsHandlers.stringify()"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiDropdownAlign]="dropdown.align"
-    [tuiDropdownAppearance]="dropdown.appearance"
-    [tuiDropdownDirection]="dropdown.direction"
-    [tuiDropdownLimitWidth]="dropdown.limitWidth"
-    [tuiDropdownMaxHeight]="dropdown.maxHeight"
-    [tuiDropdownMinHeight]="dropdown.minHeight"
-    [tuiDropdownOffset]="dropdown.offset"
-    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
-    [tuiTextfieldSize]="textfieldDoc.size"
-    [(open)]="dropdown.open"
+    [iconStart]="iconStart"
+    [invalid]="invalid"
+    [stringify]="countryName"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
+    [(open)]="dropdownOpen"
 >
     <input
         placeholder="Search country"
         tuiComboBox
         [formControl]="control"
         [matcher]="matcher"
-        [readonly]="controlDoc.readonly"
+        [readonly]="readonly"
         [strict]="strict"
-        [tuiDisabled]="controlDoc.disabled"
     />
-
     <tui-data-list-wrapper
         *tuiDropdown
         [items]="countries() | tuiFilterByInput"
     />
 </tui-textfield>
-<div
-    context="true"
-    name="[strict]"
-    tuiDocAPIItem
-    type="boolean"
-    [(value)]="strict"
->
-    value must only be an item of suggestions&nbsp;
-    <code>&lt;T&gt;</code>
-
-    <p>
-        When
-        <code>false</code>
-        , make sure your handlers, such as
-        <code>stringify</code>
-        can handle
-        <code>string</code>
-        value, as well as
-        <code>&lt;T&gt;</code>
-        !
-    </p>
-</div>
-
-<div
-    context="true"
-    name="[matcher]"
-    tuiDocAPIItem
-    type="TuiStringMatcher | null"
-    [items]="matcherVariants"
-    [(value)]="matcher"
->
-    a
-    <strong>pure</strong>
-    function that compares search text and datalist's items to define a match between them. Lowercase string comparison
-    function by default.
-</div>
-
-<div
-    #itemsHandlers
-    context="true"
-    tuiDocItemsHandlers
-    [disabledItemHandler]="handler"
-></div>
-
-<div
-    #textfieldDoc
-    context="true"
-    tuiDocTextfield
-    [contentVariants]="textfieldContentVariants"
-></div>
-
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-
-<div
-    #icons
-    context="true"
-    tuiDocIcons
-    [hiddenOptions]="['iconEnd']"
-></div>
-
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['tuiDropdownEnabled', 'dropdownSided', 'dropdownSidedOffset']"
-></div>
-
-<div
-    #controlDoc
-    context="true"
-    tuiDocControl
-></div>

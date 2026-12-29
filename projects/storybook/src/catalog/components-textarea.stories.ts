@@ -78,6 +78,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         min: {control: 'number', description: 'number'},
         max: {control: 'number', description: 'number'},
     },
@@ -90,7 +97,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [iconEnd]="icons.iconEnd"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    @if (textfieldDoc.size !== \'s\') {\n                        <label tuiLabel>Label</label>\n                    }\n                    <textarea\n                        placeholder="Placeholder"\n                        tuiTextarea\n                        [formControl]="control"\n                        [maxRows]="max"\n                        [minRows]="min"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    ></textarea>\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Label</label>\n    }\n    <textarea\n        placeholder="Placeholder"\n        tuiTextarea\n        [formControl]="control"\n        [maxRows]="max"\n        [minRows]="min"\n        [readonly]="readonly"\n    ></textarea>\n</tui-textfield>\n',
                 language: 'html',
             },
         },

@@ -81,6 +81,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        dropdownOpen: {control: 'boolean'},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         strict: {control: 'boolean', description: 'boolean'},
     },
 
@@ -92,7 +99,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    #textfield\n                    tuiChevron\n                    [content]="!textfield.focused() && control.value ? textfieldDoc.content : \'\'"\n                    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"\n                    [iconStart]="icons.iconStart"\n                    [identityMatcher]="itemsHandlers.identityMatcher()"\n                    [invalid]="controlDoc.invalid"\n                    [stringify]="itemsHandlers.stringify()"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiDropdownAlign]="dropdown.align"\n                    [tuiDropdownAppearance]="dropdown.appearance"\n                    [tuiDropdownDirection]="dropdown.direction"\n                    [tuiDropdownLimitWidth]="dropdown.limitWidth"\n                    [tuiDropdownMaxHeight]="dropdown.maxHeight"\n                    [tuiDropdownMinHeight]="dropdown.minHeight"\n                    [tuiDropdownOffset]="dropdown.offset"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                    [(open)]="dropdown.open"\n                >\n                    <input\n                        placeholder="Search country"\n                        tuiComboBox\n                        [formControl]="control"\n                        [matcher]="matcher"\n                        [readonly]="controlDoc.readonly"\n                        [strict]="strict"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n\n                    <tui-data-list-wrapper\n                        *tuiDropdown\n                        [items]="countries() | tuiFilterByInput"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    #textfield\n    tuiChevron\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [stringify]="countryName"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n    [(open)]="dropdownOpen"\n>\n    <input\n        placeholder="Search country"\n        tuiComboBox\n        [formControl]="control"\n        [matcher]="matcher"\n        [readonly]="readonly"\n        [strict]="strict"\n    />\n    <tui-data-list-wrapper\n        *tuiDropdown\n        [items]="countries() | tuiFilterByInput"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

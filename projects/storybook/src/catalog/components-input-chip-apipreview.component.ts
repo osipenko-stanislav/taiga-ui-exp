@@ -1,24 +1,19 @@
-// Generated from demo/src/pages/components/input-chip/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {encapsulation} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
 import {TuiInputChip} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInputChip],
+    imports: [ReactiveFormsModule, TuiInputChip],
     templateUrl: './components-input-chip-apipreview.component.html',
     encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected readonly routes = DemoRoute;
     protected readonly control = new FormControl();
-    protected unique = true;
-    protected separator = ',';
+    @Input() protected unique = true;
+    @Input() protected separator = ',';
     protected readonly examples = [
         'Basic',
         'Chips',
@@ -32,4 +27,14 @@ export default class PageComponent {
         'Virtual scroll',
         'Stringify',
     ];
+    @Input() iconEnd = '';
+    @Input() iconStart = '';
+    @Input() invalid = false;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
 }

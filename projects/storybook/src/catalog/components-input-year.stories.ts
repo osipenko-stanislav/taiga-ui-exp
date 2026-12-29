@@ -78,6 +78,11 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         min: {control: 'number', description: 'number'},
         max: {control: 'number', description: 'number'},
     },
@@ -90,7 +95,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiDropdownAlign]="dropdown.align"\n                    [tuiDropdownAppearance]="dropdown.appearance"\n                    [tuiDropdownDirection]="dropdown.direction"\n                    [tuiDropdownMaxHeight]="dropdown.maxHeight"\n                    [tuiDropdownMinHeight]="dropdown.minHeight"\n                    [tuiDropdownOffset]="dropdown.offset"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    <input\n                        placeholder="Put your birthday"\n                        tuiInputYear\n                        [formControl]="control"\n                        [max]="max"\n                        [min]="min"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n                    <tui-calendar-year *tuiDropdown />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    <input\n        placeholder="Put your birthday"\n        tuiInputYear\n        [formControl]="control"\n        [max]="max"\n        [min]="min"\n        [readonly]="readonly"\n    />\n    <tui-calendar-year *tuiDropdown />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

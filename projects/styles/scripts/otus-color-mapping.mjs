@@ -76,7 +76,7 @@ export async function colorMapping(root) {
     const schools = [
         {
             id: 'otus-university',
-            primary: 'graphite-black-925',
+            primary: 'graphite-black-950',
             secondary: 'expert-blue',
             accent: 'brand/expert-blue',
             accentDefault: '700',
@@ -85,30 +85,39 @@ export async function colorMapping(root) {
         },
         {
             id: 'otus-tech',
-            primary: 'graphite-black-925',
-            secondary: 'sure-blue',
-            accent: 'brand/sure-blue',
-            accentDefault: '400',
-            accentHover: '300',
-            accentPressed: '500',
+            primary: 'graphite-black-950',
+            secondary: 'tech',
+            accent: 'brand/tech',
+            accentDefault: '300',
+            accentHover: '100',
+            accentPressed: 'neon',
         },
         {
             id: 'otus-design',
-            primary: 'graphite-black-925',
-            secondary: 'care-violet',
-            accent: 'brand/care-violet',
-            accentDefault: '400',
-            accentHover: '300',
-            accentPressed: '500',
+            primary: 'graphite-black-950',
+            secondary: 'design',
+            accent: 'brand/design',
+            accentDefault: '300',
+            accentHover: '100',
+            accentPressed: 'neon',
         },
         {
             id: 'otus-nature',
-            primary: 'graphite-black-925',
-            secondary: 'education-green',
-            accent: 'brand/education-green',
-            accentDefault: '400',
-            accentHover: '300',
-            accentPressed: '500',
+            primary: 'graphite-black-950',
+            secondary: 'nature',
+            accent: 'brand/nature',
+            accentDefault: '300',
+            accentHover: '100',
+            accentPressed: 'neon',
+        },
+        {
+            id: 'otus-business',
+            primary: 'graphite-black-950',
+            secondary: 'business',
+            accent: 'brand/business',
+            accentDefault: '300',
+            accentHover: '100',
+            accentPressed: 'neon',
         },
     ];
     const current = {};
@@ -158,11 +167,11 @@ export async function colorMapping(root) {
 
                     group = 'graphite-black';
                     step = {
-                        light: {default: '925', hover: '850', pressed: '950'},
+                        light: {default: '950', hover: '900', pressed: '1000'},
                         dark: {default: '50', hover: '00', pressed: '100'},
                     }[theme][state];
                     reason =
-                        'Общий primary и действия: graphite-black-925 для всех школ. Светлая инверсия в тёмной теме сохраняет нейтральную роль Taiga.';
+                        'Общий primary и действия: graphite-black-950 для всех школ. Светлая инверсия в тёмной теме сохраняет нейтральную роль Taiga.';
 
                     if (schoolAccent) {
                         group = school.accent;
@@ -209,7 +218,7 @@ export async function colorMapping(root) {
 
                     if (index === 0) {
                         group = 'graphite-black';
-                        step = dark ? '50' : '925';
+                        step = dark ? '50' : '950';
                         alias = '--tui-background-accent-1';
                         reason = 'Сохранена исходная связь первой серии с основным акцентом.';
                     } else {
@@ -222,27 +231,27 @@ export async function colorMapping(root) {
                 } else if (/background-base|background-elevation/.test(tui)) {
                     const surface = [
                         [/base$/, '950'],
-                        [/base-alt$|elevation-1$/, '925'],
+                        [/base-alt$|elevation-1$/, '950'],
                         [/elevation-2$/, '900'],
-                        [/elevation-3$/, '875'],
+                        [/elevation-3$/, '800'],
                     ].find(([pattern]) => pattern.test(tui));
 
-                    step = tui.endsWith('base-alt') ? '25' : '00';
+                    step = tui.endsWith('base-alt') ? '50' : '00';
 
                     if (dark) {
                         step = surface[1];
                     }
                 } else if (tui.includes('accent-opposite')) {
                     step = {
-                        light: {default: '950', hover: '750', pressed: '500'},
-                        dark: {default: '00', hover: '25', pressed: '50'},
+                        light: {default: '1000', hover: '800', pressed: '600'},
+                        dark: {default: '00', hover: '50', pressed: '100'},
                     }[theme][state];
                 } else if (tui.includes('text-')) {
                     const textRole = ['secondary', 'tertiary'].find((role) => tui.includes(role)) ?? 'primary';
 
                     step = {
-                        light: {primary: '900', secondary: '600', tertiary: '450'},
-                        dark: {primary: '00', secondary: '200', tertiary: '350'},
+                        light: {primary: '900', secondary: '600', tertiary: '400'},
+                        dark: {primary: '00', secondary: '200', tertiary: '300'},
                     }[theme][textRole];
                 }
 
@@ -321,7 +330,7 @@ export async function colorMapping(root) {
         ],
         webPolicy: {
             primary:
-                'Shared graphite-black-925 #131315 in light; graphite-black-50 #E9EAEA in dark. Hover is lighter and pressed is darker, as in current Taiga.',
+                'Shared graphite-black-950 #141414 in light; graphite-black-50 #F6F6F6 in dark. Hover is lighter and pressed is darker, as in current Taiga.',
             schoolAccent: '--tui-background-accent-2',
             actions: 'Neutral and shared by all schools.',
             states: 'Hover/pressed are draft web adaptations; communication colors alone do not define UI states.',

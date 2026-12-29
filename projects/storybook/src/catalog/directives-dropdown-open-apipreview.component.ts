@@ -1,31 +1,21 @@
-// Generated from demo/src/pages/directives/dropdown-open/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
-import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, TuiDropdown, TuiInput} from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [
-        FormsModule,
-        OtusMotionDirective,
-        TuiButton,
-        TuiDemo,
-        TuiDropdown,
-        TuiInput,
-    ],
+    imports: [FormsModule, OtusMotionDirective, TuiButton, TuiDropdown, TuiInput],
     templateUrl: './directives-dropdown-open-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected open = false;
+    @Input() protected open = false;
     protected input = '';
     protected enabledVariants = [true, 'getter this.input.length > 2'];
     protected enabledSelected = this.enabledVariants[0]!;
     protected readonly contentVariants = ['Template', 'Custom string'];
-    protected content = this.contentVariants[0]!;
+    @Input() protected content = this.contentVariants[0]!;
     protected readonly examples = [
         'Menu',
         'With custom host',

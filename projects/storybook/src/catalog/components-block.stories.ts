@@ -72,6 +72,9 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        appearance: {control: 'text'},
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
         size: {
             control: 'select',
             options: ['s', 'm', 'l'],
@@ -87,7 +90,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<label\n                [appearance]="appearance.appearance"\n                [iconEnd]="icons.iconEnd"\n                [iconStart]="icons.iconStart"\n                [tuiAppearanceFocus]="appearance.focus"\n                [tuiAppearanceMode]="appearance.mode"\n                [tuiAppearanceState]="appearance.state"\n                [tuiBlock]="size"\n            >\n                <span tuiTitle>\n                    tuiTitle\n                    <span tuiSubtitle>tuiSubtitle</span>\n                </span>\n                <input\n                    tuiSwitch\n                    type="checkbox"\n                    [(ngModel)]="value"\n                />\n            </label>',
+                code: '<label\n    [appearance]="appearance"\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [tuiBlock]="size"\n>\n    <span tuiTitle>\n        tuiTitle\n        <span tuiSubtitle>tuiSubtitle</span>\n    </span>\n    <input\n        tuiSwitch\n        type="checkbox"\n        [(ngModel)]="value"\n    />\n</label>\n',
                 language: 'html',
             },
         },

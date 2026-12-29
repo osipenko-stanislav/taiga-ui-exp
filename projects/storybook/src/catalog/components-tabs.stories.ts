@@ -125,7 +125,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-tabs-with-more\n                [itemsLimit]="itemsLimit"\n                [moreContent]="moreContent"\n                [size]="size"\n                [underline]="underline"\n                [(activeItemIndex)]="activeItemIndex"\n            >\n                @for (button of buttons; track button) {\n                    <button\n                        *tuiItem\n                        tuiTab\n                        type="button"\n                    >\n                        {{ button }}\n                    </button>\n                }\n            </tui-tabs-with-more>',
+                code: '<tui-tabs-with-more\n    [itemsLimit]="itemsLimit"\n    [moreContent]="moreContent"\n    [size]="size"\n    [underline]="underline"\n    [(activeItemIndex)]="activeItemIndex"\n>\n    @for (button of buttons; track button) {\n        <button\n            *tuiItem\n            tuiTab\n            type="button"\n        >\n            {{ button }}\n        </button>\n    }\n</tui-tabs-with-more>\n',
                 language: 'html',
             },
         },

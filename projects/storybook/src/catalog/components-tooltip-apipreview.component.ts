@@ -1,15 +1,12 @@
-// Generated from demo/src/pages/components/tooltip/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiIcon, type TuiSizeS} from '@taiga-ui/core';
 import {TuiTooltip} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [TuiDemo, TuiIcon, TuiTooltip],
+    imports: [TuiIcon, TuiTooltip],
     templateUrl: './components-tooltip-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = [
@@ -20,6 +17,6 @@ export default class Page {
         'Visibility',
     ];
     protected readonly sizeVariants: readonly TuiSizeS[] = ['s', 'm'];
-    protected size: TuiSizeS = 'm';
+    @Input() protected size: TuiSizeS = 'm';
     protected content = 'Tooltip text';
 }

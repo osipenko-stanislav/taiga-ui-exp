@@ -1,8 +1,7 @@
-// Generated from demo/src/pages/components/sheet-dialog/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
 import {Component, inject, type TemplateRef} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_SHEET_DIALOG_DEFAULT_OPTIONS,
     TuiSheetDialogService,
@@ -11,9 +10,9 @@ import {TuiButton, type TuiDialogContext, TuiNotificationService} from '@taiga-u
 import {TuiFloatingContainer} from '@taiga-ui/layout';
 import {switchMap} from 'rxjs';
 @Component({
-    imports: [OtusMotionDirective, TuiButton, TuiDemo, TuiFloatingContainer],
+    imports: [OtusMotionDirective, TuiButton, TuiFloatingContainer],
     templateUrl: './components-sheet-dialog-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     private readonly sheetDialogs = inject(TuiSheetDialogService);
@@ -29,10 +28,10 @@ export default class Page {
         'Address bar color',
     ];
     protected closable = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.closable;
-    protected appearance = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.appearance;
+    @Input() protected appearance = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.appearance;
     protected bar = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.bar;
     protected initial = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.initial;
-    protected stops = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.stops;
+    @Input() protected stops = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.stops;
     protected label = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.label;
     protected offset = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.offset;
     protected required = TUI_SHEET_DIALOG_DEFAULT_OPTIONS.required;

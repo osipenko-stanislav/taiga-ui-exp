@@ -1,17 +1,16 @@
-// Generated from demo/src/pages/components/progress-bar/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiLink, type TuiSizeXS, type TuiSizeXXL} from '@taiga-ui/core';
 import {TuiProgress} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiDemo, TuiLink, TuiProgress],
+    imports: [TuiLink, TuiProgress],
     templateUrl: './components-progress-bar-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
-    protected value = 6;
-    protected max = 10;
+    @Input() protected value = 6;
+    @Input() protected max = 10;
     protected readonly sizeVariants: ReadonlyArray<TuiSizeXS | TuiSizeXXL> = [
         'xs',
         's',
@@ -20,7 +19,7 @@ export default class Page {
         'xl',
         'xxl',
     ];
-    protected size = this.sizeVariants[2]!;
+    @Input() protected size = this.sizeVariants[2]!;
     protected readonly colorVariants: readonly string[] = [
         'var(--tui-background-accent-1)',
         'lightskyblue',
@@ -28,7 +27,7 @@ export default class Page {
         'rgba(74, 201, 155, 1)',
         'linear-gradient(to right, var(--tui-chart-categorical-02), var(--tui-chart-categorical-14), var(--tui-chart-categorical-12))',
     ];
-    protected color = this.colorVariants[0]!;
+    @Input() protected color = this.colorVariants[0]!;
     protected readonly examples = [
         'Basic',
         'Multicolor',

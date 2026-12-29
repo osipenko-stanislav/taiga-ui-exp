@@ -1,9 +1,6 @@
-@import '../../styles/utils.less';
-@import '../../styles/taiga-ui-theme.less';
 @import '../../../dist/otus-ui/styles/otus-ui.less';
-@import '../../styles/taiga-ui-fonts.less';
-@import '../../addon-mobile/styles/taiga-ui-mobile.less';
-@import '../../legacy/styles/taiga-ui-global.less';
+@import '@taiga-ui/addon-mobile/styles/taiga-ui-mobile.less';
+@import '@taiga-ui/legacy/styles/taiga-ui-global.less';
 @import (inline) '@taiga-ui/design-tokens/palette/gradient.css';
 
 // Angular's Webpack builder does not preprocess styles interpolated with TUI_VERSION.
@@ -12,6 +9,7 @@
 @import './page-shell/page-shell.component.less';
 
 @import './docs/docs.less';
+@import './example/typography.less';
 
 html,
 body {
@@ -21,10 +19,6 @@ body {
     font: var(--tui-typography-body-m);
     background: var(--tui-background-base);
     color: var(--tui-text-primary);
-}
-
-[data-design-system='otus'] {
-    font-family: 'Medeo', var(--tui-font-family-text), var(--tui-font-family-fallback);
 }
 
 tui-root main {

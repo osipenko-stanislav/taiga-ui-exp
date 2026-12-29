@@ -90,6 +90,7 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        appearance: {control: 'text'},
         src: {control: 'text', description: 'string'},
         badge: {control: 'text', description: 'string'},
         size: {
@@ -108,7 +109,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                [appearance]="appearance.appearance"\n                [badge]="badge"\n                [round]="round"\n                [size]="size"\n                [tuiAvatar]="\n                    src === \'@otus.outline.star-01-lined\' || src === \'MW\' ? src : \'@otus.outline.user-01-lined\'\n                "\n            >\n                @if (src.startsWith(\'https://\')) {\n                    <img\n                        alt=""\n                        [src]="src"\n                    />\n                }\n            </div>',
+                code: '<div\n    [appearance]="appearance"\n    [badge]="badge"\n    [round]="round"\n    [size]="size"\n    [tuiAvatar]="src === \'@otus.outline.star-01-lined\' || src === \'MW\' ? src : \'@otus.outline.user-01-lined\'"\n>\n    @if (src.startsWith(\'https://\')) {\n        <img\n            alt=""\n            [src]="src"\n        />\n    }\n</div>\n',
                 language: 'html',
             },
         },

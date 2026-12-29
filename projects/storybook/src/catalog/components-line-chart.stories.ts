@@ -149,7 +149,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-axes\n                class="axes"\n                [horizontalLines]="3"\n                [verticalLines]="5"\n            >\n                <tui-line-chart\n                    [dots]="dots"\n                    [filled]="filled"\n                    [height]="height"\n                    [smoothingFactor]="smoothingFactor"\n                    [value]="value"\n                    [width]="width"\n                    [x]="x"\n                    [xStringify]="xStringify"\n                    [y]="y"\n                    [yStringify]="yStringify"\n                />\n            </tui-axes>',
+                code: '<tui-axes\n    class="axes"\n    [horizontalLines]="3"\n    [verticalLines]="5"\n>\n    <tui-line-chart\n        [dots]="dots"\n        [filled]="filled"\n        [height]="height"\n        [smoothingFactor]="smoothingFactor"\n        [value]="value"\n        [width]="width"\n        [x]="x"\n        [xStringify]="xStringify"\n        [y]="y"\n        [yStringify]="yStringify"\n    />\n</tui-axes>\n',
                 language: 'html',
             },
         },

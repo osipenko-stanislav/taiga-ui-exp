@@ -1,4 +1,12 @@
 <h2>{{ heading() }}</h2>
+<a
+    rel="noopener"
+    target="_blank"
+    tuiLink
+    [href]="referenceUrl()"
+>
+    Сравнить с {{ effect() === 'icon-animation' ? 'lucide-animated' : 'Animate UI' }} ↗
+</a>
 <p class="t-intro">{{ purpose() }}</p>
 <div class="t-stage">
     <div class="t-specimen">
@@ -23,15 +31,22 @@
             }
             @case ('grid') {
                 <div
-                    class="t-sample t-grid"
-                    [otusMotion]="level()"
-                    [otusMotionEffect]="effect()"
-                    [otusMotionOptions]="options()"
-                    [otusMotionReplay]="revision()"
+                    appearance="secondary"
+                    tuiChip
+                    class="t-grid-status"
                 >
-                    @for (cell of cells; track cell) {
-                        <i></i>
-                    }
+                    <div
+                        class="t-sample t-grid"
+                        [otusMotion]="level()"
+                        [otusMotionEffect]="effect()"
+                        [otusMotionOptions]="options()"
+                        [otusMotionReplay]="revision()"
+                    >
+                        @for (cell of cells; track cell) {
+                            <i aria-hidden="true"></i>
+                        }
+                    </div>
+                    <span>Синхронизация</span>
                 </div>
             }
             @case ('scroll') {
@@ -55,16 +70,14 @@
             }
             @case ('height') {
                 <div
+                    tuiAppearance="floating"
                     class="t-sample t-height"
                     [otusMotion]="level()"
                     [otusMotionEffect]="effect()"
                     [otusMotionOptions]="options()"
                     [otusMotionReplay]="revision()"
                 >
-                    <section
-                        appearance="floating"
-                        tuiCardLarge="compact"
-                    >
+                    <section tuiCardLarge="compact">
                         <strong tuiTitle>Материалы курса</strong>
                         @if (changed()) {
                             <p>Лекции, задания и решения</p>
@@ -74,24 +87,31 @@
             }
             @case ('page') {
                 <div
+                    tuiAppearance="floating"
                     class="t-sample t-page"
                     [otusMotion]="level()"
                     [otusMotionEffect]="effect()"
                     [otusMotionOptions]="options()"
                     [otusMotionReplay]="revision()"
                 >
-                    <article
-                        appearance="floating"
-                        tuiCardLarge="compact"
-                    >
+                    <article tuiCardLarge="compact">
                         <strong tuiTitle>{{ changed() ? 'Практика' : 'Теория' }}</strong>
                         <p>{{ changed() ? 'Решите задачу' : 'Прочитайте главу' }}</p>
+                    </article>
+                    <article
+                        aria-hidden="true"
+                        inert
+                        tuiCardLarge="compact"
+                    >
+                        <strong tuiTitle>{{ changed() ? 'Теория' : 'Практика' }}</strong>
+                        <p>{{ changed() ? 'Прочитайте главу' : 'Решите задачу' }}</p>
                     </article>
                 </div>
             }
             @case ('text') {
                 <div
                     class="t-sample t-text"
+                    [class.t-typing]="effect() === 'typing'"
                     [otusMotion]="level()"
                     [otusMotionEffect]="effect()"
                     [otusMotionOptions]="options()"
@@ -155,6 +175,9 @@
             }
             @case ('image') {
                 <div
+                    aria-label="Увеличение фотографии команды"
+                    role="group"
+                    tabindex="0"
                     class="t-sample t-image"
                     [otusMotion]="level()"
                     [otusMotionEffect]="effect()"
@@ -168,22 +191,78 @@
                 </div>
             }
             @case ('icons') {
+                <button
+                    appearance="primary"
+                    tuiIconButton
+                    type="button"
+                    [attr.aria-label]="actionLabel()"
+                    [attr.aria-pressed]="effect() === 'toggle-transition' ? changed() : null"
+                    (click)="activate()"
+                >
+                    <span
+                        class="t-sample t-icons"
+                        [otusMotion]="level()"
+                        [otusMotionEffect]="effect()"
+                        [otusMotionOptions]="options()"
+                        [otusMotionReplay]="revision()"
+                    >
+                        <tui-icon [icon]="iconName()" />
+                        @if (effect() === 'copy-feedback' && revision() > 0) {
+                            <tui-icon
+                                aria-hidden="true"
+                                icon="@otus.outline.copy-01-lined"
+                                class="t-outgoing-icon"
+                            />
+                        }
+                    </span>
+                </button>
+            }
+            @case ('faces') {
+                <button
+                    aria-label="Продолжить"
+                    type="button"
+                    class="t-flip"
+                    (click)="activate()"
+                >
+                    <span
+                        class="t-sample t-faces"
+                        [otusMotion]="level()"
+                        [otusMotionEffect]="effect()"
+                        [otusMotionOptions]="options()"
+                        [otusMotionReplay]="revision()"
+                    >
+                        <span
+                            appearance="primary"
+                            tuiChip
+                        >
+                            Продолжить
+                        </span>
+                        <span
+                            appearance="secondary"
+                            aria-hidden="true"
+                            tuiChip
+                        >
+                            Дальше →
+                        </span>
+                    </span>
+                </button>
+            }
+            @case ('burst') {
                 <span
-                    class="t-sample t-icons"
+                    class="t-sample t-burst"
                     [otusMotion]="level()"
                     [otusMotionEffect]="effect()"
                     [otusMotionOptions]="options()"
                     [otusMotionReplay]="revision()"
                 >
                     <button
-                        appearance="primary"
+                        appearance="secondary"
+                        aria-label="Поблагодарить"
+                        iconStart="@otus.outline.heart-lined"
                         otusMotion="none"
+                        size="s"
                         tuiIconButton
                         type="button"
-                        [attr.aria-label]="actionLabel()"
-                        [attr.aria-pressed]="effect() === 'toggle-transition' ? changed() : null"
-                        [iconStart]="iconName()"
-                        (click)="activate()"
                     ></button>
                 </span>
             }
@@ -207,6 +286,7 @@
             @case ('surface') {
                 <div
                     class="t-sample t-surface"
+                    [attr.tabindex]="effect() === 'tilt' ? 0 : null"
                     [otusMotion]="level()"
                     [otusMotionEffect]="effect()"
                     [otusMotionOptions]="options()"
@@ -242,7 +322,9 @@
     {{
         experimental()
             ? 'Свои параметры · Сбросьте переключатель в Controls для возврата к профилю.'
-            : 'Параметры профиля Motion'
+            : referenceMode()
+              ? 'Параметры референса'
+              : 'Параметры профиля Motion'
     }}
 </p>
 <section class="t-source">

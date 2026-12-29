@@ -83,7 +83,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-badged-content [style.--tui-radius]="radius">\n                <tui-badge-notification tuiSlot="top">1</tui-badge-notification>\n                <div\n                    size="l"\n                    tuiAvatar="@otus.outline.user-01-lined"\n                    [round]="radius === \'50%\'"\n                >\n                    <img\n                        alt=""\n                        src="https://avatars.githubusercontent.com/u/11832552"\n                    />\n                </div>\n            </tui-badged-content>',
+                code: '<tui-badged-content [style.--tui-radius]="radius">\n    <tui-badge-notification tuiSlot="top">1</tui-badge-notification>\n    <div\n        size="l"\n        tuiAvatar="@otus.outline.user-01-lined"\n        [round]="radius === \'50%\'"\n    >\n        <img\n            alt=""\n            src="https://avatars.githubusercontent.com/u/11832552"\n        />\n    </div>\n</tui-badged-content>\n',
                 language: 'html',
             },
         },

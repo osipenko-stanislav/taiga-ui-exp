@@ -1,15 +1,12 @@
-// Generated from demo/src/pages/components/input-color/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component, inject} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TUI_INPUT_COLOR_OPTIONS, TuiInputColor} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInputColor],
+    imports: [ReactiveFormsModule, TuiInputColor],
     templateUrl: './components-input-color-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
     protected readonly control = new FormControl();
@@ -18,5 +15,13 @@ export default class PageComponent {
     protected readonly aligns = ['start', 'end'] as const;
     protected align = this.options.align;
     protected readonly formats = ['hex', 'hexa'] as const;
-    protected format = this.options.format;
+    @Input() protected format = this.options.format;
+    @Input() invalid = false;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
 }

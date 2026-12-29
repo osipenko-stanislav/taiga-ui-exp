@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Variables — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Страница о CSS-переменных Taiga UI, которые можно переопределять на любом уровне DOM.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Изучите её, чтобы изменить отступы, скругления и другие визуальные параметры без правки компонентов.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/variables',
+            usageUrl: 'https://taiga-ui.dev/customization/variables',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/customization/variables',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/variables/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

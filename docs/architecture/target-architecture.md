@@ -18,8 +18,9 @@ Taiga напрямую.
 Модуль входит в основной пакет. [Границы модуля и адаптеров](../../OTUS_UI_ARCHITECTURE.md) определяют, где добавлять
 механики и как отделять их от интеграции с Taiga.
 
-Consumer подключает стили и школьные темы из собранного пакета. Файл `styles/themes.less` использует общую генерацию
-цветов для `data-brand` и `tuiTheme`. Storybook получает те же значения из палитры рабочего пространства.
+Storybook и Consumer подключают `styles/otus-ui.less` из собранного пакета. Область оформления задаётся атрибутом
+`data-design-system="otus"` на `tui-root`. Файл `styles/themes.less` связывает цвета с `data-brand` и `tuiTheme`, а
+`styles/mapping.less` сопоставляет типографику и размеры с публичными переменными Taiga.
 
 ## Storybook
 

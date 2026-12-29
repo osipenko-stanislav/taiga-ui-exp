@@ -94,6 +94,8 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
         size: {
             control: 'select',
             options: ['l', 'm', 's', 'xs'],
@@ -111,7 +113,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<span\n                tuiThumbnailCard\n                [iconEnd]="controlIcons.iconEnd"\n                [iconStart]="controlIcons.iconStart"\n                [paymentSystem]="paymentSystem"\n                [size]="size"\n                [style.background]="background"\n            >\n                {{ contentProjection }}\n            </span>\n        \n        \n\n        <h3>Content projection</h3>\n        \n        <tui-doc-code [code]="`<span tuiThumbnailCard>${contentProjection}</span>`" />',
+                code: '<span\n    tuiThumbnailCard\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [paymentSystem]="paymentSystem"\n    [size]="size"\n    [style.background]="background"\n>\n    {{ contentProjection }}\n</span>\n',
                 language: 'html',
             },
         },

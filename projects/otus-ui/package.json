@@ -3,6 +3,12 @@
     "version": "0.1.0",
     "description": "OTUS UI design system for Angular applications",
     "license": "UNLICENSED",
+    "sideEffects": [
+        "styles/*.less"
+    ],
+    "dependencies": {
+        "motion-dom": "15.0.2"
+    },
     "peerDependencies": {
         "@angular/common": ">=19.0.0",
         "@angular/core": ">=19.0.0",
@@ -13,6 +19,5 @@
         "@taiga-ui/styles": "5.27.0",
         "rxjs": ">=7.0.0",
         "tslib": ">=2.8.1"
-    },
-    "sideEffects": ["styles/*.less"]
+    }
 }

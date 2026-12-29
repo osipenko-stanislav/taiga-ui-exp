@@ -3,11 +3,10 @@ import {expect, test} from '@playwright/test';
 test('all button sizes use Medeo Medium while body and headings keep their weights', async ({
     page,
 }) => {
-    await page.goto(
-        '/iframe.html?id=components-buttons-button--example-1&viewMode=story',
-    );
-
     for (const size of ['xs', 's', 'm', 'l']) {
+        await page.goto(
+            `/iframe.html?id=components-button--playground&viewMode=story&args=size:${size}`,
+        );
         const button = page.locator(`button[tuiButton][data-size="${size}"]`).first();
 
         await expect(button).toHaveCSS('font-weight', '500');
@@ -27,7 +26,7 @@ test('all button sizes use Medeo Medium while body and headings keep their weigh
             Array.from(document.fonts).some(
                 (font) =>
                     font.family === 'Medeo' &&
-                    font.weight === '500' &&
+                    font.weight === '100 900' &&
                     font.status === 'loaded',
             ),
         ),

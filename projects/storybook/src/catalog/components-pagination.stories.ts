@@ -121,7 +121,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-pagination\n                [activePadding]="activePadding"\n                [focusable]="focusable"\n                [length]="length"\n                [sidePadding]="sidePadding"\n                [size]="size"\n                [(index)]="index"\n            />',
+                code: '<tui-pagination\n    [activePadding]="activePadding"\n    [focusable]="focusable"\n    [length]="length"\n    [sidePadding]="sidePadding"\n    [size]="size"\n    [(index)]="index"\n/>\n',
                 language: 'html',
             },
         },

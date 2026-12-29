@@ -1,13 +1,12 @@
-// Generated from demo/src/pages/components/arc-chart/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiArcChart} from '@taiga-ui/addon-charts';
 import {type TuiSizeXL} from '@taiga-ui/core';
 @Component({
-    imports: [TuiArcChart, TuiDemo],
+    imports: [TuiArcChart],
     templateUrl: './components-arc-chart-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = ['Sizes', 'Stacked'];
@@ -16,12 +15,12 @@ export default class Page {
         [40, 30, 20, 10],
         [13769, 10172, 3018, 2592],
     ];
-    protected value = this.valueVariants[0]!;
+    @Input() protected value = this.valueVariants[0]!;
     protected readonly maxVariants = [100, 10000, 50000];
-    protected max = this.maxVariants[0]!;
+    @Input() protected max = this.maxVariants[0]!;
     protected readonly sizeVariants: readonly TuiSizeXL[] = ['m', 'l', 'xl'];
-    protected size = this.sizeVariants[0]!;
-    protected minLabel = '0%';
-    protected maxLabel = '100%';
-    protected activeItemIndex = Number.NaN;
+    @Input() protected size = this.sizeVariants[0]!;
+    @Input() protected minLabel = '0%';
+    @Input() protected maxLabel = '100%';
+    @Input() protected activeItemIndex = Number.NaN;
 }

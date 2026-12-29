@@ -82,7 +82,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-textfield [style.width.rem]="15">\n                <label tuiLabel>Current slide</label>\n                <input\n                    tuiInputNumber\n                    [max]="2"\n                    [min]="0"\n                    [step]="1"\n                    [(ngModel)]="current"\n                />\n            </tui-textfield>\n            <p [tuiSlides]="direction">\n                @for (_ of \'-\'.repeat(3); track $index) {\n                    @if ($index === current) {\n                        <div>Slide #{{ $index }}</div>\n                    }\n                }\n            </p>',
+                code: '<tui-textfield [style.width.rem]="15">\n    <label tuiLabel>Current slide</label>\n    <input\n        tuiInputNumber\n        [max]="2"\n        [min]="0"\n        [step]="1"\n        [(ngModel)]="current"\n    />\n</tui-textfield>\n<p [tuiSlides]="direction">\n    @for (_ of \'-\'.repeat(3); track $index) {\n        @if ($index === current) {\n            <div>Slide #{{ $index }}</div>\n        }\n    }\n</p>\n',
                 language: 'html',
             },
         },

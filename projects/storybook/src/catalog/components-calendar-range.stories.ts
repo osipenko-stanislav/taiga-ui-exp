@@ -133,9 +133,7 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
         documentationPropertyRangeChange: fn(),
     },
-    argTypes: {
-        documentationPropertyRangeChange: {control: false, action: 'rangeChange'},
-    },
+    argTypes: {},
 
     parameters: {
         catalog: {
@@ -145,7 +143,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-calendar-range\n                [defaultViewedMonth]="defaultViewedMonth"\n                [disabledItemHandler]="disabledItemHandler"\n                [items]="items"\n                [markerHandler]="markerHandler"\n                [max]="max"\n                [maxLength]="maxLength"\n                [min]="min"\n                [minLength]="minLength"\n                [(month)]="month"\n                (valueChange)="documentationPropertyRangeChange.emitEvent($event)"\n            />',
+                code: '<tui-calendar-range\n    [defaultViewedMonth]="defaultViewedMonth"\n    [disabledItemHandler]="disabledItemHandler"\n    [items]="items"\n    [markerHandler]="markerHandler"\n    [max]="max"\n    [maxLength]="maxLength"\n    [min]="min"\n    [minLength]="minLength"\n    [(month)]="month"\n    (valueChange)="selectedRange = $event"\n/>\n@if (selectedRange != null) { <output>Диапазон: {{ selectedRange }}</output> }\n',
                 language: 'html',
             },
         },

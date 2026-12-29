@@ -177,8 +177,10 @@ the HTML template in the `.html` file (unless the component is trivial and alrea
 
 ### Minimal, Complete Changes
 
-These project-specific practices adapt the useful parts of
-[Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md):
+Always apply `$ponytail` (`~/.codex/skills/ponytail/SKILL.md`) to every project task without asking for approval. Read
+it once per session and use `full` unless the user explicitly changes the level or disables it. Conserve tokens and
+usage limits by reading only relevant context, avoiding redundant tool calls, and keeping responses concise. Preserve
+all required checks and follow the project rules below.
 
 - Before editing shared code or tokens, trace affected consumers, theme scopes, exports, stories, generated assets, and
   tests. Inspect the surrounding implementation as well as the diff; check both default and overridden configurations.
@@ -218,22 +220,6 @@ restyling components:
 
 Prefer simple conditions, shallow CSS selectors, and tests of observable behavior. Judge a change by both the resulting
 appearance and how easily Taiga UI can be updated afterward; a small diff alone does not guarantee a safe change.
-
-## Storybook documentation rules
-
-- Keep each component group structured as `Docs`, `Playground`, `Example 1`, `Example 2` and later examples. Preserve
-  legacy story IDs when renaming a visible story. Generated API Preview stories use the visible name `Playground`.
-- Put interactive properties in Storybook Controls. Canvas content must show the component and its documentation, not a
-  second settings panel. API tables in generated previews are read-only.
-- Keep variants and states in separate stories. Do not compress unrelated states into one horizontal example row.
-- Store component-specific descriptions in `projects/storybook/src/docs/page-metadata.ts`. The catalog fallback must
-  provide a useful purpose-oriented description for every generated component.
-- Source blocks must use the current story's `parameters.docs.source.code`. Do not reuse Button source for another
-  component. Follow the Carbon order of preview, code block, then copy and visibility actions below the block.
-- Change `projects/storybook/scripts/generate-catalog.mjs`, `projects/storybook/scripts/page-previews.mjs` or the shared
-  Docs components for structural changes. Regenerate the catalog instead of editing `projects/storybook/src/generated`.
-- Verify changed documentation with TypeScript and focused Storybook browser checks. Check both the Controls panel and
-  the canvas, including mobile width when the layout changes.
 
 ## Deprecated APIs
 
@@ -290,8 +276,9 @@ By following these updated guidelines you will build modern Angular applications
   в Directives — публичные директивы, в Components — применение в компонентах.
 - Presets описывают семантические комбинации, Patterns — повторяемые задачи, Blocks — готовые композиции. Resources
   ведёт к Figma, GitHub и истории изменений. Добавляйте разделы по мере появления содержания.
-- Пишите по-русски, оставляйте имена API и код на английском. Ссылайтесь на документацию Taiga для штатных возможностей.
-  Связывайте страницы ссылками и сохраняйте Docs shell.
+- Для создания, обновления и ревью документации компонентов применяйте проектный скилл
+  [otus-component-documentation](.agents/skills/otus-component-documentation/SKILL.md). Единый источник правил —
+  [стандарт документации](projects/storybook/DOCUMENTATION_RULES.md).
 
 ## OTUS Motion
 

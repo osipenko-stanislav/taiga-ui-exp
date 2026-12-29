@@ -1,15 +1,14 @@
-// Generated from demo/src/pages/components/line-days-chart/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component, computed, inject} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiAxes, TuiLineDaysChart} from '@taiga-ui/addon-charts';
 import {type TuiContext, TuiDay, type TuiStringHandler} from '@taiga-ui/cdk';
 import {TUI_MONTHS} from '@taiga-ui/core';
 import {type PolymorpheusContent} from '@taiga-ui/polymorpheus';
 @Component({
-    imports: [TuiAxes, TuiDemo, TuiLineDaysChart],
+    imports: [TuiAxes, TuiLineDaysChart],
     templateUrl: './components-line-days-chart-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly months = inject(TUI_MONTHS);
@@ -34,7 +33,7 @@ export default class Page {
             [new TuiDay(2020, 1, 27), 10],
         ],
     ];
-    protected value = this.valueVariants[0]!;
+    @Input() protected value = this.valueVariants[0]!;
     protected readonly labels = computed(() =>
         Array.from({length: 4}, (_, i) => this.months()?.[i] ?? ''),
     );
@@ -49,11 +48,11 @@ export default class Page {
         ({$implicit}: {$implicit: [TuiDay, number]}) =>
             `${this.months()?.[$implicit[0].month]}, ${$implicit[0].day}\n${(10 * $implicit[1]).toLocaleString('en-US', {maximumFractionDigits: 0})} $`,
     ]);
-    protected yStringify: TuiStringHandler<number> | null = null;
+    @Input() protected yStringify: TuiStringHandler<number> | null = null;
     protected xStringify: TuiStringHandler<TuiDay> | null = null;
     protected hintContent: PolymorpheusContent<TuiContext<[TuiDay, number]>> = '';
-    protected dots = false;
-    protected smoothingFactor = 0;
-    protected y = 0;
-    protected height = 200;
+    @Input() protected dots = false;
+    @Input() protected smoothingFactor = 0;
+    @Input() protected y = 0;
+    @Input() protected height = 200;
 }

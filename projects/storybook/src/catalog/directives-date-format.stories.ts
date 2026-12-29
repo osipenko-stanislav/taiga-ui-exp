@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'DateFormat — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива задаёт формат отображения даты в полях TuiInputDate и TuiInputDateTime.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужен нестандартный порядок дня, месяца и года в поле ввода даты.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiDateFormat',
+                    type: 'TuiDateFormatSettings',
+                    defaultValue: '—',
+                    description: 'Порядок и разделители частей даты: дня, месяца и года.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/date-format',
+            usageUrl: 'https://taiga-ui.dev/directives/date-format',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/date-format',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/date-format/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

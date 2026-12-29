@@ -11,7 +11,53 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Fade — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива плавно скрывает переполненный контент с помощью маски.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для однострочного или многострочного текста, который обрезается по краям контейнера.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiFade',
+                    type: 'TuiOrientation',
+                    defaultValue: "'vertical'",
+                    description:
+                        'Направление затухания: вертикальное или горизонтальное.',
+                },
+                {
+                    name: 'tuiFadeHeight',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Высота строки, обязательна для многострочного текста.',
+                },
+                {
+                    name: 'tuiFadeOffset',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Отступ от края, с которого начинается затухание.',
+                },
+                {
+                    name: 'tuiFadeSize',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Размер области затухания.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/fade',
+            usageUrl: 'https://taiga-ui.dev/directives/fade',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/fade',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/fade/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -57,7 +103,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                tuiFade\n                class="fade"\n                [tuiFadeHeight]="lineHeight"\n                [tuiFadeOffset]="offset"\n                [tuiFadeSize]="size"\n            >\n                I am a very long text with\n                <code>white-space: nowrap</code>\n                that fades\n            </div>',
+                code: '<div\n    tuiFade\n    class="fade"\n    [tuiFadeHeight]="lineHeight"\n    [tuiFadeOffset]="offset"\n    [tuiFadeSize]="size"\n>\n    I am a very long text with\n    <code>white-space: nowrap</code>\n    that fades\n</div>\n',
                 language: 'html',
             },
         },

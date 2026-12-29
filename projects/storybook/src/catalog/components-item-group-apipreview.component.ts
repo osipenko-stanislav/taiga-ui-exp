@@ -1,15 +1,14 @@
-// Generated from demo/src/pages/components/item-group/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiChip} from '@taiga-ui/kit';
 import {TuiItemGroup} from '@taiga-ui/layout';
 @Component({
     selector: 'example-chip',
-    imports: [FormsModule, TuiChip, TuiDemo, TuiItemGroup],
+    imports: [FormsModule, TuiChip, TuiItemGroup],
     templateUrl: './components-item-group-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly examples = [
@@ -35,6 +34,6 @@ export default class Example {
         'Smoking allowed',
     ];
     protected selected = this.chips[7];
-    protected horizontal = false;
-    protected autoscroll = false;
+    @Input() protected horizontal = false;
+    @Input() protected autoscroll = false;
 }

@@ -1,0 +1,7 @@
+<td [style.font]="'var(' + tuiFont() + ')'"><ng-content /></td>
+<td>
+    <code>{{ tuiFont() }}</code>
+</td>
+@for (metric of metrics(); track $index) {
+    <td>{{ metric }}</td>
+}

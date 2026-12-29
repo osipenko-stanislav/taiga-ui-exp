@@ -1,8 +1,7 @@
-// Generated from demo/src/pages/components/filter/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TUI_FALSE_HANDLER, type TuiBooleanHandler, type TuiHandler} from '@taiga-ui/cdk';
 import {type TuiSizeL, type TuiSizeS} from '@taiga-ui/core';
 import {TuiFilter} from '@taiga-ui/kit';
@@ -19,9 +18,9 @@ class ItemWithBadge {
     }
 }
 @Component({
-    imports: [ReactiveFormsModule, TuiDemo, TuiFilter],
+    imports: [ReactiveFormsModule, TuiFilter],
     templateUrl: './components-filter-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected initialItems = ['Alex Inkin', 'Roman Sedov'];
@@ -51,5 +50,6 @@ export default class Page {
     protected items = this.itemsVariants[0]!;
     protected control = new FormControl(this.initialItems);
     protected readonly sizeVariants: ReadonlyArray<TuiSizeL | TuiSizeS> = ['s', 'm', 'l'];
-    protected size = this.sizeVariants[2]!;
+    @Input() protected size = this.sizeVariants[2]!;
+    protected lastItem: unknown;
 }

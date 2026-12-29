@@ -11,7 +11,47 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'FilterByInput — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп фильтрует список по значению, введённому в текстовое поле.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его для поиска в выпадающих списках и автодополнения, когда список нужно сужать по мере ввода.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiFilterByInput',
+                    type: 'T[] | ReadonlyArray<readonly T[]>',
+                    defaultValue: '—',
+                    description: 'Возвращает отфильтрованный список или список групп.',
+                },
+                {
+                    name: 'items',
+                    type: 'T[] | ReadonlyArray<readonly T[]>',
+                    defaultValue: '—',
+                    description: 'Исходный список или список групп для фильтрации.',
+                },
+                {
+                    name: 'filter',
+                    type: 'TuiFilterByInputOptions<T>["filter"]',
+                    defaultValue: '—',
+                    description:
+                        'Функция фильтрации, по умолчанию ищет по введённому тексту.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/filter-by-input',
+            usageUrl: 'https://taiga-ui.dev/pipes/filter-by-input',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/filter-by-input',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/filter-by-input/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

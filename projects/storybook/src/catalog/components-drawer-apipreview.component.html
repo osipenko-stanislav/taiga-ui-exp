@@ -6,7 +6,6 @@
 >
     Open
 </button>
-
 <tui-drawer
     *tuiPopup="open()"
     [direction]="direction"
@@ -27,7 +26,6 @@
             </div>
         </h2>
     </header>
-
     <p>
         Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate perspiciatis exercitationem nemo velit
         aliquam voluptates non porro, vel, nihil laudantium sapiente ex omnis corrupti assumenda voluptatibus,
@@ -36,7 +34,6 @@
         officiis, impedit dolorem? Vel itaque temporibus nihil quia? Provident earum aperiam autem veritatis hic
         doloremque unde nesciunt accusantium nisi corrupti.
     </p>
-
     <footer>
         <button
             appearance="secondary"
@@ -48,47 +45,3 @@
         </button>
     </footer>
 </tui-drawer>
-<div
-    context="true"
-    name="[direction]"
-    tuiDocAPIItem
-    type="TuiHorizontalDirection"
-    [items]="directionVariants"
-    [(value)]="direction"
->
-    drawer opening direction
-</div>
-
-<div
-    context="true"
-    name="[overlay]"
-    tuiDocAPIItem
-    type="boolean"
-    [(value)]="overlay"
->
-    show overlay underneath the drawer
-</div>
-
-<div context="true">
-    <div
-        context="true"
-        name="header"
-        tuiDocAPIItem
-        type="string"
-    >
-        custom drawer header. Use the
-        <code>&lt;header&gt;</code>
-        tag inside the drawer.
-    </div>
-
-    <div
-        context="true"
-        name="footer"
-        tuiDocAPIItem
-        type="string"
-    >
-        custom drawer footer. Use the
-        <code>&lt;footer&gt;</code>
-        tag inside the drawer.
-    </div>
-</div>

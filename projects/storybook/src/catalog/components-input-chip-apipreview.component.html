@@ -1,68 +1,18 @@
 <tui-textfield
     multi
-    [iconEnd]="icons.iconEnd"
-    [iconStart]="icons.iconStart"
-    [invalid]="controlDoc.invalid"
-    [rows]="textfieldDoc.rows"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
-    [tuiTextfieldSize]="textfieldDoc.size"
+    [iconEnd]="iconEnd"
+    [iconStart]="iconStart"
+    [invalid]="invalid"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
 >
     <input
         placeholder="Enter"
         tuiInputChip
         [formControl]="control"
-        [readonly]="controlDoc.readonly"
+        [readonly]="readonly"
         [separator]="separator"
-        [tuiDisabled]="controlDoc.disabled"
         [unique]="unique"
     />
     <tui-input-chip *tuiItem />
 </tui-textfield>
-<div context="true">
-    <div
-        context="true"
-        name="[unique]"
-        tuiDocAPIItem
-        type="boolean"
-        [(value)]="unique"
-    >
-        ability to enter unique or non-unique tags
-    </div>
-    <div
-        context="true"
-        name="[separator]"
-        tuiDocAPIItem
-        type="string"
-        [(value)]="separator"
-    >
-        string or RegExp to separate tags
-    </div>
-</div>
-
-<div
-    #textfieldDoc
-    context="true"
-    tuiDocTextfield
-    [hiddenOptions]="[]"
-></div>
-
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-
-<div
-    #icons
-    context="true"
-    tuiDocIcons
-></div>
-
-<div
-    #controlDoc
-    context="true"
-    tuiDocControl
-></div>

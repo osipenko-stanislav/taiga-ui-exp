@@ -102,7 +102,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                tuiButton\n                type="button"\n                (click)="onClick()"\n            >\n                Show\n            </button>\n        \n        <p>\n            You can pass\n            <code>data: TuiConfirmData</code>\n            when opening a dialog to customize it\n        </p>',
+                code: '<button\n    tuiButton\n    type="button"\n    (click)="onClick()"\n>\n    Show\n</button>\n',
                 language: 'html',
             },
         },

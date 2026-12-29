@@ -1,14 +1,13 @@
-// Generated from demo/src/pages/components/breadcrumbs/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component, inject} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiItem} from '@taiga-ui/cdk';
 import {TuiLink, type TuiSizeL} from '@taiga-ui/core';
 import {TUI_BREADCRUMBS_OPTIONS, TuiBreadcrumbs} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiBreadcrumbs, TuiDemo, TuiItem, TuiLink],
+    imports: [TuiBreadcrumbs, TuiItem, TuiLink],
     templateUrl: './components-breadcrumbs-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     private readonly options = inject(TUI_BREADCRUMBS_OPTIONS);
@@ -24,6 +23,6 @@ export default class Example {
         'Item 8',
     ];
     protected readonly sizeVariants: readonly TuiSizeL[] = ['m', 'l'];
-    protected size = this.options.size;
-    protected itemsLimit = this.options.itemsLimit;
+    @Input() protected size = this.options.size;
+    @Input() protected itemsLimit = this.options.itemsLimit;
 }

@@ -1,8 +1,6 @@
-// Generated from demo/src/pages/components/calendar-experimental/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component, inject} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_FALSE_HANDLER,
     TUI_FIRST_DAY,
@@ -14,12 +12,11 @@ import {
 import {TuiTitle} from '@taiga-ui/core';
 import {TUI_MONTH_OPTIONS, TuiCalendar} from '@taiga-ui/experimental';
 @Component({
-    imports: [TuiCalendar, TuiDemo, TuiTitle],
+    imports: [TuiCalendar, TuiTitle],
     templateUrl: './components-calendar-experimental-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
-    protected readonly routes = DemoRoute;
     protected readonly options = inject(TUI_MONTH_OPTIONS);
     protected readonly months = [
         new TuiMonth(2021, 1),
@@ -28,9 +25,9 @@ export default class Example {
     ] as const;
     protected month = this.months[0];
     protected readonly views = ['day', 'month', 'year'] as const;
-    protected view = this.views[0];
-    protected showAdjacent = this.options.showAdjacent;
-    protected showWeek = this.options.showWeek;
+    @Input() protected view = this.views[0];
+    @Input() protected showAdjacent = this.options.showAdjacent;
+    @Input() protected showWeek = this.options.showWeek;
     protected readonly minVariants = [
         TUI_FIRST_DAY,
         new TuiDay(2017, 2, 5),

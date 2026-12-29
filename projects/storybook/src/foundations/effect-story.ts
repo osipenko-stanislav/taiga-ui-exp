@@ -5,12 +5,13 @@ import {
     type OtusMotionSetting,
 } from '@otus-ui/core';
 
+import {motionReference} from './motion-references';
 import {EffectExample, effectCode} from './effect-example.component';
 import {type samples} from './effect-examples';
 
 export type EffectArgs = {
     -readonly [K in keyof OtusMotionOptions]: OtusMotionOptions[K];
-} & {level: OtusMotionSetting | ''; experimental: boolean};
+} & {level: OtusMotionSetting | ''; experimental: boolean; reference: boolean};
 type Parameter = keyof OtusMotionOptions;
 
 const defaults = {
@@ -30,7 +31,7 @@ const defaults = {
 const controls = {
     duration: ['Длительность, мс', 0, 2400],
     delay: ['Задержка, мс', 0, 1000],
-    distance: ['Амплитуда', 0, 64],
+    distance: ['Амплитуда', 0, 150],
     scale: ['Масштаб', 1, 2, 0.05],
     stiffness: ['Жёсткость', 10, 600],
     damping: ['Затухание', 1, 80],
@@ -52,6 +53,13 @@ export function effectStory(
             options: ['', 'minimal', 'medium', 'expressive', 'none'],
         },
     };
+    const reference = motionReference(effect);
+    if (reference.options)
+        argTypes.reference = {
+            name: 'Параметры референса',
+            control: 'boolean',
+            if: {arg: 'experimental', truthy: false},
+        };
     if (parameters.length)
         argTypes.experimental = {name: 'Свои параметры', control: 'boolean'};
     for (const key of parameters) {
@@ -84,6 +92,7 @@ export function effectStory(
         decorators: [moduleMetadata({imports: [EffectExample]})],
         args: {
             level: '',
+            ...(reference.options ? {reference: false} : {}),
             ...(parameters.length ? {experimental: false} : {}),
             ...Object.fromEntries(parameters.map((key) => [key, defaults[key]])),
         },
@@ -97,10 +106,12 @@ export function effectStory(
                 purpose,
                 options: args.experimental
                     ? Object.fromEntries(parameters.map((key) => [key, args[key]]))
-                    : {},
+                    : args.reference
+                      ? (reference.options ?? {})
+                      : {},
             },
             template:
-                '<otus-effect-example [effect]="effect" [sample]="sample" [heading]="name" [purpose]="purpose" [options]="options" [level]="level" [experimental]="experimental" />',
+                '<otus-effect-example [effect]="effect" [sample]="sample" [heading]="name" [purpose]="purpose" [options]="options" [level]="level" [experimental]="experimental" [referenceMode]="reference && !experimental" />',
         }),
         parameters: {
             docs: {

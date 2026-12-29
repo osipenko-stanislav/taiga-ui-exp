@@ -76,6 +76,13 @@ export default meta;
 type Story = StoryObj<Record<string, unknown>>;
 
 export const ApiPreview: Story = {
+    argTypes: {
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
+    },
     name: 'Playground',
     loaders: [
         async () => ({
@@ -100,7 +107,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    <input\n                        placeholder="Month"\n                        tuiInputMonth\n                        [formControl]="control"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n\n                    <tui-calendar-month\n                        *tuiDropdown\n                        [disabledItemHandler]="disabledItemHandler"\n                        [max]="max"\n                        [min]="min"\n                        [(year)]="year"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    <input\n        placeholder="Month"\n        tuiInputMonth\n        [formControl]="control"\n        [readonly]="readonly"\n    />\n    <tui-calendar-month\n        *tuiDropdown\n        [disabledItemHandler]="disabledItemHandler"\n        [max]="max"\n        [min]="min"\n        [(year)]="year"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

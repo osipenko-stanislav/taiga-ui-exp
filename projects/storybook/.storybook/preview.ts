@@ -76,6 +76,7 @@ const preview: Preview = {
                     {value: 'otus-tech', title: 'otus-tech'},
                     {value: 'otus-design', title: 'otus-design'},
                     {value: 'otus-nature', title: 'otus-nature'},
+                    {value: 'otus-business', title: 'otus-business'},
                 ],
                 dynamicTitle: true,
             },

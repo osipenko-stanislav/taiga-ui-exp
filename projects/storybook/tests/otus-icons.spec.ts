@@ -42,7 +42,7 @@ test('examples and built-in controls load only the OTUS icon sets', async ({page
 
     for (const id of [
         'components-button--with-icons',
-        'components-buttons-button--example-3',
+        'components-button--secondary',
         'components-icon--api-preview',
         'components-icon--example-4',
         'components-icon--example-8',

@@ -169,7 +169,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-calendar\n                new\n                [disabledItemHandler]="disabledItemHandler"\n                [max]="max"\n                [min]="min"\n                [showAdjacent]="showAdjacent"\n                [showWeek]="showWeek"\n                [style.inline-size.rem]="20"\n                [(month)]="month"\n                [(view)]="view"\n            />',
+                code: '<tui-calendar\n    new\n    [disabledItemHandler]="disabledItemHandler"\n    [max]="max"\n    [min]="min"\n    [showAdjacent]="showAdjacent"\n    [showWeek]="showWeek"\n    [style.inline-size.rem]="20"\n    [(month)]="month"\n    [(view)]="view"\n/>\n',
                 language: 'html',
             },
         },

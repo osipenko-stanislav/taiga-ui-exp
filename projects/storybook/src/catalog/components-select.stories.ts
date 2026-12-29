@@ -74,6 +74,14 @@ export default meta;
 type Story = StoryObj<Record<string, unknown>>;
 
 export const ApiPreview: Story = {
+    argTypes: {
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        dropdownOpen: {control: 'boolean'},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
+    },
     name: 'Playground',
     loaders: [
         async () => ({
@@ -97,7 +105,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                @let showPlaceholder = textfieldDoc.size === \'s\' || !control.value;\n                <tui-textfield\n                    tuiChevron\n                    [content]="control.value && textfieldDoc.content"\n                    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"\n                    [identityMatcher]="itemsHandlers.identityMatcher()"\n                    [invalid]="controlDoc.invalid"\n                    [stringify]="itemsHandlers.stringify()"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiDropdownAlign]="dropdown.align"\n                    [tuiDropdownAppearance]="dropdown.appearance"\n                    [tuiDropdownDirection]="dropdown.direction"\n                    [tuiDropdownLimitWidth]="dropdown.limitWidth"\n                    [tuiDropdownMaxHeight]="dropdown.maxHeight"\n                    [tuiDropdownMinHeight]="dropdown.minHeight"\n                    [tuiDropdownOffset]="dropdown.offset"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                    [(open)]="dropdown.open"\n                >\n                    @if (!showPlaceholder) {\n                        <label tuiLabel>Choose country</label>\n                    }\n\n                    <input\n                        tuiSelect\n                        [formControl]="control"\n                        [placeholder]="showPlaceholder ? \'Choose country\' : \'\'"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n\n                    <tui-data-list-wrapper\n                        *tuiDropdown\n                        [items]="countries()"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '@let showPlaceholder = fieldSize === \'s\' || !control.value;\n<tui-textfield\n    tuiChevron\n    [invalid]="invalid"\n    [stringify]="countryName"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n    [(open)]="dropdownOpen"\n>\n    @if (!showPlaceholder) {\n        <label tuiLabel>Choose country</label>\n    }\n    <input\n        tuiSelect\n        [formControl]="control"\n        [placeholder]="showPlaceholder ? \'Choose country\' : \'\'"\n        [readonly]="readonly"\n    />\n    <tui-data-list-wrapper\n        *tuiDropdown\n        [items]="countries()"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

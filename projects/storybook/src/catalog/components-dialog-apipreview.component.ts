@@ -1,9 +1,7 @@
-// Generated from demo/src/pages/components/dialog/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
 import {Component, inject, type TemplateRef} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiAutoFocus} from '@taiga-ui/cdk';
 import {
     TUI_DIALOG_OPTIONS,
@@ -16,15 +14,14 @@ import {
 import {TuiForm} from '@taiga-ui/layout';
 import {switchMap} from 'rxjs';
 @Component({
-    imports: [TuiAutoFocus, OtusMotionDirective, TuiButton, TuiDemo, TuiForm, TuiInput],
+    imports: [TuiAutoFocus, OtusMotionDirective, TuiButton, TuiForm, TuiInput],
     templateUrl: './components-dialog-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page extends Array {
     private readonly alerts = inject(TuiNotificationService);
     private readonly dialogs = inject(TuiDialogService);
     private readonly options = inject(TUI_DIALOG_OPTIONS);
-    protected readonly routes = DemoRoute;
     protected readonly examples = [
         'String',
         'Directive',
@@ -35,13 +32,13 @@ export default class Page extends Array {
         'Customization',
         'Content width',
     ];
-    protected data = 'Data';
-    protected label = 'Label';
+    @Input() protected data = 'Data';
+    @Input() protected label = 'Label';
     protected closable = this.options.closable;
     protected required = this.options.required;
     protected dismissible = this.options.dismissible;
     protected readonly appearances = ['taiga', 'fullscreen'] as const;
-    protected appearance = this.options.appearance;
+    @Input() protected appearance = this.options.appearance;
     protected readonly sizes = ['s', 'm', 'l'] as const;
     protected size = this.options.size;
     protected showDialog(content: TemplateRef<TuiDialogContext<number, number>>): void {

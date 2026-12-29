@@ -1,8 +1,5 @@
-// Generated from demo/src/pages/components/calendar-range/index.ts. Edit the demo source instead.
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_FALSE_HANDLER,
     TUI_FIRST_DAY,
@@ -24,9 +21,9 @@ const TWO_DOTS: [string, string] = [
 ];
 const ONE_DOT: [string] = ['var(--tui-status-positive)'];
 @Component({
-    imports: [TuiCalendarRange, TuiDemo],
+    imports: [TuiCalendarRange],
     templateUrl: './components-calendar-range-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly examples = [
@@ -84,5 +81,5 @@ export default class Example {
     protected month = this.defaultViewedMonthVariants[0]!;
     protected minLength: TuiDayLike | null = null;
     protected maxLength: TuiDayLike | null = null;
-    protected readonly routes = DemoRoute;
+    protected selectedRange: unknown;
 }

@@ -158,7 +158,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-axes\n                class="axes"\n                [axisXLabels]="axisXLabels || []"\n                [axisYInset]="axisYInset"\n                [axisYLabels]="axisYLabels || []"\n                [axisYName]="axisYName"\n                [axisYSecondaryInset]="axisYSecondaryInset"\n                [axisYSecondaryLabels]="axisYSecondaryLabels"\n                [axisYSecondaryName]="axisYSecondaryName"\n                [centeredXLabels]="centeredXLabels"\n                [horizontalLines]="horizontalLines"\n                [horizontalLinesHandler]="horizontalLinesHandler"\n                [verticalLines]="verticalLines"\n                [verticalLinesHandler]="verticalLinesHandler"\n            />',
+                code: '<tui-axes\n    class="axes"\n    [axisXLabels]="axisXLabels || []"\n    [axisYInset]="axisYInset"\n    [axisYLabels]="axisYLabels || []"\n    [axisYName]="axisYName"\n    [axisYSecondaryInset]="axisYSecondaryInset"\n    [axisYSecondaryLabels]="axisYSecondaryLabels"\n    [axisYSecondaryName]="axisYSecondaryName"\n    [centeredXLabels]="centeredXLabels"\n    [horizontalLines]="horizontalLines"\n    [horizontalLinesHandler]="horizontalLinesHandler"\n    [verticalLines]="verticalLines"\n    [verticalLinesHandler]="verticalLinesHandler"\n/>\n',
                 language: 'html',
             },
         },

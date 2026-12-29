@@ -92,7 +92,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-breadcrumbs\n                [itemsLimit]="itemsLimit"\n                [size]="size"\n            >\n                @for (item of items; track item) {\n                    <button\n                        *tuiItem\n                        tuiLink\n                        type="button"\n                    >\n                        {{ item }}\n                    </button>\n                }\n            </tui-breadcrumbs>',
+                code: '<tui-breadcrumbs\n    [itemsLimit]="itemsLimit"\n    [size]="size"\n>\n    @for (item of items; track item) {\n        <button\n            *tuiItem\n            tuiLink\n            type="button"\n        >\n            {{ item }}\n        </button>\n    }\n</tui-breadcrumbs>\n',
                 language: 'html',
             },
         },

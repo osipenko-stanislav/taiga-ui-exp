@@ -1,9 +1,6 @@
-// Generated from demo/src/pages/components/table/examples/7/index.ts. Edit the demo source instead.
-import {OtusMotionDirective} from '@otus-ui/core';
-import {Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {encapsulation} from '../example/compat';
+import {OtusMotionDirective} from '@otus-ui/core';
 import {TuiTable} from '@taiga-ui/addon-table';
 import {type TuiContext, type TuiStringHandler} from '@taiga-ui/cdk';
 import {TuiButton, TuiTextfield} from '@taiga-ui/core';
@@ -13,6 +10,7 @@ import {
     TuiFormatNumberPipe,
     TuiPagination,
 } from '@taiga-ui/kit';
+
 @Component({
     imports: [
         FormsModule,
@@ -26,24 +24,25 @@ import {
         TuiTextfield,
     ],
     templateUrl: './components-table-example7.component.html',
-    encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class Example {
-    protected readonly data = [
-        {
-            name: 'Alex Inkin',
-            balance: 1323525,
-        },
-        {
-            name: 'Roman Sedov',
-            balance: 423242,
-        },
-    ] as const;
-    protected index = 4;
-    protected length = 10;
-    protected size = 10;
-    protected readonly items = [10, 50, 100];
+export default class TuiTableExample7 {
+    protected index = 0;
+    protected size = 5;
+    protected readonly items = [5, 10, 20];
+    protected readonly students = Array.from({length: 23}, (_, i) => ({
+        name: `Заявка № ${1240 + i}`,
+        balance: 100 - i * 2,
+    }));
+
+    protected get length(): number {
+        return Math.ceil(this.students.length / this.size);
+    }
+
+    protected get data(): typeof this.students {
+        return this.students.slice(this.index * this.size, (this.index + 1) * this.size);
+    }
+
     protected readonly content: TuiStringHandler<TuiContext<number>> = ({$implicit}) =>
-        `${$implicit} items per page`;
+        `По ${$implicit} записей`;
 }

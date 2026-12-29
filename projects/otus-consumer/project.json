@@ -9,7 +9,7 @@
             "options": {
                 "assets": [
                     {
-                        "glob": "{arrow-right,check}.svg",
+                        "glob": "{arrow-right,check,minus}.svg",
                         "input": "node_modules/@taiga-ui/icons/src",
                         "output": "assets/taiga-ui/icons"
                     }

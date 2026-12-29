@@ -87,7 +87,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<span [tuiComment]="direction">Birthday gift</span>',
+                code: '<span [tuiComment]="direction">Birthday gift</span>\n',
                 language: 'html',
             },
         },

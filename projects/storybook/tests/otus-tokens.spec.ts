@@ -8,7 +8,7 @@ for (const theme of ['light', 'dark'] as const) {
     }) => {
         for (const school of OTUS_COLOR_MAPPING.schoolAssignments) {
             await page.goto(
-                `/iframe.html?id=components-buttons-button--example-2&viewMode=story&globals=theme:${theme};brand:${school.id}`,
+                `/iframe.html?id=components-button--playground&viewMode=story&globals=theme:${theme};brand:${school.id}`,
             );
             const button = page.locator('button[tuiButton]').first();
 
@@ -52,7 +52,7 @@ test('overriding an OTUS role at the theme boundary updates Taiga and dependent 
     page,
 }) => {
     await page.goto(
-        '/iframe.html?id=components-buttons-button--example-2&viewMode=story&globals=brand:otus-university',
+        '/iframe.html?id=components-button--playground&viewMode=story&globals=brand:otus-university',
     );
     const button = page.locator('button[tuiButton][data-appearance="primary"]').first();
 

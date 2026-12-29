@@ -89,7 +89,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-compass\n                [degrees]="degrees"\n                [style.color]="color"\n            />',
+                code: '<tui-compass\n    [degrees]="degrees"\n    [style.color]="color"\n/>\n',
                 language: 'html',
             },
         },

@@ -71,6 +71,9 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        appearance: {control: 'text'},
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
         size: {
             control: 'select',
             options: ['xxs', 'xs', 's', 'm'],
@@ -86,7 +89,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<span\n                tuiChip\n                [appearance]="appearance.appearance"\n                [iconEnd]="icons.iconEnd"\n                [iconStart]="icons.iconStart"\n                [size]="size"\n            >\n                Chip\n            </span>',
+                code: '<span\n    tuiChip\n    [appearance]="appearance"\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [size]="size"\n>\n    Chip\n</span>\n',
                 language: 'html',
             },
         },

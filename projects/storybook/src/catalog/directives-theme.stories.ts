@@ -10,8 +10,34 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Theme — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Директива задаёт тему оформления для отдельной ветки DOM.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда часть интерфейса должна выглядеть в другой теме, например светлый блок внутри тёмного приложения.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiTheme',
+                    type: "'light' | 'dark' | null",
+                    defaultValue: 'null',
+                    description: 'Тема оформления для вложенного содержимого.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/theme',
+            usageUrl: 'https://taiga-ui.dev/directives/theme',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/theme',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/theme/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

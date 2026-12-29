@@ -1,15 +1,12 @@
-// Generated from demo/src/pages/directives/dropdown-hover/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
-import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, TuiDropdown} from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [OtusMotionDirective, TuiButton, TuiDemo, TuiDropdown],
+    imports: [OtusMotionDirective, TuiButton, TuiDropdown],
     templateUrl: './directives-dropdown-hover-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
     protected readonly examples = [
@@ -19,6 +16,6 @@ export default class PageComponent {
         'With custom host',
         'Mobile',
     ];
-    protected showDelay = 200;
-    protected hideDelay = 500;
+    @Input() protected showDelay = 200;
+    @Input() protected hideDelay = 500;
 }

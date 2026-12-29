@@ -1,14 +1,13 @@
-// Generated from demo/src/pages/directives/sensitive/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiSensitive} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiDemo, TuiSensitive],
+    imports: [TuiSensitive],
     templateUrl: './directives-sensitive-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
-    protected sensitive = true;
+    @Input() protected sensitive = true;
     protected readonly examples = ['Basic', 'Components'];
 }

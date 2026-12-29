@@ -11,7 +11,40 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Currency — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп превращает код валюты в её символ для отображения в интерфейсе.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его вместе с tuiAmount или отдельно, когда нужно показать символ валюты рядом с числом.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiCurrency',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Возвращает символ валюты по её коду.',
+                },
+                {
+                    name: 'currency',
+                    type: 'TuiCurrencyVariants',
+                    defaultValue: 'null',
+                    description: 'Код валюты, символ или null для значения по умолчанию.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/currency',
+            usageUrl: 'https://taiga-ui.dev/pipes/currency',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/currency',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/currency/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -59,7 +92,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield>\n                    <label tuiLabel>Type a sum</label>\n\n                    <input\n                        tuiInputNumber\n                        [formControl]="control"\n                        [postfix]="` ${(currency || \'\' | tuiCurrency)}`"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield>\n    <label tuiLabel>Type a sum</label>\n    <input\n        tuiInputNumber\n        [formControl]="control"\n        [postfix]="` ${(currency || \'\' | tuiCurrency)}`"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

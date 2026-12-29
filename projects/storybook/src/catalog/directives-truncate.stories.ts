@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Truncate — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива обрезает текст многоточием в середине, сохраняя начало и конец строки.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для длинных имён файлов и адресов, где важны и начало, и конец строки.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiTruncate',
+                    type: 'number',
+                    defaultValue: '1',
+                    description: 'Количество видимых строк текста.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/truncate',
+            usageUrl: 'https://taiga-ui.dev/directives/truncate',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/truncate',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/truncate/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -59,7 +86,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                class="demo"\n                [style.font-size.px]="fontSize"\n                [style.padding.px]="padding"\n                [style.word-break]="wordBreak"\n                [tuiTruncate]="lines"\n            >\n                {{ content }}\n            </div>',
+                code: '<div\n    class="demo"\n    [style.font-size.px]="fontSize"\n    [style.padding.px]="padding"\n    [style.word-break]="wordBreak"\n    [tuiTruncate]="lines"\n>\n    {{ content }}\n</div>\n',
                 language: 'html',
             },
         },

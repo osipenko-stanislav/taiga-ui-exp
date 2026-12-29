@@ -237,7 +237,7 @@ export const OTUS_PAGE_METADATA: Readonly<
             },
             {
                 title: 'Темп переходов',
-                body: 'При стандартных токенах Slide, смена текста и переходы между карточками занимают 120 мс в Minimal, 480 мс в Medium и 800 мс в Expressive. Паузы между буквами добавляются к этому времени. Magnetic, Tilt, Image Zoom, Ripple и Highlight используют базовую длительность профиля для отклика на действие. Для Spring время определяется жёсткостью, массой и затуханием. В Controls можно задать свои параметры.',
+                body: 'При стандартных токенах Slide, смена текста и переходы между карточками занимают 120 мс в Minimal, 480 мс в Medium и 800 мс в Expressive. Паузы между буквами добавляются к этому времени. У Spring и Magnetic движение во время жеста определяется жёсткостью, массой и затуханием. В Minimal пружина возвращается без перелёта, в Expressive допускается перелёт. В Controls выберите «Параметры референса» для сравнения с оригиналом или «Свои параметры» для настройки.',
             },
             {
                 title: 'Доступность',
@@ -368,7 +368,7 @@ export const OTUS_PAGE_METADATA: Readonly<
     'documentation-styles-otus-global-colors': {
         title: 'Глобальные цвета OTUS',
         description:
-            'Исходная палитра OTUS, из которой строятся семантические роли школ и тем.',
+            'Брендовые примитивы руководства по стилю 3.0.1: нейтральная палитра, базовые синий и оранжевый, палитры школ и дополнительные акценты. Фирменные цвета — Neutral 950, Neutral 100, Blue 500 и Orange 400.',
         figmaUrl:
             'https://www.figma.com/design/wfYbz5Oy4OdBMoWoTkOksN/OTUS-Global-colors?m=auto&t=6MRjfuPOHcxr6n1L-6',
         related: [],
@@ -414,7 +414,7 @@ export const OTUS_PAGE_METADATA: Readonly<
     'documentation-styles-colors-taiga-to-otus-mapping': {
         title: 'Маппинг цветов OTUS',
         description:
-            'Связь глобальной палитры OTUS, семантических ролей и переменных Taiga UI.',
+            'Связь брендовых примитивов, семантических ролей и переменных Taiga UI: нейтральный primary общий для школ, акцентные роли следуют палитре школы, функциональные статусы не зависят от школы.',
         figmaUrl:
             'https://www.figma.com/design/Xo8zp9MQDCiC6wTGK0eHMr/OTUS-Colors?m=auto&t=6MRjfuPOHcxr6n1L-6',
         related: [

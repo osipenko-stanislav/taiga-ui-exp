@@ -103,7 +103,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-pie-chart\n                class="chart"\n                [size]="size"\n                [value]="value"\n                [(activeItemIndex)]="activeItemIndex"\n            />',
+                code: '<tui-pie-chart\n    class="chart"\n    [size]="size"\n    [value]="value"\n    [(activeItemIndex)]="activeItemIndex"\n/>\n',
                 language: 'html',
             },
         },

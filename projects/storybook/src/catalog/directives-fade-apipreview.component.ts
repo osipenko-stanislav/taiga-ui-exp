@@ -1,12 +1,11 @@
-// Generated from demo/src/pages/directives/fade/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiFade} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiDemo, TuiFade],
+    imports: [TuiFade],
     templateUrl: './directives-fade-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = [
@@ -16,7 +15,7 @@ export default class Page {
         'Hyphens',
         'InputChip',
     ];
-    protected lineHeight = '100%';
-    protected size = '1.5em';
-    protected offset = '0em';
+    @Input() protected lineHeight = '100%';
+    @Input() protected size = '1.5em';
+    @Input() protected offset = '0em';
 }

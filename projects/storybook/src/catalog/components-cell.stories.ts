@@ -98,7 +98,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                [tuiCell]="size"\n                [tuiCellHeight]="height"\n            >\n                @if (height !== \'compact\') {\n                    <div\n                        appearance="primary"\n                        tuiAvatar="@otus.outline.star-01-lined"\n                    ></div>\n                }\n                <div tuiTitle>\n                    Title\n                    @if (height !== \'compact\') {\n                        <div tuiSubtitle>Description</div>\n                    }\n                </div>\n                <div tuiTitle>\n                    Secondary title\n                    @if (height !== \'compact\') {\n                        <div tuiSubtitle>Another description</div>\n                    }\n                </div>\n            </div>',
+                code: '<div\n    [tuiCell]="size"\n    [tuiCellHeight]="height"\n>\n    @if (height !== \'compact\') {\n        <div\n            appearance="primary"\n            tuiAvatar="@otus.outline.star-01-lined"\n        ></div>\n    }\n    <div tuiTitle>\n        Title\n        @if (height !== \'compact\') {\n            <div tuiSubtitle>Description</div>\n        }\n    </div>\n    <div tuiTitle>\n        Secondary title\n        @if (height !== \'compact\') {\n            <div tuiSubtitle>Another description</div>\n        }\n    </div>\n</div>\n',
                 language: 'html',
             },
         },

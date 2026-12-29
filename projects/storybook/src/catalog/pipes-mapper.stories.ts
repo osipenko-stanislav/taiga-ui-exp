@@ -11,7 +11,52 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Mapper — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп преобразует значение с помощью функции-маппера с дополнительными аргументами.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его, когда преобразование зависит от внешних данных или повторно используется в шаблоне.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiMapper',
+                    type: 'G',
+                    defaultValue: '—',
+                    description: 'Возвращает результат применения маппера к значению.',
+                },
+                {
+                    name: 'value',
+                    type: 'U',
+                    defaultValue: '—',
+                    description: 'Исходное значение для преобразования.',
+                },
+                {
+                    name: 'mapper',
+                    type: 'TuiMapper<[U, ...T], G>',
+                    defaultValue: '—',
+                    description: 'Функция преобразования значения.',
+                },
+                {
+                    name: 'args',
+                    type: 'T',
+                    defaultValue: '—',
+                    description: 'Дополнительные аргументы, передаваемые в маппер.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/mapper',
+            usageUrl: 'https://taiga-ui.dev/pipes/mapper',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/mapper',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/mapper/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

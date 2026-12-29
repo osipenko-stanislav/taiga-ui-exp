@@ -124,10 +124,12 @@ export class OtusMotionDirective {
                 level: () => resolveMotionLevel(global, reduced, local, host),
             });
         });
-        let lastReplay = this.otusMotionReplay();
+        let lastReplay: number | undefined;
+        let initialized = false;
         afterRenderEffect(() => {
             const value = this.otusMotionReplay();
-            if (value !== lastReplay) replay?.();
+            if (initialized && value !== lastReplay) replay?.();
+            initialized = true;
             lastReplay = value;
         });
     }

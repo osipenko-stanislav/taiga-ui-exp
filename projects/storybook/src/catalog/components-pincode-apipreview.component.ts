@@ -1,13 +1,12 @@
-// Generated from demo/src/pages/components/pincode/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component, signal} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiPincode} from '@taiga-ui/kit';
 @Component({
-    imports: [ReactiveFormsModule, TuiDemo, TuiPincode],
+    imports: [ReactiveFormsModule, TuiPincode],
     templateUrl: './components-pincode-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
     protected readonly examples = [
@@ -18,7 +17,7 @@ export default class PageComponent {
         'Desktop',
         'Mobile',
     ];
-    protected length = 4;
+    @Input() protected length = 4;
     protected readonly invalidVariants = [true, false] as const;
     protected readonly typeVariants = ['text', 'password'] as const;
     protected readonly invalid = signal<boolean | null>(null);
@@ -30,4 +29,5 @@ export default class PageComponent {
             this.control.reset('');
         }, 1500);
     }
+    protected isConfirmed: unknown;
 }

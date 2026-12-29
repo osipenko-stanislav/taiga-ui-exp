@@ -91,7 +91,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<input\n                placeholder="My id is \'qwerty\'"\n                tuiHint="I will be visible upon keyboard focus"\n                tuiHintDescribe="qwerty"\n                [tuiHintAppearance]="hint.appearance"\n                [tuiHintCentered]="hint.centered"\n                [tuiHintDirection]="hint.direction"\n            />',
+                code: '<input\n    placeholder="My id is \'qwerty\'"\n    tuiHint="I will be visible upon keyboard focus"\n    tuiHintDescribe="qwerty"\n/>\n',
                 language: 'html',
             },
         },

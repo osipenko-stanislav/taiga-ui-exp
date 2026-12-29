@@ -103,7 +103,7 @@ export const ApiPreview: Story = {
     },
     argTypes: {
         segments: {control: 'number', description: 'number[] | number'},
-        disabled: {control: 'boolean', description: 'boolean'},
+
         max: {control: 'number', description: 'number'},
         min: {control: 'number', description: 'number'},
         step: {control: 'number', description: 'number'},
@@ -118,7 +118,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <input\n                    tuiSlider\n                    type="range"\n                    [formControl]="control"\n                    [max]="max"\n                    [min]="min"\n                    [segments]="segments"\n                    [step]="step"\n                    [style.--tui-thumb-size.px]="thumbSize"\n                />\n            </ng-template>',
+                code: '<input\n    tuiSlider\n    type="range"\n    [formControl]="control"\n    [max]="max"\n    [min]="min"\n    [segments]="segments"\n    [step]="step"\n    [style.--tui-thumb-size.px]="thumbSize"\n/>\n',
                 language: 'html',
             },
         },

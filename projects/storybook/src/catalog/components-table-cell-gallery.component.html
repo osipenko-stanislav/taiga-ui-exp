@@ -1,0 +1,628 @@
+<header>
+    <h2>Галерея ячеек</h2>
+    <p>Ведомость по курсу «Анализ данных» · Группа ПИ-24</p>
+</header>
+<p>
+    В Table есть заголовок столбца, заголовок строки и ячейка данных. Внутри можно разместить любой Angular-шаблон. Ниже
+    показаны роли ячеек, варианты оформления и примеры содержимого.
+</p>
+<h2>Роли ячеек</h2>
+<div class="t-gallery">
+    <article>
+        <h3>Столбец, строка и значение</h3>
+        <table
+            aria-label="Баллы по дисциплинам"
+            tuiTable
+        >
+            <thead>
+                <tr>
+                    <th
+                        scope="col"
+                        tuiTh
+                    >
+                        Курс
+                    </th>
+                    <th
+                        scope="col"
+                        tuiTh
+                        class="t-numeric"
+                    >
+                        Баллы
+                    </th>
+                </tr>
+            </thead>
+            <tbody tuiTbody>
+                <tr>
+                    <th
+                        scope="row"
+                        tuiTd
+                    >
+                        Алгебра
+                    </th>
+                    <td
+                        tuiTd
+                        class="t-numeric"
+                    >
+                        84
+                    </td>
+                </tr>
+                <tr>
+                    <th
+                        scope="row"
+                        tuiTd
+                    >
+                        Физика
+                    </th>
+                    <td
+                        tuiTd
+                        class="t-numeric"
+                    >
+                        92
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            <code>th[tuiTh]</code>
+            задаёт заголовок столбца. В строке используйте
+            <code>th[tuiTd]</code>
+            для названия и
+            <code>td[tuiTd]</code>
+            для значения.
+        </p>
+    </article>
+    <article>
+        <h3>Динамические столбцы</h3>
+        <table
+            aria-label="Рейтинг проектов"
+            tuiTable
+            [columns]="['name', 'points']"
+        >
+            <thead>
+                <tr tuiThGroup>
+                    <th
+                        *tuiHead="'name'"
+                        tuiTh
+                        [sorter]="null"
+                    >
+                        Проект
+                    </th>
+                    <th
+                        *tuiHead="'points'"
+                        tuiTh
+                        [minWidth]="90"
+                        [resizable]="true"
+                    >
+                        Баллы
+                    </th>
+                </tr>
+            </thead>
+            @let ordered = projects | tuiTableSort;
+            <tbody
+                tuiTbody
+                [data]="ordered"
+            >
+                @for (project of ordered; track project.name) {
+                    <tr tuiTr>
+                        <td
+                            *tuiCell="'name'"
+                            tuiTd
+                        >
+                            {{ project.name }}
+                        </td>
+                        <td
+                            *tuiCell="'points'"
+                            tuiTd
+                            class="t-numeric"
+                        >
+                            {{ project.points }}
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p>
+            Нажмите «Баллы» для сортировки. Ключ в
+            <code>*tuiHead</code>
+            связывает заголовок с шаблоном
+            <code>*tuiCell</code>
+            . Порядок задаёт
+            <code>columns</code>
+            .
+        </p>
+    </article>
+    <article>
+        <h3>Размер и высота Cell</h3>
+        <table
+            aria-label="Плотность ячейки"
+            tuiTable
+        >
+            <tbody tuiTbody>
+                @for (level of levels; track level) {
+                    <tr>
+                        <td tuiTd>
+                            <div
+                                [tuiCell]="level"
+                                [tuiCellHeight]="heights[$index]"
+                            >
+                                <span tuiTitle>{{ level }} · {{ heights[$index] }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p>
+            На элементе внутри ячейки
+            <code>tuiCell</code>
+            задаёт размер, а
+            <code>tuiCellHeight</code>
+            — высоту. Эти настройки можно сочетать независимо.
+        </p>
+    </article>
+    <article>
+        <h3>Объединение и итог</h3>
+        <table
+            aria-label="Результаты модуля"
+            tuiTable
+        >
+            <thead>
+                <tr>
+                    <th
+                        colspan="2"
+                        scope="colgroup"
+                        tuiTh
+                    >
+                        Первый модуль
+                    </th>
+                </tr>
+                <tr>
+                    <th
+                        scope="col"
+                        tuiTh
+                    >
+                        Работа
+                    </th>
+                    <th
+                        scope="col"
+                        tuiTh
+                        class="t-numeric"
+                    >
+                        Баллы
+                    </th>
+                </tr>
+            </thead>
+            <tbody tuiTbody>
+                <tr>
+                    <th
+                        scope="row"
+                        tuiTd
+                    >
+                        Тест
+                    </th>
+                    <td
+                        tuiTd
+                        class="t-numeric"
+                    >
+                        15
+                    </td>
+                </tr>
+                <tr>
+                    <th
+                        scope="row"
+                        tuiTd
+                    >
+                        Проект
+                    </th>
+                    <td
+                        tuiTd
+                        class="t-numeric"
+                    >
+                        45
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th
+                        scope="row"
+                        tuiTd
+                    >
+                        Итого
+                    </th>
+                    <td
+                        tuiTd
+                        class="t-numeric"
+                    >
+                        60
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+        <p>
+            Заголовок объединяет два столбца через HTML-атрибут
+            <code>colspan</code>
+            . Строка в
+            <code>tfoot</code>
+            подводит итог только по этому модулю.
+        </p>
+    </article>
+</div>
+<h2>Содержимое и действия</h2>
+<div class="t-gallery">
+    @for (cell of cells; track cell.title) {
+        <article>
+            <h3>{{ cell.title }}</h3>
+            <table
+                size="l"
+                tuiTable
+                [attr.aria-label]="cell.title"
+            >
+                <thead>
+                    <tr>
+                        <th
+                            scope="col"
+                            tuiTh
+                            [class.t-numeric]="cell.title === 'Число'"
+                        >
+                            {{ cell.header }}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody tuiTbody>
+                    @if (cell.title === 'Число') {
+                        @for (value of [8, 24, 100]; track value) {
+                            <tr>
+                                <td
+                                    tuiTd
+                                    class="t-numeric"
+                                >
+                                    {{ value }}
+                                </td>
+                            </tr>
+                        }
+                    } @else {
+                        <tr>
+                            <td tuiTd>
+                                @switch (cell.title) {
+                                    @case ('Текст') {
+                                        Анализ расходов кампуса
+                                    }
+                                    @case ('Дата') {
+                                        <time datetime="2026-05-12">12 мая 2026</time>
+                                    }
+                                    @case ('Ссылка') {
+                                        <a
+                                            href="#practice"
+                                            tuiLink
+                                            (click)="report.showModal(); $event.preventDefault()"
+                                        >
+                                            Отчёт по практике
+                                        </a>
+                                    }
+                                    @case ('Пользователь') {
+                                        <div class="t-person">
+                                            <span
+                                                aria-hidden="true"
+                                                tuiAvatar="АВ"
+                                            ></span>
+                                            <span>
+                                                Анна Волкова
+                                                <small>ПИ-24</small>
+                                            </span>
+                                        </div>
+                                    }
+                                    @case ('Статус') {
+                                        <span tuiStatus="var(--tui-status-warning)">На проверке</span>
+                                    }
+                                    @case ('Прогресс') {
+                                        <progress
+                                            aria-label="Сдано заданий"
+                                            max="5"
+                                            tuiProgressBar
+                                            value="3"
+                                        ></progress>
+                                        Сдано 3 из 5 заданий
+                                    }
+                                    @case ('Выбор') {
+                                        <label>
+                                            <input
+                                                aria-label="Выбрать Анну Волкову"
+                                                tuiCheckbox
+                                                type="checkbox"
+                                                [(ngModel)]="selected"
+                                            />
+                                            Анна Волкова
+                                        </label>
+                                    }
+                                    @case ('Действие') {
+                                        <button
+                                            size="s"
+                                            tuiButton
+                                            type="button"
+                                            (click)="reviewing.set(true); report.showModal()"
+                                        >
+                                            Проверить
+                                        </button>
+                                    }
+                                    @case ('Редактирование') {
+                                        <tui-textfield tuiTextfieldSize="s">
+                                            <input
+                                                #grade="ngModel"
+                                                aria-describedby="grade-error"
+                                                aria-label="Балл Анны Волковой"
+                                                max="10"
+                                                min="0"
+                                                tuiInput
+                                                type="number"
+                                                [(ngModel)]="score"
+                                            />
+                                        </tui-textfield>
+                                        <small
+                                            id="grade-error"
+                                            role="status"
+                                        >
+                                            @if (grade.invalid) {
+                                                Введите число от 0 до 10
+                                            }
+                                        </small>
+                                    }
+                                    @case ('Заголовок и подпись') {
+                                        <div tuiCell="m">
+                                            <span tuiTitle>
+                                                Линейная алгебра
+                                                <span tuiSubtitle>Семинар · Аудитория 312</span>
+                                            </span>
+                                        </div>
+                                    }
+                                    @case ('Адаптивная ячейка') {
+                                        <div
+                                            tuiCell
+                                            tuiCellResponsive
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                tuiAvatar="ИО"
+                                            ></span>
+                                            <span tuiTitle>
+                                                Ирина Орлова
+                                                <span tuiSubtitle>Кафедра статистики</span>
+                                            </span>
+                                            <a
+                                                href="mailto:orlova@example.org"
+                                                tuiLink
+                                            >
+                                                Написать
+                                            </a>
+                                        </div>
+                                    }
+                                    @case ('Ячейка с растяжением') {
+                                        <div
+                                            tuiCell
+                                            tuiCellStretch
+                                        >
+                                            <span tuiTitle>Ожидают ответа</span>
+                                            <span tuiBadge>4</span>
+                                        </div>
+                                    }
+                                    @case ('Метки') {
+                                        <span tuiChip>Графы</span>
+                                        <span tuiChip>Python</span>
+                                    }
+                                    @case ('Единственный выбор') {
+                                        @for (mode of ['Очно', 'Онлайн']; track mode) {
+                                            <label>
+                                                <input
+                                                    name="defense"
+                                                    tuiRadio
+                                                    type="radio"
+                                                    [value]="mode"
+                                                    [(ngModel)]="format"
+                                                />
+                                                {{ mode }}
+                                            </label>
+                                        }
+                                    }
+                                    @case ('Переключатель') {
+                                        <label>
+                                            <input
+                                                tuiSwitch
+                                                type="checkbox"
+                                                [(ngModel)]="published"
+                                            />
+                                            {{ published() ? 'Открыт' : 'Закрыт' }}
+                                        </label>
+                                    }
+                                    @case ('Раскрытие') {
+                                        <button
+                                            size="s"
+                                            tuiButton
+                                            type="button"
+                                            [attr.aria-expanded]="details()"
+                                            (click)="details.set(!details())"
+                                        >
+                                            {{ details() ? 'Скрыть этапы' : 'Показать этапы' }}
+                                        </button>
+                                        @if (details()) {
+                                            <p>План — 12 мая. Защита — 26 мая.</p>
+                                        }
+                                    }
+                                    @case ('Короткий ввод') {
+                                        <tui-textfield>
+                                            <input
+                                                aria-label="Группа"
+                                                tuiInput
+                                                [(ngModel)]="group"
+                                            />
+                                        </tui-textfield>
+                                    }
+                                    @case ('Многострочный ввод') {
+                                        <tui-textfield>
+                                            <textarea
+                                                aria-label="Рецензия"
+                                                tuiTextarea
+                                                [(ngModel)]="note"
+                                            ></textarea>
+                                        </tui-textfield>
+                                    }
+                                    @case ('Число с шагом') {
+                                        <tui-textfield>
+                                            <input
+                                                aria-label="Нагрузка в часах"
+                                                tuiInputNumber
+                                                [min]="0"
+                                                [step]="2"
+                                                [(ngModel)]="hours"
+                                            />
+                                        </tui-textfield>
+                                    }
+                                    @case ('Ввод меток') {
+                                        <tui-textfield multi>
+                                            <input
+                                                aria-label="Ключевые слова"
+                                                tuiInputChip
+                                                [(ngModel)]="topics"
+                                            />
+                                        </tui-textfield>
+                                    }
+                                    @case ('Выбор из списка') {
+                                        <tui-textfield tuiChevron>
+                                            <input
+                                                aria-label="Дисциплина"
+                                                tuiSelect
+                                                [(ngModel)]="course"
+                                            />
+                                            <tui-data-list-wrapper
+                                                *tuiDropdown
+                                                [items]="subjects"
+                                            />
+                                        </tui-textfield>
+                                    }
+                                    @case ('Множественный выбор') {
+                                        <tui-textfield
+                                            multi
+                                            tuiChevron
+                                        >
+                                            <select
+                                                aria-label="Зачтённые дисциплины"
+                                                tuiMultiSelect
+                                                [items]="subjects"
+                                                [(ngModel)]="courses"
+                                            ></select>
+                                            <tui-input-chip *tuiItem />
+                                        </tui-textfield>
+                                    }
+                                    @case ('Число и ползунок') {
+                                        <div class="t-slider">
+                                            <tui-textfield>
+                                                <input
+                                                    aria-label="Вес проекта в процентах"
+                                                    tuiInputSlider
+                                                    [max]="100"
+                                                    [min]="0"
+                                                    [(ngModel)]="weight"
+                                                />
+                                                <input
+                                                    aria-label="Изменить вес проекта"
+                                                    tuiSlider
+                                                    type="range"
+                                                />
+                                            </tui-textfield>
+                                        </div>
+                                    }
+                                    @case ('Диапазон') {
+                                        <div class="t-slider">
+                                            <tui-input-range
+                                                [max]="20"
+                                                [min]="2"
+                                                [(ngModel)]="interval"
+                                            />
+                                        </div>
+                                    }
+                                    @case ('Несколько дат') {
+                                        <tui-textfield multi>
+                                            <input
+                                                aria-label="Даты консультаций"
+                                                tuiInputDateMulti
+                                                [(ngModel)]="dates"
+                                            />
+                                            <tui-calendar *tuiDropdown />
+                                        </tui-textfield>
+                                    }
+                                    @case ('Недоступное действие') {
+                                        <button
+                                            disabled
+                                            size="s"
+                                            tuiButton
+                                            type="button"
+                                        >
+                                            Подать заявку
+                                        </button>
+                                        <small>Запись откроется 25 мая</small>
+                                    }
+                                    @case ('Группа полей') {
+                                        <tui-input-card-group [(ngModel)]="card">Карта</tui-input-card-group>
+                                    }
+                                    @case ('Контекстные действия') {
+                                        <details>
+                                            <summary>Действия с отчётом Анны</summary>
+                                            <button
+                                                size="s"
+                                                tuiButton
+                                                type="button"
+                                                (click)="report.showModal()"
+                                            >
+                                                Открыть отчёт
+                                            </button>
+                                            <a
+                                                href="mailto:volkova@example.org"
+                                                tuiLink
+                                            >
+                                                Написать Анне
+                                            </a>
+                                        </details>
+                                    }
+                                    @case ('Нет значения') {
+                                        Не проверено
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p>
+                <strong>Do</strong>
+                {{ cell.good }}
+            </p>
+            <p>
+                <strong>Don’t</strong>
+                {{ cell.bad }}
+            </p>
+        </article>
+    }
+</div>
+<dialog
+    #report
+    id="practice"
+    aria-label="Отчёт по практике"
+    (close)="reviewing.set(false)"
+>
+    <h3>Анализ расходов кампуса</h3>
+    <p>Анна Волкова · ПИ-24</p>
+    <p>
+        Я сравнила расходы на освещение учебных корпусов за два семестра. Для каждого корпуса рассчитала расходы на один
+        час занятий.
+    </p>
+    @if (reviewing()) {
+        <p>Проверьте, как автор учитывает разную продолжительность семестров.</p>
+    }
+    <button
+        size="s"
+        tuiButton
+        type="button"
+        (click)="report.close()"
+    >
+        Закрыть
+    </button>
+</dialog>

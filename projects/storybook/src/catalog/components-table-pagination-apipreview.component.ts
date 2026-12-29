@@ -1,14 +1,13 @@
-// Generated from demo/src/pages/components/table-pagination/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {encapsulation} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
 import {TuiTablePagination, type TuiTablePaginationEvent} from '@taiga-ui/addon-table';
 @Component({
-    imports: [TuiDemo, TuiTablePagination],
+    imports: [TuiTablePagination],
     templateUrl: './components-table-pagination-apipreview.component.html',
     encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = [
@@ -20,10 +19,10 @@ export default class Page {
         [10, 20, 50, 100],
         [10, 100, 500],
     ];
-    protected total = 1000;
-    protected page = 5;
-    protected items = this.itemsVariants[0]!;
-    protected size = this.items[0]!;
+    @Input() protected total = 1000;
+    @Input() protected page = 5;
+    @Input() protected items = this.itemsVariants[0]!;
+    @Input() protected size = this.items[0]!;
     protected update({page, size}: TuiTablePaginationEvent): void {
         this.page = page;
         this.size = size;

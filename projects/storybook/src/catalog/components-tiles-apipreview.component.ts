@@ -1,17 +1,16 @@
-// Generated from demo/src/pages/components/tiles/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiTitle} from '@taiga-ui/core';
 import {TuiTiles} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiDemo, TuiTiles, TuiTitle],
+    imports: [TuiTiles, TuiTitle],
     templateUrl: './components-tiles-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected debounce = 0;
-    protected order = new Map<number, number>();
+    @Input() protected order = new Map<number, number>();
     protected width = 1;
     protected height = 1;
     protected readonly items = [

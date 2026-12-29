@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Typography — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Текстовые стили описывают начертание, размер и интервалы для разных уровней текста.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Используйте перечисленные стили для заголовков, основного текста и подписей, чтобы сохранить единую типографику.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/typography',
+            usageUrl: 'https://taiga-ui.dev/markup/typography',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/markup/typography',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/typography/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

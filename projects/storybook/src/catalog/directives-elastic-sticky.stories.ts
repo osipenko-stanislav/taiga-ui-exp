@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'ElasticSticky — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива масштабирует «прилипший» заголовок при прокрутке страницы.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её в списках и профилях, чтобы заголовок уменьшался и сжимался при прокрутке.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiElasticSticky',
+                    type: 'number',
+                    defaultValue: '—',
+                    description: 'Значение прогресса прокрутки, изменяется от 1 до 0.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/elastic-sticky',
+            usageUrl: 'https://taiga-ui.dev/directives/elastic-sticky',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/elastic-sticky',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/elastic-sticky/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

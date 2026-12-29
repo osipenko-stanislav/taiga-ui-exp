@@ -54,8 +54,8 @@ test('color tokens follow the light and dark themes', async ({page}) => {
             `/iframe.html?id=foundations-colors--tokens&viewMode=story&globals=theme:${theme}`,
         );
         const base = page.locator('[data-token="--tui-background-base"]');
-        const value = theme === 'dark' ? '#0a0a0b' : '#fff';
-        const color = theme === 'dark' ? 'rgb(10, 10, 11)' : 'rgb(255, 255, 255)';
+        const value = theme === 'dark' ? '#141414' : '#fff';
+        const color = theme === 'dark' ? 'rgb(20, 20, 20)' : 'rgb(255, 255, 255)';
 
         await expect(base.locator('.t-value')).toHaveText(value);
         await expect(base.locator('.t-swatch')).toHaveCSS('background-color', color);

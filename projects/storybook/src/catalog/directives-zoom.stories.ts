@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Zoom — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива сообщает об изменении масштаба при прокрутке колесом или жесте щипка.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для изменения масштаба карт, изображений и других масштабируемых областей.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiZoom',
+                    type: 'TuiZoomEvent',
+                    defaultValue: '—',
+                    description: 'Событие с изменением масштаба и координатами центра.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/zoom',
+            usageUrl: 'https://taiga-ui.dev/directives/zoom',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/zoom',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/zoom/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

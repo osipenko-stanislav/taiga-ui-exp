@@ -11,7 +11,40 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Stringify — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп создаёт функцию, возвращающую значение объекта по заданному ключу.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его, когда компоненту нужна функция приведения элемента к строке, например для подписей в списках.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiStringify',
+                    type: 'TuiStringHandler<T>',
+                    defaultValue: '—',
+                    description: 'Возвращает функцию, извлекающую значение по ключу.',
+                },
+                {
+                    name: 'key',
+                    type: 'K',
+                    defaultValue: '—',
+                    description: 'Ключ объекта, значение которого будет возвращено.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/stringify',
+            usageUrl: 'https://taiga-ui.dev/pipes/stringify',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/stringify',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/stringify/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

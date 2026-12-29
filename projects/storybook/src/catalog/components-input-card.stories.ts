@@ -80,8 +80,14 @@ export const ApiPreview: Story = {
         binChange: fn(),
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        disabled: {control: 'boolean'},
+        readonly: {control: 'boolean'},
         card: {control: 'text', description: 'string'},
-        binChange: {control: false, action: 'binChange'},
     },
 
     parameters: {
@@ -92,7 +98,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-textfield\n                [iconEnd]="icons.iconEnd"\n                [iconStart]="icons.iconStart"\n                [invalid]="control.invalid"\n                [tuiAppearanceFocus]="appearance.focus"\n                [tuiAppearanceState]="appearance.state"\n                [tuiTextfieldCleaner]="textfield.cleaner"\n                [tuiTextfieldSize]="textfield.size"\n            >\n                @if (textfield.size !== \'s\') {\n                    <label tuiLabel>Card number</label>\n                }\n\n                <input\n                    tuiInputCard\n                    [disabled]="control.disabled"\n                    [placeholder]="textfield.size === \'s\' ? \'Card number\' : \'\'"\n                    [readonly]="control.readonly"\n                    [(ngModel)]="card"\n                    (binChange)="binChange.emitEvent($event)"\n                />\n            </tui-textfield>',
+                code: '<tui-textfield\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Card number</label>\n    }\n    <input\n        tuiInputCard\n        [disabled]="disabled"\n        [placeholder]="fieldSize === \'s\' ? \'Card number\' : \'\'"\n        [readonly]="readonly"\n        [(ngModel)]="card"\n        (binChange)="bin = $event"\n    />\n</tui-textfield>\n@if (bin != null) { <output>БИН: {{ bin }}</output> }\n',
                 language: 'html',
             },
         },

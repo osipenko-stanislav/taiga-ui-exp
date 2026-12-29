@@ -147,7 +147,7 @@ test('Button Docs separates examples and tracks sections in the wiki navigation'
         await story.evaluate((element) => getComputedStyle(element).backgroundColor),
     ).not.toBe('rgba(0, 0, 0, 0)');
     const toc = page.getByRole('navigation', {name: 'На этой странице'});
-    await expect(toc.locator(':scope > ul > li')).toHaveCount(10);
+    await expect(toc.locator(':scope > ul > li')).toHaveCount(12);
     await expect(toc).toHaveCSS('position', 'static');
     expect((await toc.boundingBox())!.y).toBeLessThan(
         (await page.locator('#overview').boundingBox())!.y,

@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Breakpoints — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Брейкпоинты определяют, как адаптивная вёрстка ведёт себя на разных ширинах экрана.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Используйте перечисленные значения ширины для переключения макета на разных устройствах.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/breakpoints',
+            usageUrl: 'https://taiga-ui.dev/markup/breakpoints',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/markup/breakpoints',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/breakpoints/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

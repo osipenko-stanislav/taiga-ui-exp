@@ -1,9 +1,7 @@
-// Generated from demo/src/pages/components/calendar-month/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_FALSE_HANDLER,
     TUI_FIRST_DAY,
@@ -17,9 +15,9 @@ import {
 import {TuiLink} from '@taiga-ui/core';
 import {TuiCalendarMonth} from '@taiga-ui/kit';
 @Component({
-    imports: [RouterModule, TuiCalendarMonth, TuiDemo, TuiLink],
+    imports: [RouterModule, TuiCalendarMonth, TuiLink],
     templateUrl: './components-calendar-month-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly examples = ['Basic', 'Range'];
@@ -36,8 +34,8 @@ export default class Example {
     ];
     protected min = this.minVariants[0]!;
     protected max = this.maxVariants[0]!;
-    protected maxLength = 0;
-    protected minLength = 0;
+    @Input() protected maxLength = 0;
+    @Input() protected minLength = 0;
     protected readonly disabledItemHandlerVariants: ReadonlyArray<
         TuiBooleanHandler<TuiMonth>
     > = [TUI_FALSE_HANDLER, ({month}) => month % 3 === 0];
@@ -56,5 +54,4 @@ export default class Example {
         new TuiYear(2007),
     ];
     protected year = this.yearVariants[0]!;
-    protected readonly routes = DemoRoute;
 }

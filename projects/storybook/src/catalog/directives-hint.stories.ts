@@ -101,7 +101,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template #template>\n                To be accessible, hint should be set to a focusable element. See\n                <a\n                    appearance=""\n                    tuiLink\n                    [routerLink]="routes.HintDescribe"\n                >\n                    HintDescribe\n                </a>\n            </ng-template>\n            <span\n                tuiBadge\n                tuiHintDescribe="qwerty"\n                [tuiHint]="template"\n                [tuiHintAppearance]="hint.appearance"\n                [tuiHintCentered]="hint.centered"\n                [tuiHintDirection]="hint.direction"\n                [tuiHintHideDelay]="hideDelay"\n                [tuiHintShowDelay]="showDelay"\n            >\n                Hover me\n            </span>\n            <input\n                id="qwerty"\n                placeholder="Focus me with keyboard"\n            />',
+                code: '<ng-template #template>\n    To be accessible, hint should be set to a focusable element. See\n    <a\n        appearance=""\n        tuiLink\n        [routerLink]="routes.HintDescribe"\n    >\n        HintDescribe\n    </a>\n</ng-template>\n<span\n    tuiBadge\n    tuiHintDescribe="qwerty"\n    [tuiHint]="template"\n    [tuiHintHideDelay]="hideDelay"\n    [tuiHintShowDelay]="showDelay"\n>\n    Hover me\n</span>\n<input\n    id="qwerty"\n    placeholder="Focus me with keyboard"\n/>\n',
                 language: 'html',
             },
         },

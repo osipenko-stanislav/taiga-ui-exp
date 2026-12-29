@@ -10,8 +10,40 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Highlight — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Директива подсвечивает совпадения поискового запроса в тексте.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её в результатах поиска, чтобы показать, где именно встретился запрос.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiHighlight',
+                    type: 'string',
+                    defaultValue: "''",
+                    description: 'Текст поискового запроса для подсветки.',
+                },
+                {
+                    name: 'tuiHighlightColor',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Цвет подсветки совпадений.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/highlight',
+            usageUrl: 'https://taiga-ui.dev/directives/highlight',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/highlight',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/highlight/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

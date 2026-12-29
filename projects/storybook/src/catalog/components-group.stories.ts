@@ -109,7 +109,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                tuiGroup\n                class="group"\n                [collapsed]="collapsed"\n                [orientation]="orientation"\n                [rounded]="rounded"\n                [size]="size"\n            >\n                <button\n                    appearance="outline"\n                    size="l"\n                    tuiButton\n                    type="button"\n                >\n                    Button 1\n                </button>\n                <button\n                    appearance="outline"\n                    size="l"\n                    tuiButton\n                    type="button"\n                >\n                    Button 2\n                </button>\n                <button\n                    appearance="outline"\n                    size="l"\n                    tuiButton\n                    type="button"\n                >\n                    Button 3\n                </button>\n            </div>',
+                code: '<div\n    tuiGroup\n    class="group"\n    [collapsed]="collapsed"\n    [orientation]="orientation"\n    [rounded]="rounded"\n    [size]="size"\n>\n    <button\n        appearance="outline"\n        size="l"\n        tuiButton\n        type="button"\n    >\n        Button 1\n    </button>\n    <button\n        appearance="outline"\n        size="l"\n        tuiButton\n        type="button"\n    >\n        Button 2\n    </button>\n    <button\n        appearance="outline"\n        size="l"\n        tuiButton\n        type="button"\n    >\n        Button 3\n    </button>\n</div>\n',
                 language: 'html',
             },
         },

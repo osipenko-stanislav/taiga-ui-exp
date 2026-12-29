@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'AutoFocus — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива переводит фокус на элемент сразу после его появления на странице.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её в модальных окнах и формах, чтобы пользователь сразу начал ввод, не делая лишних кликов.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiAutoFocus',
+                    type: 'boolean',
+                    defaultValue: 'true',
+                    description: 'Включает автоматический фокус при появлении элемента.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/auto-focus',
+            usageUrl: 'https://taiga-ui.dev/directives/auto-focus',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/auto-focus',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/auto-focus/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

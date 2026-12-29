@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Colors — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Семантические цвета задают оформление текста, фонов и статусов в интерфейсе.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Используйте семантические переменные вместо конкретных цветов, чтобы тема автоматически применяла нужные оттенки.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/colors',
+            usageUrl: 'https://taiga-ui.dev/markup/colors',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/markup/colors',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/colors/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

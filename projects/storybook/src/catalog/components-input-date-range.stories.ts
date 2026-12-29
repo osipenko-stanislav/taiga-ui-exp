@@ -105,6 +105,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        dropdownOpen: {control: 'boolean'},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         selectedPeriodList: {
             control: 'select',
             options: [null],
@@ -121,7 +128,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiDropdownAlign]="dropdown.align"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                    [(open)]="dropdown.open"\n                >\n                    @if (textfieldDoc.size !== \'s\') {\n                        <label tuiLabel>Choose range</label>\n                    }\n\n                    <input\n                        tuiInputDateRange\n                        [formControl]="control"\n                        [max]="max"\n                        [maxLength]="maxLength"\n                        [min]="min"\n                        [minLength]="minLength"\n                        [placeholder]="textfieldDoc.size === \'s\' ? \'Choose range\' : \'\'"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n\n                    <tui-calendar-range\n                        *tuiDropdown\n                        [items]="selectedPeriodList ?? []"\n                        [listSize]="listSize"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n    [(open)]="dropdownOpen"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Choose range</label>\n    }\n    <input\n        tuiInputDateRange\n        [formControl]="control"\n        [max]="max"\n        [maxLength]="maxLength"\n        [min]="min"\n        [minLength]="minLength"\n        [placeholder]="fieldSize === \'s\' ? \'Choose range\' : \'\'"\n        [readonly]="readonly"\n    />\n    <tui-calendar-range\n        *tuiDropdown\n        [items]="selectedPeriodList ?? []"\n        [listSize]="listSize"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

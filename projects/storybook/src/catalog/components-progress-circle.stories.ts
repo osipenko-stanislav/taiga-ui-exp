@@ -125,7 +125,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-progress-circle\n                [arc]="arc"\n                [color]="color"\n                [max]="max"\n                [size]="size"\n                [style.--tui-thickness.px]="thickness"\n                [value]="value"\n            />',
+                code: '<tui-progress-circle\n    [arc]="arc"\n    [color]="color"\n    [max]="max"\n    [size]="size"\n    [style.--tui-thickness.px]="thickness"\n    [value]="value"\n/>\n',
                 language: 'html',
             },
         },

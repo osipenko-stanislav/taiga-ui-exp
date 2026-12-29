@@ -1,28 +1,9 @@
 <span
     tuiChip
-    [appearance]="appearance.appearance"
-    [iconEnd]="icons.iconEnd"
-    [iconStart]="icons.iconStart"
+    [appearance]="appearance"
+    [iconEnd]="iconEnd"
+    [iconStart]="iconStart"
     [size]="size"
 >
     Chip
 </span>
-<div
-    context="true"
-    name="[size]"
-    tuiDocAPIItem
-    type="TuiSizeXXS"
-    [items]="sizes"
-    [(value)]="size"
-></div>
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['state', 'focus', 'mode']"
-></div>
-<div
-    #icons
-    context="true"
-    tuiDocIcons
-></div>

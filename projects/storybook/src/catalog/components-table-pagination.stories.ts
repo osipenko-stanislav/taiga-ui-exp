@@ -105,7 +105,6 @@ export const ApiPreview: Story = {
         total: {control: 'number', description: 'number'},
         size: {control: 'number', description: 'number'},
         page: {control: 'number', description: 'number'},
-        paginationChange: {control: false, action: 'paginationChange'},
     },
 
     parameters: {
@@ -116,7 +115,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-table-pagination\n                [items]="items"\n                [page]="page"\n                [size]="size"\n                [total]="total"\n                (paginationChange)="paginationChange.emitEvent($event); update($event)"\n            />',
+                code: '<tui-table-pagination\n    [items]="items"\n    [page]="page"\n    [size]="size"\n    [total]="total"\n    (paginationChange)="update($event)"\n/>\n',
                 language: 'html',
             },
         },

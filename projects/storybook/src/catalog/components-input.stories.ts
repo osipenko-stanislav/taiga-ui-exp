@@ -78,6 +78,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        disabled: {control: 'boolean'},
+        readonly: {control: 'boolean'},
         value: {control: 'text', description: 'string'},
         filler: {control: 'text', description: 'string'},
     },
@@ -90,7 +97,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-textfield\n                #textfieldEl\n                [content]="!textfieldEl.focused() && value ? textfield.content : \'\'"\n                [filler]="filler"\n                [iconEnd]="icons.iconEnd"\n                [iconStart]="icons.iconStart"\n                [invalid]="control.invalid"\n                [tuiAppearanceFocus]="appearance.focus"\n                [tuiAppearanceState]="appearance.state"\n                [tuiTextfieldCleaner]="textfield.cleaner"\n                [tuiTextfieldSize]="textfield.size"\n            >\n                @if (textfield.size !== \'s\') {\n                    <label tuiLabel>I am a label</label>\n                }\n                <input\n                    placeholder="I am placeholder"\n                    tuiInput\n                    [disabled]="control.disabled"\n                    [readonly]="control.readonly"\n                    [(ngModel)]="value"\n                />\n                <tui-icon tuiTooltip="I am a hint" />\n            </tui-textfield>',
+                code: '<tui-textfield\n    [filler]="filler"\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Название курса</label>\n    }\n    <input\n        placeholder="Введите название"\n        tuiInput\n        [disabled]="disabled"\n        [readonly]="readonly"\n        [(ngModel)]="value"\n    />\n    <tui-icon tuiTooltip="Укажите полное название курса" />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

@@ -79,6 +79,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         unique: {control: 'boolean', description: 'boolean'},
         separator: {control: 'text', description: 'string'},
     },
@@ -91,7 +98,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    multi\n                    [iconEnd]="icons.iconEnd"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [rows]="textfieldDoc.rows"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    <input\n                        placeholder="Enter"\n                        tuiInputChip\n                        [formControl]="control"\n                        [readonly]="controlDoc.readonly"\n                        [separator]="separator"\n                        [tuiDisabled]="controlDoc.disabled"\n                        [unique]="unique"\n                    />\n                    <tui-input-chip *tuiItem />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    multi\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    <input\n        placeholder="Enter"\n        tuiInputChip\n        [formControl]="control"\n        [readonly]="readonly"\n        [separator]="separator"\n        [unique]="unique"\n    />\n    <tui-input-chip *tuiItem />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

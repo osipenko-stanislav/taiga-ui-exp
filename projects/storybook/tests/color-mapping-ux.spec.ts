@@ -13,9 +13,11 @@ test('one compact mapping exposes the complete chain before scrolling', async ({
     ).toBeVisible();
     const row = page.locator('tr[data-token="--tui-background-accent-1"]');
 
-    await expect(row).toContainText('--otus-background-accent-1');
+    await expect
+        .poll(() => row.textContent(), {timeout: 15_000})
+        .toContain('--otus-background-accent-1');
     await expect(row).toContainText('--tui-background-accent-1');
-    await expect(row).toContainText('graphite-black-925');
+    await expect(row).toContainText('graphite-black-950');
     expect((await row.boundingBox())!.y).toBeLessThan(600);
     await page
         .getByRole('searchbox', {name: 'Поиск токена или цвета'})
@@ -25,10 +27,12 @@ test('one compact mapping exposes the complete chain before scrolling', async ({
 
 test('editing stays next to its token and keeps the chain in view', async ({page}) => {
     await page.goto(story);
+    const row = page.locator('tr[data-token="--tui-background-accent-2"]');
+
+    await expect.poll(() => row.count(), {timeout: 15_000}).toBe(1);
     await page
         .getByRole('searchbox', {name: 'Поиск токена или цвета'})
         .fill('--otus-background-accent-2');
-    const row = page.locator('tr[data-token="--tui-background-accent-2"]');
 
     await row.getByRole('button', {name: 'Выбрать цвет', exact: true}).click();
     const editor = page.getByRole('region', {name: 'Выбор цвета'});
@@ -39,9 +43,9 @@ test('editing stays next to its token and keeps the chain in view', async ({page
             element.nextElementSibling?.classList.contains('t-editor-row'),
         ),
     ).toBe(true);
-    await editor.getByLabel('Поиск в палитре OTUS').fill('#131315');
+    await editor.getByLabel('Поиск в палитре OTUS').fill('#141414');
     await editor.getByRole('radio').check();
-    await expect(row).toContainText('#131315');
+    await expect(row).toContainText('#141414');
     await expect(row).toContainText('Изменено');
     await editor.getByRole('button', {name: 'Закрыть выбор'}).click();
     await expect(editor).toHaveCount(0);
@@ -63,7 +67,7 @@ test('school comparison and semantic dependencies stay in the same mapping', asy
     const primary = page.locator('tr[data-token="--tui-background-accent-1"]');
 
     await primary.getByText('Связи и школы', {exact: true}).click();
-    await expect(primary.locator('[data-school]')).toHaveCount(4);
+    await expect(primary.locator('[data-school]')).toHaveCount(5);
 });
 
 for (const width of [390, 1024]) {
@@ -91,7 +95,8 @@ test('the catalog lists one mapping and redirects the former OTUS page without l
     const response = await request.get('/index.json');
     const index: {entries: Record<string, {title: string}>} = await response.json();
     const mappings = Object.entries(index.entries).filter(
-        ([id]) => id.includes('taiga-to-otus-mapping') || id.includes('otus-tokens--'),
+        ([id]) =>
+            id.includes('taiga-to-otus-mapping--table') || id.includes('otus-tokens--'),
     );
 
     expect(mappings.map(([id]) => id)).toEqual([

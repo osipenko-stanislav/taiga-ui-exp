@@ -120,7 +120,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<progress\n                tuiProgressBar\n                [max]="max"\n                [segments]="segments"\n                [size]="size"\n                [tuiProgressColorSegments]="computedColors"\n                [value]="value"\n            ></progress>',
+                code: '<progress\n    tuiProgressBar\n    [max]="max"\n    [segments]="segments"\n    [size]="size"\n    [tuiProgressColorSegments]="computedColors"\n    [value]="value"\n></progress>\n',
                 language: 'html',
             },
         },

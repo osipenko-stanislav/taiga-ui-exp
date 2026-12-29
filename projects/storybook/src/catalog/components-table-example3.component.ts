@@ -1,8 +1,5 @@
-// Generated from demo/src/pages/components/table/examples/3/index.ts. Edit the demo source instead.
-import {Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {FormsModule, type ValidatorFn} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {encapsulation} from '../example/compat';
 import {WaIntersectionObserver} from '@ng-web-apis/intersection-observer';
 import {type TuiComparator, TuiTable} from '@taiga-ui/addon-table';
 import {TuiDay, tuiDefaultSort, TuiValidator} from '@taiga-ui/cdk';
@@ -21,6 +18,7 @@ import {
     TuiSelect,
     TuiTextarea,
 } from '@taiga-ui/kit';
+
 interface Item {
     readonly date: TuiDay;
     readonly name: string;
@@ -46,59 +44,60 @@ interface Item {
         WaIntersectionObserver,
     ],
     templateUrl: './components-table-example3.component.html',
-    encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [tuiScrollbarOptionsProvider({mode: 'hidden'})],
 })
-export default class Example {
+export default class TuiTableExample3 {
     protected readonly options = {updateOn: 'blur'} as const;
-    protected readonly units = ['items', 'kg', 'm'];
+    protected readonly units = ['шт.', 'кг', 'м'];
     protected pythons: readonly Item[] = [
         {
-            name: 'Holy Grail',
+            name: 'Спектрометр',
             price: 999999,
             quantity: 1,
-            unit: this.units[0] ?? '',
+            unit: this.units.at(0) ?? '',
             date: TuiDay.currentLocal(),
         },
         {
-            name: 'Foot',
+            name: 'Кабель',
             price: 29.95,
             quantity: 5,
-            unit: this.units[2] ?? '',
+            unit: this.units.at(2) ?? '',
             date: TuiDay.currentLocal().append({day: -42}),
         },
         {
-            name: 'Shed',
+            name: 'Штатив',
             price: 499,
             quantity: 2,
-            unit: this.units[0] ?? '',
+            unit: this.units.at(0) ?? '',
             date: TuiDay.currentLocal().append({day: -237}),
         },
     ];
+
     protected starwars: readonly Item[] = [
         {
-            name: 'Lightsaber',
+            name: 'Проектор',
             price: 4999,
             quantity: 3,
-            unit: this.units[0] ?? '',
+            unit: this.units.at(0) ?? '',
             date: TuiDay.currentLocal(),
         },
         {
-            name: 'Spaceship',
+            name: 'Планшет',
             price: 19999,
             quantity: 1,
-            unit: this.units[0] ?? '',
+            unit: this.units.at(0) ?? '',
             date: TuiDay.currentLocal().append({day: -237}),
         },
         {
-            name: 'Stormtrooper helmet',
+            name: 'Маркер',
             price: 14.95,
             quantity: 5,
-            unit: this.units[0] ?? '',
+            unit: this.units.at(0) ?? '',
             date: TuiDay.currentLocal().append({day: -42}),
         },
     ];
+
     protected readonly columns = [
         'name',
         'price',
@@ -107,16 +106,21 @@ export default class Example {
         'date',
         'total',
     ] as const;
+
     protected readonly minPrice: ValidatorFn = ({value}) =>
-        value > 400 ? null : {minPrice: 'Price must be above $400'};
+        value > 400 ? null : {minPrice: 'Цена должна превышать 400 ₽'};
+
     protected readonly totalSorter: TuiComparator<Item> = (a, b) =>
         tuiDefaultSort(a.price * a.quantity, b.price * b.quantity);
+
     protected trackByIndex(index: number): number {
         return index;
     }
+
     protected getTotal({price, quantity}: Item): number {
         return price * quantity;
     }
+
     protected onValueChange<K extends keyof Item>(
         value: Item[K],
         key: K,
@@ -124,6 +128,7 @@ export default class Example {
         data: readonly Item[],
     ): void {
         const updated = {...current, [key]: value};
+
         this.pythons =
             data === this.pythons
                 ? this.pythons.map((item) => (item === current ? updated : item))

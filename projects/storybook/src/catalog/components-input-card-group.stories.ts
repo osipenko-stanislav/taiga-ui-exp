@@ -120,6 +120,9 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         compact: {control: 'boolean', description: 'boolean'},
         placeholder: {control: 'text', description: 'string'},
     },
@@ -132,7 +135,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-input-card-group\n                    [codeLength]="codeLength"\n                    [compact]="compact"\n                    [formControl]="formControl"\n                    [icon]="icon"\n                    [id]="id"\n                    [inputs]="inputs"\n                    [invalid]="control.invalid"\n                    [placeholder]="placeholder"\n                    [readonly]="control.readonly"\n                    [tuiDisabled]="control.disabled"\n                />\n            </ng-template>\n        \n        <div class="tui-space_bottom-6">\n            <p>\n                Add\n                <code>tuiCreateLuhnValidator(customMessage?)</code>\n                to control validators to validate it with Luhn algorithm\n            </p>\n        </div>\n\n        <ng-template #template>\n            <span\n                paymentSystem="maestro"\n                size="s"\n                tuiThumbnailCard\n                class="card"\n            >\n                1234\n            </span>\n        </ng-template>',
+                code: '<tui-input-card-group\n    [codeLength]="codeLength"\n    [compact]="compact"\n    [formControl]="formControl"\n    [icon]="icon"\n    [id]="id"\n    [inputs]="inputs"\n    [invalid]="invalid"\n    [placeholder]="placeholder"\n    [readonly]="readonly"\n/>\n',
                 language: 'html',
             },
         },

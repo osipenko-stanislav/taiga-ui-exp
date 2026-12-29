@@ -1,5 +1,6 @@
+import {motionReference} from './motion-references';
 import {ChangeDetectionStrategy, Component, computed, input, signal} from '@angular/core';
-import {TuiButton} from '@taiga-ui/core';
+import {TuiButton, TuiLink} from '@taiga-ui/core';
 import {TuiChip} from '@taiga-ui/kit';
 import {
     OtusMotionDirective,
@@ -39,12 +40,13 @@ export function primitiveCode(
 
 @Component({
     selector: 'otus-primitive-example',
-    imports: [OtusMotionDirective, TuiButton, TuiChip],
+    imports: [OtusMotionDirective, TuiButton, TuiChip, TuiLink],
     templateUrl: './motion-primitives.component.html',
     styleUrl: './motion-primitives.component.less',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PrimitiveExample {
+    readonly referenceUrl = computed(() => motionReference(this.effect()).url);
     readonly effect = input<OtusMotionEffect>('press');
     readonly level = input<OtusMotionSetting | ''>('medium');
     readonly amount = input<number>();

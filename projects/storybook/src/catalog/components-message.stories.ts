@@ -56,6 +56,7 @@ export default meta;
 type Story = StoryObj<Record<string, unknown>>;
 
 export const ApiPreview: Story = {
+    argTypes: {appearance: {control: 'text'}},
     name: 'Playground',
     loaders: [
         async () => ({
@@ -79,7 +80,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<span\n                tuiMessage\n                [appearance]="appearance.appearance"\n            >\n                Message\n            </span>',
+                code: '<span\n    tuiMessage\n    [appearance]="appearance"\n>\n    Message\n</span>\n',
                 language: 'html',
             },
         },

@@ -1,7 +1,6 @@
 // Generated from demo/src/pages/markup/colors/index.ts. Edit the demo source instead.
 import {Component, inject} from '@angular/core';
 import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
 import {TUI_DARK_MODE} from '@taiga-ui/core';
 import {
     BACKGROUNDS,
@@ -12,7 +11,7 @@ import {
 } from '../example/helpers/markup-colors/constants';
 import {TableColors} from '../example/helpers/markup-colors/index';
 @Component({
-    imports: [TableColors, TuiDemo],
+    imports: [TableColors],
     templateUrl: './markup-colors-text.component.html',
     changeDetection,
 })

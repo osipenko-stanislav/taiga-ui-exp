@@ -1,0 +1,39 @@
+<table
+    tuiTable
+    [direction]="direction()"
+    [size]="size()"
+    [sorter]="byScore"
+>
+    <caption>Итоги экзамена по алгебре</caption>
+    <thead>
+        <tr>
+            <th
+                scope="col"
+                tuiTh
+            >
+                Студент
+            </th>
+            <th
+                scope="col"
+                style="text-align: end"
+                tuiTh
+                [attr.aria-sort]="direction() === 1 ? 'ascending' : 'descending'"
+            >
+                Баллы из 100
+            </th>
+        </tr>
+    </thead>
+    <tbody tuiTbody>
+        @for (student of students | tuiTableSort; track student.name) {
+            <tr>
+                <td tuiTd>{{ student.name }}</td>
+                <td
+                    style="text-align: end; font-variant-numeric: tabular-nums"
+                    tuiTd
+                >
+                    {{ student.score }}
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

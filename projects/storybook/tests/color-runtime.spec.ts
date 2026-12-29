@@ -9,7 +9,7 @@ for (const theme of ['light', 'dark'] as const) {
         for (const school of OTUS_COLOR_MAPPING.schoolAssignments) {
             for (const direction of ['otus-core', 'otus-brand']) {
                 await page.goto(
-                    `/iframe.html?id=components-buttons-button--example-2&viewMode=story&globals=theme:${theme};brand:${school.id};motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
+                    `/iframe.html?id=components-button--playground&args=appearance:accent&viewMode=story&globals=theme:${theme};brand:${school.id};motion:${direction === 'otus-brand' ? 'expressive' : 'medium'}`,
                 );
                 const button = page
                     .locator('button[tuiButton][data-appearance="accent"]')
@@ -43,32 +43,36 @@ for (const theme of ['light', 'dark'] as const) {
     });
 }
 
-test('changing the existing theme boundary repaints backdrops without recreating buttons', async ({
-    page,
-}) => {
-    await page.goto(
-        '/iframe.html?id=components-buttons-button--example-2&viewMode=story&globals=brand:otus-university;theme:light',
-    );
-    const root = page.locator('tui-root');
-    const button = page.locator('button[tuiButton][data-appearance="accent"]').first();
-    const original = await button.elementHandle();
+for (const appearance of ['accent', 'primary']) {
+    test(`theme changes repaint the existing ${appearance} button`, async ({page}) => {
+        await page.goto(
+            `/iframe.html?id=components-button--playground&args=appearance:${appearance}&viewMode=story&globals=brand:otus-university;theme:light;motion:medium`,
+        );
+        const root = page.locator('tui-root');
+        const button = page
+            .locator(`button[tuiButton][data-appearance="${appearance}"]`)
+            .first();
+        const original = await button.elementHandle();
 
-    await root.evaluate((element) => element.setAttribute('data-brand', 'otus-design'));
-    await expect(button.locator('.t-motion-backdrop')).toHaveCSS(
-        'background-color',
-        'rgb(190, 132, 252)',
-    );
-    await root.evaluate((element) => element.setAttribute('tuiTheme', 'dark'));
-    const primary = page.locator('button[tuiButton][data-appearance="primary"]').first();
-
-    await expect(primary.locator('.t-motion-backdrop')).toHaveCSS(
-        'background-color',
-        'rgb(233, 234, 234)',
-    );
-    expect(
-        await button.evaluate((element, previous) => element === previous, original),
-    ).toBe(true);
-});
+        await root.evaluate((el) => el.setAttribute('data-brand', 'otus-design'));
+        if (appearance === 'accent') {
+            await expect(button.locator('.t-motion-backdrop')).toHaveCSS(
+                'background-color',
+                'rgb(217, 184, 254)',
+            );
+        }
+        await root.evaluate((el) => el.setAttribute('tuiTheme', 'dark'));
+        if (appearance === 'primary') {
+            await expect(button.locator('.t-motion-backdrop')).toHaveCSS(
+                'background-color',
+                'rgb(246, 246, 246)',
+            );
+        }
+        expect(await button.evaluate((el, previous) => el === previous, original)).toBe(
+            true,
+        );
+    });
+}
 
 test('portalled dialog inherits school aliases from the same root', async ({page}) => {
     await page.goto(
@@ -84,7 +88,7 @@ test('portalled dialog inherits school aliases from the same root', async ({page
                 .getPropertyValue('--tui-background-accent-2')
                 .trim(),
         ),
-    ).toBe('#be84fc');
+    ).toBe('#d9b8fe');
     await page
         .locator('tui-root')
         .evaluate((element) => element.setAttribute('data-brand', 'otus-tech'));
@@ -94,7 +98,7 @@ test('portalled dialog inherits school aliases from the same root', async ({page
                 .getPropertyValue('--tui-background-accent-2')
                 .trim(),
         ),
-    ).toBe('#2cb9ff');
+    ).toBe('#8dedf9');
 });
 
 test('dropdown theme boundaries keep the inherited school mapping', async ({page}) => {
@@ -111,7 +115,7 @@ test('dropdown theme boundaries keep the inherited school mapping', async ({page
                 .getPropertyValue('--tui-background-accent-2')
                 .trim(),
         ),
-    ).toBe('#be84fc');
+    ).toBe('#d9b8fe');
     await page
         .locator('tui-root')
         .evaluate((element) => element.setAttribute('data-brand', 'otus-tech'));
@@ -121,5 +125,5 @@ test('dropdown theme boundaries keep the inherited school mapping', async ({page
                 .getPropertyValue('--tui-background-accent-2')
                 .trim(),
         ),
-    ).toBe('#2cb9ff');
+    ).toBe('#8dedf9');
 });

@@ -1,10 +1,7 @@
-// Generated from demo/src/pages/components/input-range/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {type TuiContext} from '@taiga-ui/cdk';
 import {
     type TuiKeySteps,
@@ -16,20 +13,17 @@ import {
 import {TuiInputRange} from '@taiga-ui/kit';
 import {PolymorpheusComponent, type PolymorpheusContent} from '@taiga-ui/polymorpheus';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
     imports: [
         ReactiveFormsModule,
-        TuiDemo,
         TuiInputRange,
         TuiNumberFormat,
         TuiTextfield,
         TuiTitle,
     ],
     templateUrl: './components-input-range-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected readonly routes = DemoRoute;
     protected readonly control = new FormControl([0, 10]);
     public readonly examples = [
         'Override number format',
@@ -80,14 +74,21 @@ export default class PageComponent {
         ],
         ['', new PolymorpheusComponent(TuiLoader)],
     ];
-    protected min = 0;
-    protected max = 100;
-    protected step = 1;
-    protected segments = 1;
+    @Input() protected min = 0;
+    @Input() protected max = 100;
+    @Input() protected step = 1;
+    @Input() protected segments = 1;
     protected prefix: [string, string] | null = null;
     protected postfix: [string, string] | null = null;
-    protected quantum = 0;
+    @Input() protected quantum = 0;
     protected keySteps: TuiKeySteps | null = null;
     protected content = this.contentVariants[0]!;
-    protected thumbSize = 12;
+    @Input() protected thumbSize = 12;
+    @Input() invalid = false;
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
 }

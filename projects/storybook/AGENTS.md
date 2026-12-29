@@ -17,21 +17,9 @@
 
 ## Documentation
 
-- Следуйте Definition of Done из корневого AGENTS.md. Выбирайте применимые разделы в порядке чтения. Начните с
-  назначения и быстрого старта, покажите интерактивный пример и варианты. Затем опишите API, конфигурацию, наследование,
-  рекомендации, ограничения и доступность. Завершите ссылками на материалы и исходный код.
-- Для Motion проверяйте работу Controls, соответствие кода текущим параметрам, клавиатуру, none и
-  prefers-reduced-motion. Сверяйте Docs и Canvas на узком экране. Не создавайте локальный runtime в примерах.
-
-- Use Carbon Storybook as the structural reference for Docs.
-- Write documentation in Russian with meaningful component and story names.
-- Keep Docs, Playground, and examples distinct. Keep variants and states in separate stories.
-- Render API tables only in documentation. Keep them read-only.
-- Source examples must accurately represent the demonstrated component and its public API. Avoid exposing demo-only
-  infrastructure in user-facing code examples.
-- Preserve existing story IDs, routes, examples, and links when changing visible names.
-- A migrated story must preserve applicable functionality, visual behavior, accessibility, examples, and existing links.
-  Verify parity before removing its legacy implementation.
+Следуйте [стандарту документации компонентов OTUS](DOCUMENTATION_RULES.md) и проектному скиллу из
+[корневых инструкций](../../AGENTS.md#документация-otus-и-definition-of-done). Для примеров Motion дополнительно
+проверяйте локальную настройку, наследование, `none` и `prefers-reduced-motion`.
 
 ## Preview and Controls
 

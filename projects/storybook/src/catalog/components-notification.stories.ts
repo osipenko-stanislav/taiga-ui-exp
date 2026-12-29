@@ -119,12 +119,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        appearance: {control: 'text'},
         icon: {
             control: 'select',
             options: ['@otus.outline.clock-lined', ''],
             description: 'TuiStringHandler<string> | string',
         },
-        autoClose: {control: 'number', description: 'TuiNumberHandler<string> | number'},
+
         block: {
             control: 'select',
             options: ['start', 'end'],
@@ -135,8 +136,6 @@ export const ApiPreview: Story = {
             options: ['start', 'center', 'end'],
             description: "'start' | 'center' | 'end'",
         },
-        label: {control: 'text', description: 'string'},
-        closable: {control: 'boolean', description: 'boolean'},
     },
 
     parameters: {
@@ -147,7 +146,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                tuiNotification\n                [appearance]="appearance.appearance"\n                [icon]="icon"\n                [size]="size"\n            >\n                <div tuiTitle>\n                    Title\n                    <div tuiSubtitle>I\'m a subtitle secondary text</div>\n                    <footer>\n                        <button\n                            tuiButton\n                            type="button"\n                            (click)="notifications.open(\'I am content\', this).subscribe()"\n                        >\n                            Show popover\n                        </button>\n                    </footer>\n                </div>\n            </div>',
+                code: '<div\n    tuiNotification\n    [appearance]="appearance"\n    [icon]="icon"\n    [size]="size"\n>\n    <div tuiTitle>\n        Title\n        <div tuiSubtitle>I\'m a subtitle secondary text</div>\n        <footer>\n            <button\n                tuiButton\n                type="button"\n                (click)="notifications.open(\'I am content\', this).subscribe()"\n            >\n                Show popover\n            </button>\n        </footer>\n    </div>\n</div>\n',
                 language: 'html',
             },
         },

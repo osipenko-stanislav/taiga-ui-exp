@@ -103,7 +103,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-accordion\n                [closeOthers]="closeOthers"\n                [size]="size"\n            >\n                <button tuiAccordion>Taiga UI cdk</button>\n                <tui-expand>\n                    Development kit consisting of the low level tools and abstractions used to develop Taiga UI Angular\n                    entities\n                </tui-expand>\n                <button [(tuiAccordion)]="open">Taiga UI core</button>\n                <tui-expand>\n                    Basic elements needed to develop components, directives and more using Taiga UI design system\n                </tui-expand>\n            </tui-accordion>',
+                code: '<tui-accordion\n    [closeOthers]="closeOthers"\n    [size]="size"\n>\n    <button tuiAccordion>Taiga UI cdk</button>\n    <tui-expand>\n        Базовые директивы и утилиты для разработки компонентов Angular.\n    </tui-expand>\n    <button [(tuiAccordion)]="open">Taiga UI core</button>\n    <tui-expand>\n        Основные компоненты интерфейса, темы и сервисы Taiga UI.\n    </tui-expand>\n</tui-accordion>\n',
                 language: 'html',
             },
         },

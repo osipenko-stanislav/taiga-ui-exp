@@ -1,14 +1,7 @@
 <p
     tuiDropdownSelection
     [tuiDropdown]="dropdownContent"
-    [tuiDropdownAlign]="dropdown.align"
-    [tuiDropdownDirection]="dropdown.direction"
-    [tuiDropdownMaxHeight]="dropdown.maxHeight"
-    [tuiDropdownMinHeight]="dropdown.minHeight"
-    [tuiDropdownOffset]="dropdown.offset"
     [tuiDropdownSelectionPosition]="position"
-    [tuiDropdownSided]="dropdown.dropdownSided"
-    [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"
 >
     Select a text to
     <strong>see a dropdown</strong>
@@ -25,30 +18,3 @@
         </button>
     </div>
 </ng-template>
-<div
-    context="true"
-    name="[tuiDropdownSelection]"
-    tuiDocAPIItem
-    type="TuiBooleanHandler<Range>"
->
-    <strong>directive selector</strong>
-    . Optional: you can also set a handler that gets
-    <code>Range</code>
-    and returns show/close dropdown
-</div>
-<div
-    context="true"
-    name="[tuiDropdownSelectionPosition]"
-    tuiDocAPIItem
-    type="'selection' | 'word' | 'tag'"
-    [items]="positionVariants"
-    [(value)]="position"
->
-    position of dropdown near text selection
-</div>
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['open', 'tuiDropdownEnabled', 'tuiDropdownLimitWidth']"
-></div>

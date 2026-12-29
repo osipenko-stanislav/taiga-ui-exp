@@ -132,12 +132,6 @@ export const ApiPreview: Story = {
     argTypes: {
         appearance: {control: 'text', description: 'string'},
         stops: {control: 'text', description: 'string[]'},
-        closable: {control: 'boolean', description: 'boolean'},
-        bar: {control: 'boolean', description: 'boolean'},
-        label: {control: 'text', description: 'string'},
-        initial: {control: 'number', description: 'number'},
-        offset: {control: 'number', description: 'number'},
-        required: {control: 'boolean', description: 'boolean'},
     },
 
     parameters: {
@@ -148,7 +142,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                tuiButton\n                type="button"\n                (click)="showDialog(sheetTemplate)"\n            >\n                Click\n            </button>\n            <ng-template\n                #sheetTemplate\n                let-completeWith="completeWith"\n                let-observer\n            >\n                <p [style.flex-grow]="1">\n                    Karl Gambolputty de von\n                    Ausfern-schplenden-schlitter-crasscrenbon-fried-digger-dingle-dangle-dongle-dungle-burstein-von-knacker-thrasher-apple-banger-horowitz-ticolensic-grander-knotty-spelltinkle-grandlich-grumblemeyer-spelterwasser-kurstlich-himbleeisen-bahnwagen-gutenabend-bitte-ein-nürnburger-bratwustle-gerspurten-mitzweimache-luber\n                    von Hautkopft of Ulm was the last-surviving relative of Johann Gambolputty de von.\n                </p>\n                <footer tuiFloatingContainer>\n                    <button\n                        tuiButton\n                        type="button"\n                        (click)="observer.next(\'Hi\')"\n                    >\n                        Say "Hi"\n                    </button>\n                    <button\n                        tuiButton\n                        type="button"\n                        (click)="completeWith(\'Hi and bye!\')"\n                    >\n                        Say "Hi and bye!"\n                    </button>\n                </footer>\n            </ng-template>',
+                code: '<button\n    tuiButton\n    type="button"\n    (click)="showDialog(sheetTemplate)"\n>\n    Click\n</button>\n<ng-template\n    #sheetTemplate\n    let-completeWith="completeWith"\n    let-observer\n>\n    <p [style.flex-grow]="1">\n        Karl Gambolputty de von\n        Ausfern-schplenden-schlitter-crasscrenbon-fried-digger-dingle-dangle-dongle-dungle-burstein-von-knacker-thrasher-apple-banger-horowitz-ticolensic-grander-knotty-spelltinkle-grandlich-grumblemeyer-spelterwasser-kurstlich-himbleeisen-bahnwagen-gutenabend-bitte-ein-nürnburger-bratwustle-gerspurten-mitzweimache-luber\n        von Hautkopft of Ulm was the last-surviving relative of Johann Gambolputty de von.\n    </p>\n    <footer tuiFloatingContainer>\n        <button\n            tuiButton\n            type="button"\n            (click)="observer.next(\'Hi\')"\n        >\n            Say "Hi"\n        </button>\n        <button\n            tuiButton\n            type="button"\n            (click)="completeWith(\'Hi and bye!\')"\n        >\n            Say "Hi and bye!"\n        </button>\n    </footer>\n</ng-template>\n',
                 language: 'html',
             },
         },

@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Ripple — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива добавляет эффект «волны» при касании на мобильных устройствах.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её на кнопках и карточках, чтобы дать отклик на касание пальцем.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiRipple',
+                    type: 'string',
+                    defaultValue: "''",
+                    description: 'Цвет волны, по умолчанию берётся из текущей темы.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/ripple',
+            usageUrl: 'https://taiga-ui.dev/directives/ripple',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/ripple',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/ripple/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

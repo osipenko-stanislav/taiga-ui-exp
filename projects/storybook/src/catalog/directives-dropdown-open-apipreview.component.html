@@ -1,14 +1,6 @@
 <tui-textfield
     class="input"
-    [tuiDropdownAlign]="dropdown.align"
-    [tuiDropdownDirection]="dropdown.direction"
     [tuiDropdownEnabled]="enabled"
-    [tuiDropdownLimitWidth]="dropdown.limitWidth"
-    [tuiDropdownMaxHeight]="dropdown.maxHeight"
-    [tuiDropdownMinHeight]="dropdown.minHeight"
-    [tuiDropdownOffset]="dropdown.offset"
-    [tuiDropdownSided]="dropdown.dropdownSided"
-    [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"
     [(open)]="open"
 >
     <label tuiLabel>Start typing</label>
@@ -17,7 +9,6 @@
         [ngModel]="input"
         (ngModelChange)="onInput($event)"
     />
-
     <div *tuiDropdown>
         @if (template) {
             <div class="dropdown">
@@ -50,28 +41,3 @@
         }
     </div>
 </tui-textfield>
-<div
-    context="true"
-    name="[tuiDropdown]"
-    tuiDocAPIItem
-    type="PolymorpheusContent"
-    [items]="contentVariants"
-    [(value)]="content"
->
-    content of the dropdown
-</div>
-<div
-    context="true"
-    name="[(tuiDropdownOpen)]"
-    tuiDocAPIItem
-    type="boolean"
-    [(value)]="open"
->
-    open state
-</div>
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['open']"
-></div>

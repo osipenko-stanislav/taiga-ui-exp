@@ -118,7 +118,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                tuiButton\n                type="button"\n                (click)="toast.set(true)"\n            >\n                Show toast\n            </button>\n            <ng-template\n                [tuiToast]="toast()"\n                [tuiToastOptions]="{appearance, autoClose, closable, block}"\n                (tuiToastChange)="toast.set($event)"\n            >\n                <div tuiToast>I am a toast</div>\n            </ng-template>',
+                code: '<button\n    tuiButton\n    type="button"\n    (click)="toast.set(true)"\n>\n    Show toast\n</button>\n<ng-template\n    [tuiToast]="toast()"\n    [tuiToastOptions]="{appearance, autoClose, closable, block}"\n    (tuiToastChange)="toast.set($event)"\n>\n    <div tuiToast>I am a toast</div>\n</ng-template>\n',
                 language: 'html',
             },
         },

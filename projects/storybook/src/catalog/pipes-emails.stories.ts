@@ -11,7 +11,47 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Emails — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп формирует подсказки для автодополнения при вводе адреса электронной почты.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его в поле ввода email, чтобы предлагать пользователю готовые адреса из списка.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiEmails',
+                    type: 'readonly string[]',
+                    defaultValue: '—',
+                    description:
+                        'Возвращает список адресов, подходящих под введённый запрос.',
+                },
+                {
+                    name: 'query',
+                    type: 'string',
+                    defaultValue: "''",
+                    description: 'Введённый пользователем текст для поиска.',
+                },
+                {
+                    name: 'suggestions',
+                    type: 'readonly string[]',
+                    defaultValue: '[]',
+                    description: 'Дополнительные адреса, предлагаемые к автодополнению.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/emails',
+            usageUrl: 'https://taiga-ui.dev/pipes/emails',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/emails',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/emails/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

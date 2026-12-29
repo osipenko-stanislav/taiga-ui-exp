@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Shadows — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Тени выделяют слои интерфейса и показывают иерархию элементов на странице.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Используйте переменные теней для карточек и всплывающих элементов, чтобы отделить их от фона.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/shadows',
+            usageUrl: 'https://taiga-ui.dev/markup/shadows',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/markup/shadows',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/markup/shadows/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

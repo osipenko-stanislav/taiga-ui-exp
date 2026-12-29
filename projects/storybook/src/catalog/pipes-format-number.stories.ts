@@ -11,7 +11,47 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'FormatNumber — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп форматирует число, разделяя разряды тысяч и приводя десятичную часть к заданной точности.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его для больших чисел в таблицах и отчётах, чтобы их было проще читать.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiFormatNumber',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Возвращает отформатированное число.',
+                },
+                {
+                    name: 'value',
+                    type: 'number',
+                    defaultValue: '—',
+                    description: 'Число для форматирования.',
+                },
+                {
+                    name: 'settings',
+                    type: 'Partial<TuiNumberFormatSettings>',
+                    defaultValue: '—',
+                    description:
+                        'Настройки формата: разделители, точность и способ округления.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/format-number',
+            usageUrl: 'https://taiga-ui.dev/pipes/format-number',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/format-number',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/format-number/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

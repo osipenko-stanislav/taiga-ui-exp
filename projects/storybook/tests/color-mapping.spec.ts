@@ -11,24 +11,24 @@ test('draft mapping compares schools and follows Storybook theme and school', as
     page,
 }) => {
     await page.goto(`${story}&globals=theme:light;brand:otus-tech;motion:expressive`);
-    await expect(page.locator('.t-mapping-table tbody tr')).toHaveCount(
-        OTUS_COLOR_MAPPING.mappings.length,
-    );
+    await expect
+        .poll(() => page.locator('.t-mapping-table tbody tr').count(), {timeout: 15_000})
+        .toBe(OTUS_COLOR_MAPPING.mappings.length);
     await page.getByRole('searchbox').fill('--tui-background-accent-1');
     await expect(page.locator('.t-mapping-table tbody tr')).toHaveCount(4);
     const row = page.locator('[data-token="--tui-background-accent-1"]');
 
     await expect(row).toContainText('--otus-background-accent-1');
     await row.getByText('Связи и школы', {exact: true}).click();
-    await expect(row.locator('[data-school]')).toHaveCount(4);
+    await expect(row.locator('[data-school]')).toHaveCount(5);
     await page.getByRole('searchbox').fill('#141414');
     await expect(row).toBeVisible();
     await expect(row.locator('[data-school="otus-tech"]')).toHaveClass('t-selected');
     await expect(row.locator('[data-school="otus-university"]')).toContainText(
-        'graphite-black-925',
+        'graphite-black-950',
     );
     await expect(row.locator('[data-school="otus-nature"]')).toContainText(
-        'graphite-black-925',
+        'graphite-black-950',
     );
     await page.goto(`${story}&globals=theme:dark;brand:otus-nature`);
     await row.getByText('Связи и школы', {exact: true}).click();
@@ -60,12 +60,12 @@ test('JSON download is complete and preserves primitive references and CSS alias
 
     expect(exported).toEqual(OTUS_COLOR_MAPPING);
     expect(exported.appliedToRuntime).toBe(true);
-    expect(exported.schoolAssignments).toHaveLength(4);
+    expect(exported.schoolAssignments).toHaveLength(5);
     const backdrop = exported.mappings.find(
         (row) => row.tui === '--tui-service-backdrop',
     );
 
-    expect(backdrop?.variants.dark.schools['otus-tech'].value).toBe('#0A0A0B');
+    expect(backdrop?.variants.dark.schools['otus-tech'].value).toBe('#141414');
     expect(backdrop?.variants.dark.schools['otus-tech'].opacity).toBe(0.75);
 
     for (const row of exported.mappings) {
@@ -93,9 +93,9 @@ test('JSON download is complete and preserves primitive references and CSS alias
 test('mapping table contains its overflow at mobile width', async ({page}) => {
     await page.setViewportSize({width: 390, height: 844});
     await page.goto(story);
-    await expect(page.locator('.t-mapping-table tbody tr')).toHaveCount(
-        OTUS_COLOR_MAPPING.mappings.length,
-    );
+    await expect
+        .poll(() => page.locator('.t-mapping-table tbody tr').count(), {timeout: 15_000})
+        .toBe(OTUS_COLOR_MAPPING.mappings.length);
     expect(
         await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -123,15 +123,16 @@ test('UI primary stays neutral while school accents use existing OTUS palette co
 
     const accents = {
         'otus-university': '#521EE3',
-        'otus-tech': '#2CB9FF',
-        'otus-design': '#BE84FC',
-        'otus-nature': '#2DFB90',
+        'otus-tech': '#8DEDF9',
+        'otus-design': '#D9B8FE',
+        'otus-nature': '#8CF3AD',
+        'otus-business': '#E3FF7C',
     };
 
     for (const school of OTUS_COLOR_MAPPING.schoolAssignments) {
-        expect(primary.variants.light.schools[school.id].value).toBe('#131315');
-        expect(action.variants.light.schools[school.id].value).toBe('#131315');
-        expect(primary.variants.dark.schools[school.id].value).toBe('#E9EAEA');
+        expect(primary.variants.light.schools[school.id].value).toBe('#141414');
+        expect(action.variants.light.schools[school.id].value).toBe('#141414');
+        expect(primary.variants.dark.schools[school.id].value).toBe('#F6F6F6');
         expect(accent.variants.light.schools[school.id].value).toBe(accents[school.id]);
     }
 });
@@ -236,7 +237,11 @@ test('library aliases match exported Taiga button colors and AA contrast in each
 }) => {
     for (const theme of ['light', 'dark'] as const) {
         await page.goto(`${story}&globals=theme:${theme}`);
-        await expect(page.locator('otus-color-mapping')).toBeVisible();
+        await expect
+            .poll(() => page.locator('otus-color-mapping').count(), {
+                timeout: 15_000,
+            })
+            .toBe(1);
 
         for (const school of OTUS_COLOR_MAPPING.schoolAssignments) {
             await page
@@ -322,7 +327,7 @@ test('library aliases match exported Taiga button colors and AA contrast in each
 test('contrast report includes every theme, school and state without rounding verdicts', () => {
     const audit = OTUS_COLOR_MAPPING.accessibility;
 
-    expect(audit.checks).toHaveLength(360);
+    expect(audit.checks).toHaveLength(450);
     expect(audit.failed).toBe(0);
     expect(
         audit.checks.every((check) => check.passes && check.ratio >= check.minimum),
@@ -337,11 +342,13 @@ test('contrast details show measured ratios and can filter violations', async ({
     page,
 }) => {
     await page.goto(story);
-    await page
-        .getByText('Контраст текста · 360 проходят / 0 не проходят · минимум 4,5:1', {
-            exact: true,
-        })
-        .click();
+    const auditSummary = page.getByText(
+        'Контраст текста · 450 проходят / 0 не проходят · минимум 4,5:1',
+        {exact: true},
+    );
+
+    await expect.poll(() => auditSummary.count(), {timeout: 15_000}).toBe(1);
+    await auditSummary.click();
     const report = page.getByRole('region', {
         name: 'Проверка контраста текста',
         exact: true,

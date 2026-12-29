@@ -1,9 +1,7 @@
-// Generated from demo/src/pages/components/input-card-group/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component, inject} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_INPUT_CARD_GROUP_OPTIONS,
     type TuiCard,
@@ -14,10 +12,9 @@ import {
 import {tuiIsString} from '@taiga-ui/cdk';
 import {type PolymorpheusContent} from '@taiga-ui/polymorpheus';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInputCardGroup, TuiThumbnailCard],
+    imports: [ReactiveFormsModule, TuiInputCardGroup, TuiThumbnailCard],
     templateUrl: './components-input-card-group-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
     private readonly options = inject(TUI_INPUT_CARD_GROUP_OPTIONS);
@@ -38,7 +35,7 @@ export default class PageComponent {
     protected iconVariants: readonly string[] = Object.keys(this.cards);
     protected iconSelected: PolymorpheusContent = null;
     protected id = '';
-    protected placeholder = this.options.placeholder;
+    @Input() protected placeholder = this.options.placeholder;
     protected readonly codeLengthVariants = [3, 4] as const;
     protected codeLength: 3 | 4 = this.codeLengthVariants[0];
     protected readonly inputsVariants: readonly TuiCardInputs[] = [
@@ -48,7 +45,7 @@ export default class PageComponent {
         {cvc: true, expire: false},
     ];
     protected inputs = this.options.inputs;
-    protected compact = false;
+    @Input() protected compact = false;
     protected formControl = new FormControl<TuiCard | null>(null);
     protected get icon(): PolymorpheusContent {
         return tuiIsString(this.iconSelected)
@@ -59,5 +56,11 @@ export default class PageComponent {
         template: PolymorpheusContent,
     ): readonly PolymorpheusContent[] {
         return [...this.iconVariants, template];
+    }
+    @Input() invalid = false;
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.formControl.disable();
+        else this.formControl.enable();
     }
 }

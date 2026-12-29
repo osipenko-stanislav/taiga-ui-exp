@@ -20,14 +20,14 @@ export const Magnetic = effectStory(
     'magnetic',
     'Magnetic',
     'button',
-    'Смещает внутреннюю поверхность вслед за указателем. При уходе указателя поверхность плавно возвращается на место.',
+    'Притягивает кнопку к указателю в радиусе 120 px. В центре и на границе поля притяжение сходит к нулю. При заданной длительности переход следует за указателем внутри кнопки.',
     ['duration', 'delay', 'easing', 'distance'],
 );
 
 export const Tilt = effectStory(
     'tilt',
     'Tilt',
-    'button',
+    'surface',
     'Наклоняет внутреннюю карточку по двум осям вслед за указателем.',
     ['duration', 'delay', 'easing', 'distance'],
 );
@@ -51,8 +51,8 @@ export const Shine = effectStory(
 export const Flip = effectStory(
     'flip',
     'Flip',
-    'button',
-    'Поворачивает содержимое вокруг вертикальной оси.',
+    'faces',
+    'При наведении или фокусе кнопка поворачивается вокруг горизонтальной оси и показывает обратную сторону. Уведите указатель во время поворота, чтобы увидеть возврат.',
     ['duration', 'delay', 'easing'],
 );
 
@@ -60,16 +60,16 @@ export const Liquid = effectStory(
     'liquid',
     'Liquid',
     'button',
-    'Заполняет поверхность цветом с закруглённой границей.',
+    'Проводит линию вдоль нижнего края и поднимает заливку до верха кнопки.',
     ['duration', 'delay', 'easing'],
 );
 
 export const Particles = effectStory(
     'particles',
     'Particles',
-    'button',
-    'Рассыпает короткие лучи точек от места нажатия.',
-    ['duration', 'delay', 'easing', 'distance'],
+    'burst',
+    'Шесть частиц разлетаются от точки нажатия, увеличиваются и исчезают.',
+    ['duration', 'delay', 'easing', 'distance', 'stagger'],
 );
 
 export const Press = catalogSurface(press);

@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, effect, input} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
+import {tuiGenerateId} from '@taiga-ui/cdk/utils/miscellaneous';
 import {
     TuiDataList,
     TuiInput,
@@ -15,6 +16,7 @@ import {
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TuiTextfieldStory {
+    protected readonly fieldId = tuiGenerateId();
     protected readonly control = new FormControl('', {nonNullable: true});
     protected readonly suggestions = ['Angular', 'Nx', 'Taiga UI'];
     protected readonly syncValue = effect(() => this.control.setValue(this.value()));

@@ -86,7 +86,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                tuiButton\n                type="button"\n                (click)="open.set(true)"\n            >\n                Show\n            </button>\n            <ng-template\n                [tuiNotificationMiddle]="open()"\n                [tuiNotificationMiddleOptions]="{closable: closable}"\n                (tuiNotificationMiddleChange)="open.set($event)"\n            >\n                Notification example\n                <button\n                    size="s"\n                    tuiButton\n                    type="button"\n                    (click)="open.set(false)"\n                >\n                    Close\n                </button>\n            </ng-template>',
+                code: '<button\n    tuiButton\n    type="button"\n    (click)="open.set(true)"\n>\n    Show\n</button>\n<ng-template\n    [tuiNotificationMiddle]="open()"\n    [tuiNotificationMiddleOptions]="{closable: closable}"\n    (tuiNotificationMiddleChange)="open.set($event)"\n>\n    Notification example\n    <button\n        size="s"\n        tuiButton\n        type="button"\n        (click)="open.set(false)"\n    >\n        Close\n    </button>\n</ng-template>\n',
                 language: 'html',
             },
         },

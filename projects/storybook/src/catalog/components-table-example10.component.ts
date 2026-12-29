@@ -1,12 +1,10 @@
-// Generated from demo/src/pages/components/table/examples/10/index.ts. Edit the demo source instead.
+import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
-import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {encapsulation} from '../example/compat';
 import {TuiTable} from '@taiga-ui/addon-table';
 import {TuiMapperPipe} from '@taiga-ui/cdk';
 import {TuiButton, TuiExpand, TuiHint} from '@taiga-ui/core';
 import {TuiChevron, TuiChip, TuiFormatNumberPipe} from '@taiga-ui/kit';
+
 interface Item {
     firstName: string;
     lastName: string;
@@ -26,57 +24,62 @@ interface Item {
         TuiTable,
     ],
     templateUrl: './components-table-example10.component.html',
-    encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class Example {
+export default class TuiTableExample10 {
     protected readonly basicData: Item[] = [
         {
-            firstName: 'Alex',
-            lastName: 'Inkin',
-            role: 'dev',
+            firstName: 'Алексей',
+            lastName: 'Ильин',
+            role: 'Разработка',
             balance: 1323525,
         },
         {
-            firstName: 'Roman',
-            lastName: 'Sedov',
-            role: 'dev',
+            firstName: 'Роман',
+            lastName: 'Седов',
+            role: 'Разработка',
             balance: 423242,
         },
         {
-            firstName: 'Andrei',
-            lastName: 'Serebrennikov',
-            role: 'dev',
+            firstName: 'Андрей',
+            lastName: 'Серебренников',
+            role: 'Разработка',
             balance: 4223242,
         },
     ];
+
     protected manualOpenData: Item[] = [
         {
-            firstName: 'Joe',
-            lastName: 'Wilson',
-            role: 'design',
+            firstName: 'Ян',
+            lastName: 'Чен',
+            role: 'Дизайн',
             balance: 423242,
         },
         {
-            firstName: 'Julia',
-            lastName: 'Johnson',
-            role: 'design',
+            firstName: 'Мария',
+            lastName: 'Коваль',
+            role: 'Дизайн',
             balance: 4223242,
         },
     ];
+
     protected readonly customContentData = [...this.basicData, ...this.manualOpenData];
     protected readonly columns = ['action', 'firstName', 'lastName', 'role', 'balance'];
     protected manualOpen = false;
     protected customOpen = false;
+
     public getSumBalance(people: Item[]): number {
         return people.reduce((res, item) => {
             res += item.balance;
+
             return res;
         }, 0);
     }
+
     protected manualToggle(): void {
         this.manualOpen = !this.manualOpen;
     }
+
     protected customToggle(): void {
         this.customOpen = !this.customOpen;
     }

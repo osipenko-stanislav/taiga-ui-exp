@@ -1,5 +1,5 @@
 :host {
-    --t-gallery-surface: var(--otus-color-graphite-black-graphite-black-925);
+    --t-gallery-surface: var(--otus-color-graphite-black-graphite-black-950);
     --t-gallery-ink: var(--otus-color-graphite-black-graphite-black-00);
     --t-gallery-progress: var(--tui-background-accent-2);
 
@@ -45,9 +45,9 @@ video {
 }
 
 .t-media::after {
+    content: '';
     position: absolute;
     inset: 0;
-    content: '';
     pointer-events: none;
     background: linear-gradient(transparent 35%, var(--tui-service-backdrop));
 }
@@ -55,9 +55,9 @@ video {
 .t-captions {
     position: absolute;
     z-index: 2;
+    display: grid;
     inset-inline: var(--otus-dimension-20);
     inset-block-end: var(--otus-dimension-40);
-    display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: var(--otus-dimension-32);
@@ -104,8 +104,8 @@ video {
 }
 
 .t-progress::after {
-    display: block;
     content: '';
+    display: block;
     inline-size: 100%;
     block-size: 100%;
     background: var(--t-gallery-progress);
@@ -142,7 +142,7 @@ video {
         gap: var(--otus-dimension-10);
         padding-inline: var(--otus-dimension-18) var(--otus-dimension-36);
         overflow-x: auto;
-        overscroll-behavior-inline: contain;
+        overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
         scroll-padding-inline: var(--otus-dimension-18) var(--otus-dimension-36);
         scrollbar-width: none;

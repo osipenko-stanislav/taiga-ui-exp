@@ -1,71 +1,23 @@
-@let showPlaceholder = textfieldDoc.size === 's' || !control.value;
+@let showPlaceholder = fieldSize === 's' || !control.value;
 <tui-textfield
     tuiChevron
-    [content]="control.value && textfieldDoc.content"
-    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"
-    [identityMatcher]="itemsHandlers.identityMatcher()"
-    [invalid]="controlDoc.invalid"
-    [stringify]="itemsHandlers.stringify()"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiDropdownAlign]="dropdown.align"
-    [tuiDropdownAppearance]="dropdown.appearance"
-    [tuiDropdownDirection]="dropdown.direction"
-    [tuiDropdownLimitWidth]="dropdown.limitWidth"
-    [tuiDropdownMaxHeight]="dropdown.maxHeight"
-    [tuiDropdownMinHeight]="dropdown.minHeight"
-    [tuiDropdownOffset]="dropdown.offset"
-    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
-    [tuiTextfieldSize]="textfieldDoc.size"
-    [(open)]="dropdown.open"
+    [invalid]="invalid"
+    [stringify]="countryName"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
+    [(open)]="dropdownOpen"
 >
     @if (!showPlaceholder) {
         <label tuiLabel>Choose country</label>
     }
-
     <input
         tuiSelect
         [formControl]="control"
         [placeholder]="showPlaceholder ? 'Choose country' : ''"
-        [readonly]="controlDoc.readonly"
-        [tuiDisabled]="controlDoc.disabled"
+        [readonly]="readonly"
     />
-
     <tui-data-list-wrapper
         *tuiDropdown
         [items]="countries()"
     />
 </tui-textfield>
-<div
-    #itemsHandlers
-    context="true"
-    tuiDocItemsHandlers
-    [disabledItemHandler]="handler"
-></div>
-
-<div
-    #textfieldDoc
-    context="true"
-    tuiDocTextfield
-    [contentVariants]="textfieldContentVariants"
-></div>
-
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['tuiDropdownEnabled', 'dropdownSided', 'dropdownSidedOffset']"
-></div>
-
-<div
-    #controlDoc
-    context="true"
-    tuiDocControl
-></div>

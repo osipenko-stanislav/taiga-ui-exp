@@ -104,10 +104,7 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
-        debounce: {control: 'number', description: 'number'},
         order: {control: 'number', description: 'Map<number, number>'},
-        width: {control: 'number', description: 'number'},
-        height: {control: 'number', description: 'number'},
     },
 
     parameters: {
@@ -118,7 +115,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-tiles\n                class="tiles"\n                [(order)]="order"\n            >\n                @for (item of items; track item) {\n                    <tui-tile\n                        tuiTileHandle\n                        [style.order]="order.get($index)"\n                    >\n                        <div class="content">{{ item.name }}</div>\n                    </tui-tile>\n                }\n            </tui-tiles>',
+                code: '<tui-tiles\n    class="tiles"\n    [(order)]="order"\n>\n    @for (item of items; track item) {\n        <tui-tile\n            tuiTileHandle\n            [style.order]="order.get($index)"\n        >\n            <div class="content">{{ item.name }}</div>\n        </tui-tile>\n    }\n</tui-tiles>\n',
                 language: 'html',
             },
         },

@@ -141,7 +141,6 @@ export const ApiPreview: Story = {
     },
     argTypes: {
         showAdjacent: {control: 'boolean', description: 'boolean'},
-        documentationPropertyDayClick: {control: false, action: 'dayClick'},
     },
 
     parameters: {
@@ -152,7 +151,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-calendar\n                [disabledItemHandler]="disabledItemHandler"\n                [markerHandler]="markerHandler"\n                [max]="max"\n                [maxViewedMonth]="maxViewedMonth"\n                [min]="min"\n                [minViewedMonth]="minViewedMonth"\n                [showAdjacent]="showAdjacent"\n                [value]="value"\n                [(hoveredItem)]="hoveredItem"\n                [(month)]="month"\n                (dayClick)="documentationPropertyDayClick.emitEvent($event)"\n            />',
+                code: '<tui-calendar\n    [disabledItemHandler]="disabledItemHandler"\n    [markerHandler]="markerHandler"\n    [max]="max"\n    [maxViewedMonth]="maxViewedMonth"\n    [min]="min"\n    [minViewedMonth]="minViewedMonth"\n    [showAdjacent]="showAdjacent"\n    [value]="value"\n    [(hoveredItem)]="hoveredItem"\n    [(month)]="month"\n    (dayClick)="value = $event"\n/>\n',
                 language: 'html',
             },
         },

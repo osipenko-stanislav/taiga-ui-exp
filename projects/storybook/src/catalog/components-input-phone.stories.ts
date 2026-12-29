@@ -80,6 +80,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         phoneMask: {control: 'text', description: 'string'},
         filler: {control: 'text', description: 'string'},
     },
@@ -92,7 +99,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [filler]="filler"\n                    [iconEnd]="icons.iconEnd"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    <label tuiLabel>Type a phone number</label>\n\n                    <input\n                        tuiInputPhone\n                        [formControl]="control"\n                        [mask]="phoneMask"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [filler]="filler"\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    <label tuiLabel>Type a phone number</label>\n    <input\n        tuiInputPhone\n        [formControl]="control"\n        [mask]="phoneMask"\n        [readonly]="readonly"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

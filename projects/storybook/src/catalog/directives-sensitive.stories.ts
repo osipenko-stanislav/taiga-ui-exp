@@ -11,7 +11,35 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Sensitive — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива скрывает чувствительные данные под пиксельной маской.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для балансов, сумм списаний и других данных, которые нужно скрыть по требованию.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiSensitive',
+                    type: 'boolean | null',
+                    defaultValue: 'null',
+                    description:
+                        'Включает скрытие содержимого. null наследует состояние родителя.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/sensitive',
+            usageUrl: 'https://taiga-ui.dev/directives/sensitive',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/sensitive',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/sensitive/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -44,9 +72,7 @@ export const ApiPreview: Story = {
         related: [],
         sections: ['overview', 'api', 'variations'],
     },
-    argTypes: {
-        sensitive: {control: 'boolean', description: 'boolean'},
-    },
+    argTypes: {sensitive: {control: 'boolean', description: 'boolean'}},
 
     parameters: {
         catalog: {
@@ -56,7 +82,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<span [tuiSensitive]="sensitive">Confidential information</span>',
+                code: '<span [tuiSensitive]="sensitive">Confidential information</span>\n',
                 language: 'html',
             },
         },

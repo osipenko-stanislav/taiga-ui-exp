@@ -1,14 +1,13 @@
-// Generated from demo/src/pages/components/line-chart/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiAxes, TuiLineChart} from '@taiga-ui/addon-charts';
 import {type TuiStringHandler} from '@taiga-ui/cdk';
 import {type TuiPoint} from '@taiga-ui/core';
 @Component({
-    imports: [TuiAxes, TuiDemo, TuiLineChart],
+    imports: [TuiAxes, TuiLineChart],
     templateUrl: './components-line-chart-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = [
@@ -33,13 +32,13 @@ export default class Page {
     protected readonly xStringifyVariants: ReadonlyArray<TuiStringHandler<number>> = [
         (x) => `${100 * x}`,
     ];
-    protected yStringify: TuiStringHandler<number> | null = null;
-    protected xStringify: TuiStringHandler<number> | null = null;
-    protected x = 0;
-    protected y = 0;
-    protected width = 400;
-    protected height = 200;
-    protected smoothingFactor = 0;
-    protected filled = false;
-    protected dots = false;
+    @Input() protected yStringify: TuiStringHandler<number> | null = null;
+    @Input() protected xStringify: TuiStringHandler<number> | null = null;
+    @Input() protected x = 0;
+    @Input() protected y = 0;
+    @Input() protected width = 400;
+    @Input() protected height = 200;
+    @Input() protected smoothingFactor = 0;
+    @Input() protected filled = false;
+    @Input() protected dots = false;
 }

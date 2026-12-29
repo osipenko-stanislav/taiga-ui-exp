@@ -19,8 +19,8 @@ export const IconAnimation = effectStory(
     'icon-animation',
     'Icon Animation',
     'icons',
-    'Привлекает внимание к значку коротким покачиванием.',
-    ['duration', 'delay', 'easing'],
+    'При наведении или фокусе колокольчик покачивается в обе стороны. Амплитуда задаёт угол поворота в градусах.',
+    ['duration', 'delay', 'easing', 'distance'],
 );
 
 export const CopyFeedback = effectStory(
@@ -35,6 +35,6 @@ export const ToggleTransition = effectStory(
     'toggle-transition',
     'Toggle Transition',
     'icons',
-    'Поворачивает пиктограмму при переключении кнопки.',
+    'Контур сердца сменяется залитым, как в Taiga Like. При включении значок увеличивается и возвращается к исходному размеру. При выключении он сначала сжимается.',
     ['duration', 'delay', 'easing'],
 );

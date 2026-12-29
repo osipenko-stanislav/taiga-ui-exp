@@ -126,6 +126,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         segments: {control: 'number', description: 'number[] | number'},
         min: {control: 'number', description: 'number'},
         max: {control: 'number', description: 'number'},
@@ -144,7 +151,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    #textfield\n                    [content]="textfield.focused() ? \'\' : textfieldDoc.content"\n                    [iconEnd]="icons.iconEnd"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    <input\n                        tuiInputSlider\n                        [attr.placeholder]="`Form control value is still ${control.value}`"\n                        [formControl]="control"\n                        [max]="max()"\n                        [min]="min()"\n                        [postfix]="postfix"\n                        [prefix]="prefix"\n                        [quantum]="quantum"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                        [tuiNumberFormat]="{\n                            thousandSeparator: numberFormatDoc.thousandSeparator(),\n                            thousandSeparatorPattern: numberFormatDoc.thousandSeparatorPattern(),\n                            decimalSeparator: numberFormatDoc.decimalSeparator(),\n                            precision: numberFormatDoc.precision(),\n                            decimalMode: numberFormatDoc.decimalMode(),\n                            rounding: numberFormatDoc.rounding(),\n                            negativePattern: numberFormatDoc.negativePattern(),\n                        }"\n                    />\n                    <input\n                        tuiSlider\n                        type="range"\n                        [keySteps]="keySteps || undefined"\n                        [segments]="segments"\n                        [step]="step"\n                        [style.--tui-thumb-size.px]="thumbSize"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    #textfield\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    <input\n        tuiInputSlider\n        [attr.placeholder]="`Form control value is still ${control.value}`"\n        [formControl]="control"\n        [max]="max()"\n        [min]="min()"\n        [postfix]="postfix"\n        [prefix]="prefix"\n        [quantum]="quantum"\n        [readonly]="readonly"\n    />\n    <input\n        tuiSlider\n        type="range"\n        [keySteps]="keySteps || undefined"\n        [segments]="segments"\n        [step]="step"\n        [style.--tui-thumb-size.px]="thumbSize"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

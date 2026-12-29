@@ -156,6 +156,8 @@ export const ApiPreview: Story = {
         remove: fn(),
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         accept: {control: 'text', description: 'string'},
         maxFileSize: {control: 'number', description: 'number'},
         size: {control: 'select', options: ['m', 'l'], description: 'TuiSizeL'},
@@ -168,8 +170,6 @@ export const ApiPreview: Story = {
         maxFilesCount: {control: 'number', description: 'number'},
         expanded: {control: 'boolean', description: 'boolean'},
         showSize: {control: 'boolean', description: 'boolean'},
-        reject: {control: false, action: 'reject'},
-        remove: {control: false, action: 'remove'},
     },
 
     parameters: {
@@ -180,7 +180,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<label [tuiInputFiles]="size">\n                <input\n                    #validator="tuiInputFilesValidator"\n                    tuiInputFiles\n                    [accept]="accept"\n                    [formControl]="control"\n                    [invalid]="controlDoc.invalid"\n                    [maxFileSize]="maxFileSize"\n                    [multiple]="multiple"\n                    [tuiDisabled]="controlDoc.disabled"\n                    (reject)="updateRejected($event); reject.emitEvent($event)"\n                />\n            </label>\n            <tui-files\n                class="tui-space_top-2"\n                [max]="maxFilesCount"\n                [(expanded)]="expanded"\n            >\n                @for (file of files$ | async; track file) {\n                    <tui-file\n                        *tuiItem\n                        [file]="file"\n                        [showDelete]="showDelete"\n                        [showSize]="showSize"\n                        [size]="size"\n                        (remove)="removeFile(file); remove.emitEvent($event)"\n                    />\n                }\n\n                @for (file of rejected; track file) {\n                    <tui-file\n                        *tuiItem\n                        state="error"\n                        [file]="(file | tuiFileRejected: validator | async) || file"\n                        [showDelete]="showDelete"\n                        [showSize]="showSize"\n                        [size]="size"\n                        (remove)="removeFile(file); remove.emitEvent($event)"\n                    />\n                }\n            </tui-files>\n        \n        <h3>TuiInputFiles</h3>\n        \n\n        <h3>TuiFiles</h3>\n        \n\n        <h3>TuiFile</h3>',
+                code: '<label [tuiInputFiles]="size">\n    <input\n        #validator="tuiInputFilesValidator"\n        tuiInputFiles\n        [accept]="accept"\n        [formControl]="control"\n        [invalid]="invalid"\n        [maxFileSize]="maxFileSize"\n        [multiple]="multiple"\n        (reject)="updateRejected($event)"\n    />\n</label>\n<tui-files\n    class="tui-space_top-2"\n    [max]="maxFilesCount"\n    [(expanded)]="expanded"\n>\n    @for (file of files$ | async; track file) {\n        <tui-file\n            *tuiItem\n            [file]="file"\n            [showDelete]="showDelete"\n            [showSize]="showSize"\n            [size]="size"\n            (remove)="removeFile(file)"\n        />\n    }\n    @for (file of rejected; track file) {\n        <tui-file\n            *tuiItem\n            state="error"\n            [file]="(file | tuiFileRejected: validator | async) || file"\n            [showDelete]="showDelete"\n            [showSize]="showSize"\n            [size]="size"\n            (remove)="removeFile(file)"\n        />\n    }\n</tui-files>\n',
                 language: 'html',
             },
         },

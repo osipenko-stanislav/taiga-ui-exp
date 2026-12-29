@@ -1,63 +1,20 @@
 <tui-textfield
-    #textfieldEl
-    [content]="!textfieldEl.focused() && value ? textfield.content : ''"
     [filler]="filler"
-    [iconEnd]="icons.iconEnd"
-    [iconStart]="icons.iconStart"
-    [invalid]="control.invalid"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiTextfieldCleaner]="textfield.cleaner"
-    [tuiTextfieldSize]="textfield.size"
+    [iconEnd]="iconEnd"
+    [iconStart]="iconStart"
+    [invalid]="invalid"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
 >
-    @if (textfield.size !== 's') {
-        <label tuiLabel>I am a label</label>
+    @if (fieldSize !== 's') {
+        <label tuiLabel>Название курса</label>
     }
     <input
-        placeholder="I am placeholder"
+        placeholder="Введите название"
         tuiInput
-        [disabled]="control.disabled"
-        [readonly]="control.readonly"
+        [disabled]="disabled"
+        [readonly]="readonly"
         [(ngModel)]="value"
     />
-    <tui-icon tuiTooltip="I am a hint" />
+    <tui-icon tuiTooltip="Укажите полное название курса" />
 </tui-textfield>
-<div
-    context="true"
-    name="[(ngModel)]"
-    tuiDocAPIItem
-    type="string"
-    [(value)]="value"
->
-    text value (alternatively use reactive forms)
-</div>
-<div
-    context="true"
-    name="[filler]"
-    tuiDocAPIItem
-    type="string"
-    [(value)]="filler"
->
-    grayed out guiding text
-</div>
-<div
-    #control
-    context="true"
-    tuiDocControl
-></div>
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-<div
-    #textfield
-    context="true"
-    tuiDocTextfield
-></div>
-<div
-    #icons
-    context="true"
-    tuiDocIcons
-></div>

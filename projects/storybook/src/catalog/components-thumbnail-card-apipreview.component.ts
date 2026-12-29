@@ -1,8 +1,6 @@
-// Generated from demo/src/pages/components/thumbnail-card/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component, inject} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {
     TUI_PAYMENT_SYSTEM_ICONS,
     type TuiPaymentSystem,
@@ -10,10 +8,9 @@ import {
 } from '@taiga-ui/addon-commerce';
 import {type TuiSizeL, type TuiSizeXS, TuiTitle} from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [TuiDemo, TuiThumbnailCard, TuiTitle],
+    imports: [TuiThumbnailCard, TuiTitle],
     templateUrl: './components-thumbnail-card-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected readonly examples = [
@@ -33,9 +30,11 @@ export default class Example {
         's',
         'xs',
     ];
-    protected size = this.sizeVariants[0]!;
+    @Input() protected size = this.sizeVariants[0]!;
     protected paymentSystem = this.paymentSystemVariants[0]!;
-    protected contentProjection = '1234';
-    protected background =
+    @Input() protected contentProjection = '1234';
+    @Input() protected background =
         '#2b9aff linear-gradient(110deg, transparent 70%, #0780ff 71%, #db028b 100%)';
+    @Input() iconEnd = '';
+    @Input() iconStart = '';
 }

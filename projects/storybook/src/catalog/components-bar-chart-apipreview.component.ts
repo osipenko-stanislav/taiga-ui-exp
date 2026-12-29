@@ -1,21 +1,19 @@
-// Generated from demo/src/pages/components/bar-chart/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiBarChart} from '@taiga-ui/addon-charts';
 import {type TuiSizeL, type TuiSizeS} from '@taiga-ui/core';
 @Component({
-    imports: [TuiBarChart, TuiDemo],
+    imports: [TuiBarChart],
     templateUrl: './components-bar-chart-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     public readonly examples = ['With axes', 'Same values with collapsed mode'];
-    protected collapsed = false;
+    @Input() protected collapsed = false;
     protected readonly sizeVariants: ReadonlyArray<TuiSizeL | TuiSizeS> = ['s', 'm', 'l'];
-    protected size: TuiSizeL | TuiSizeS | null = null;
-    protected max = 0;
+    @Input() protected size: TuiSizeL | TuiSizeS | null = null;
+    @Input() protected max = 0;
     protected readonly valueVariants = [
         [
             [30000, 20500, 12345],
@@ -27,6 +25,6 @@ export default class Page {
             [55, 10, 27, 36, 73],
         ],
     ];
-    protected value = this.valueVariants[0]!;
-    protected readonly routes = DemoRoute;
+    @Input() protected value = this.valueVariants[0]!;
+    protected column: unknown;
 }

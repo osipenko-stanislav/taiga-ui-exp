@@ -116,7 +116,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-pager\n                [count]="count"\n                [index]="index"\n                [max]="max"\n                [size]="size"\n                [valueContent]="valueContent"\n            />\n\n            <ng-template #templateRef>\n                <tui-icon icon="@otus.flat.heart-filled" />\n            </ng-template>',
+                code: '<tui-pager\n    [count]="count"\n    [index]="index"\n    [max]="max"\n    [size]="size"\n    [valueContent]="valueContent"\n/>\n<ng-template #templateRef>\n    <tui-icon icon="@otus.flat.heart-filled" />\n</ng-template>\n',
                 language: 'html',
             },
         },

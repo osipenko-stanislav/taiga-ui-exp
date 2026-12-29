@@ -1,4 +1,12 @@
 <h2>{{ effect() === 'press' ? 'Press' : effect() === 'text' ? 'Text Roll' : 'Text Reveal' }}</h2>
+<a
+    rel="noopener"
+    target="_blank"
+    tuiLink
+    [href]="referenceUrl()"
+>
+    Похожий эффект в Animate UI ↗
+</a>
 <p class="t-intro">Наведите указатель или перейдите к кнопке клавишей Tab.</p>
 <div class="t-stage">
     <button

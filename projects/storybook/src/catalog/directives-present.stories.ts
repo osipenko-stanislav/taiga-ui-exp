@@ -10,8 +10,35 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Present — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Директива сообщает о появлении и исчезновении элемента в DOM.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужно запускать анимацию или логику в момент появления элемента на странице.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiPresent',
+                    type: 'boolean',
+                    defaultValue: '—',
+                    description:
+                        'Событие, которое срабатывает при добавлении и удалении элемента из DOM.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/present',
+            usageUrl: 'https://taiga-ui.dev/directives/present',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/present',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/present/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

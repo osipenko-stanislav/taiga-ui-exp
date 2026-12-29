@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Format — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Утилиты форматирования преобразуют строки, числа и размеры для отображения.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Используйте готовые функции форматирования вместо ручного преобразования значений в коде.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/utils/format',
+            usageUrl: 'https://taiga-ui.dev/utils/format',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/utils/format',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/utils/format/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

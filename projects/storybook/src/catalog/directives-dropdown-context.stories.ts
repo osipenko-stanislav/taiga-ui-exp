@@ -81,7 +81,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<p\n                tuiDropdownContext\n                [tuiDropdown]="dropdownContent"\n                [tuiDropdownAlign]="dropdown.align"\n                [tuiDropdownDirection]="dropdown.direction"\n                [tuiDropdownMaxHeight]="dropdown.maxHeight"\n                [tuiDropdownMinHeight]="dropdown.minHeight"\n                [tuiDropdownOffset]="dropdown.offset"\n                [tuiDropdownSided]="dropdown.dropdownSided"\n                [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"\n            >\n                Right click on me to\n                <strong>see a dropdown</strong>\n                <ng-template #dropdownContent>Hello there!</ng-template>\n            </p>',
+                code: '<p\n    tuiDropdownContext\n    [tuiDropdown]="dropdownContent"\n>\n    Right click on me to\n    <strong>see a dropdown</strong>\n    <ng-template #dropdownContent>Hello there!</ng-template>\n</p>\n',
                 language: 'html',
             },
         },

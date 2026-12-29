@@ -99,7 +99,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-data-list\n                [emptyContent]="emptyContent"\n                [size]="size"\n            >\n                @for (item of items$ | async; track item) {\n                    <button\n                        tuiOption\n                        type="button"\n                        [value]="[item]"\n                    >\n                        {{ item }}\n                    </button>\n                }\n            </tui-data-list>\n        \n        <h2>DataList</h2>',
+                code: '<tui-data-list\n    [emptyContent]="emptyContent"\n    [size]="size"\n>\n    @for (item of items$ | async; track item) {\n        <button\n            tuiOption\n            type="button"\n            [value]="[item]"\n        >\n            {{ item }}\n        </button>\n    }\n</tui-data-list>\n',
                 language: 'html',
             },
         },

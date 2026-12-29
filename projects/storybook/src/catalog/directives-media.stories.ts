@@ -11,7 +11,58 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Media — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива даёт декларативный доступ к состоянию аудио и видео элементов.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужно управлять воспроизведением, громкостью и временем из шаблона.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiMedia',
+                    type: 'TuiMedia',
+                    defaultValue: '—',
+                    description: 'Ссылка на объект управления медиаэлементом в шаблоне.',
+                },
+                {
+                    name: 'currentTime',
+                    type: 'number',
+                    defaultValue: '0',
+                    description: 'Текущее время воспроизведения в секундах.',
+                },
+                {
+                    name: 'paused',
+                    type: 'boolean',
+                    defaultValue: 'true',
+                    description: 'Состояние паузы.',
+                },
+                {
+                    name: 'playbackRate',
+                    type: 'number',
+                    defaultValue: '1',
+                    description: 'Скорость воспроизведения.',
+                },
+                {
+                    name: 'volume',
+                    type: 'number',
+                    defaultValue: '1',
+                    description: 'Громкость воспроизведения.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/media',
+            usageUrl: 'https://taiga-ui.dev/directives/media',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/media',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/media/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

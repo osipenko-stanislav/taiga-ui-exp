@@ -11,7 +11,35 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'NumberFormat — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива задаёт формат чисел для полей TuiInputNumber, TuiInputSlider и TuiInputRange.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, когда нужно изменить разделители, точность или способ округления в числовом поле.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiNumberFormat',
+                    type: 'TuiNumberFormatSettings',
+                    defaultValue: '—',
+                    description:
+                        'Настройки формата: разделители разрядов, точность и округление.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/number-format',
+            usageUrl: 'https://taiga-ui.dev/directives/number-format',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/number-format',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/number-format/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

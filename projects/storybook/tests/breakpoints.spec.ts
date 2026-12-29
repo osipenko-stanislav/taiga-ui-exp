@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test';
 test('OTUS presets resize the iframe independently of Brand mode', async ({page}) => {
     await page.setViewportSize({width: 1800, height: 1100});
     await page.goto(
-        '/?path=/story/components-buttons-button--api-preview&globals=motion:expressive',
+        '/?path=/story/components-button--playground&globals=motion:expressive',
     );
     const preview = page.frameLocator('#storybook-preview-iframe');
     const root = preview.locator('tui-root');

@@ -86,6 +86,11 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         countryIsoCode: {control: 'boolean', description: 'boolean'},
         countrySearch: {control: 'boolean', description: 'boolean'},
     },
@@ -98,7 +103,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [invalid]="control.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiDropdownAlign]="dropdown.align"\n                    [tuiDropdownAppearance]="dropdown.appearance"\n                    [tuiDropdownDirection]="dropdown.direction"\n                    [tuiDropdownLimitWidth]="dropdown.limitWidth"\n                    [tuiDropdownMaxHeight]="dropdown.maxHeight"\n                    [tuiDropdownMinHeight]="dropdown.minHeight"\n                    [tuiDropdownOffset]="dropdown.offset"\n                    [tuiTextfieldCleaner]="textfield.cleaner"\n                    [tuiTextfieldSize]="textfield.size"\n                >\n                    @if (textfield.size !== \'s\') {\n                        <label tuiLabel>Type a phone number</label>\n                    }\n                    <input\n                        tuiInputPhoneInternational\n                        [countries]="countries"\n                        [countrySearch]="countrySearch"\n                        [formControl]="formControl"\n                        [placeholder]="textfield.size === \'s\' ? \'Type a phone number\' : \'\'"\n                        [readonly]="control.readonly"\n                        [tuiDisabled]="control.disabled"\n                        [(countryIsoCode)]="countryIsoCode"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Type a phone number</label>\n    }\n    <input\n        tuiInputPhoneInternational\n        [countries]="countries"\n        [countrySearch]="countrySearch"\n        [formControl]="formControl"\n        [placeholder]="fieldSize === \'s\' ? \'Type a phone number\' : \'\'"\n        [readonly]="readonly"\n        [(countryIsoCode)]="countryIsoCode"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

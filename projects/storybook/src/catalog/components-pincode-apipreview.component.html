@@ -5,62 +5,10 @@
         [invalid]="invalid()"
         [maxLength]="length"
         [type]="type()"
-        (confirmed)="confirmed($event)"
-        (finished)="finished($event); onFinished()"
+        (confirmed)="isConfirmed = $event"
+        (finished)="onFinished()"
     />
 </tui-textfield>
-<div
-    context="true"
-    name="type"
-    tuiDocAPIItem
-    type="string"
-    [items]="typeVariants"
-    [value]="type()"
-    (valueChange)="type.set($event ?? 'text')"
->
-    native input type.
-    <code>"password"</code>
-    masks each digit as a filled dot
-</div>
-<div
-    context="true"
-    name="[invalid]"
-    tuiDocAPIItem
-    type="boolean | null"
-    [items]="invalidVariants"
-    [(value)]="invalid"
->
-    verification result.
-    <code>null</code>
-    — pending pulse,
-    <code>false</code>
-    — success animation,
-    <code>true</code>
-    — shake and auto-clear
-</div>
-<div
-    context="true"
-    name="maxLength"
-    tuiDocAPIItem
-    type="number"
-    [min]="1"
-    [(value)]="length"
->
-    number of cells, pending animation triggers once value reaches this length
-</div>
-<div
-    context="true"
-    name="(confirmed)"
-    tuiDocAPIItem
-    type="void"
->
-    fires after the success wave, before dots collapse. Use to reveal a loader for the next-step transition
-</div>
-<div
-    context="true"
-    name="(finished)"
-    tuiDocAPIItem
-    type="void"
->
-    fires at the end of the verification cycle — after success collapse or after invalid shake + auto-clear
-</div>
+@if (isConfirmed != null) {
+    <output>Подтверждение: {{ isConfirmed }}</output>
+}

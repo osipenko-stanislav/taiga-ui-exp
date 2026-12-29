@@ -1,10 +1,10 @@
 // Generated from demo/src/pages/markup/typography/index.ts. Edit the demo source instead.
 import {Component} from '@angular/core';
 import {changeDetection} from '../example/compat';
-import {TuiDemo, TuiFont} from '../example/demo-utils';
+import {TuiFont} from '../example/font.component';
 import {TuiTable} from '@taiga-ui/addon-table';
 @Component({
-    imports: [TuiDemo, TuiFont, TuiTable],
+    imports: [TuiFont, TuiTable],
     templateUrl: './markup-typography-gallery.component.html',
     changeDetection,
 })

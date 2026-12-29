@@ -90,7 +90,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-bar\n                class="bar"\n                [size]="size"\n                [value]="value"\n            />',
+                code: '<tui-bar\n    class="bar"\n    [size]="size"\n    [value]="value"\n/>\n',
                 language: 'html',
             },
         },

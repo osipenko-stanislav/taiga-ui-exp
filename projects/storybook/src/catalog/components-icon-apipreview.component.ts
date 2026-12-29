@@ -1,14 +1,13 @@
-// Generated from demo/src/pages/components/icon/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component, inject} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiIcon} from '@taiga-ui/core';
 import {OTUS_ICON_ALIASES} from '@otus-ui/core';
 import {TUI_PREVIEW_ICONS} from '@taiga-ui/kit';
 @Component({
-    imports: [TuiDemo, TuiIcon],
+    imports: [TuiIcon],
     templateUrl: './components-icon-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly used = Object.values(inject(TUI_PREVIEW_ICONS)).map(
@@ -46,7 +45,7 @@ export default class Page {
         'Background',
         'OTUS icon sets',
     ];
-    protected icon = '@otus.outline.heart-lined';
-    protected background = '';
-    protected badge = '';
+    @Input() protected icon = '@otus.outline.heart-lined';
+    @Input() protected background = '';
+    @Input() protected badge = '';
 }

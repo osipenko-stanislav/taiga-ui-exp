@@ -1,8 +1,7 @@
 {
     "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
-    "assets": [
-        "styles"
-    ],
+    "assets": ["styles"],
+    "allowedNonPeerDependencies": ["motion-dom"],
     "dest": "../../dist/otus-ui",
     "lib": {
         "entryFile": "index.ts"

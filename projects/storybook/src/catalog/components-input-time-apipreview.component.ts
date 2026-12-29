@@ -1,22 +1,17 @@
-// Generated from demo/src/pages/components/input-time/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {type MaskitoTimeMode} from '@maskito/kit';
 import {TuiTime} from '@taiga-ui/cdk';
 import {TuiInput} from '@taiga-ui/core';
 import {TuiInputTime, TuiTimeFormat} from '@taiga-ui/kit';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [ReactiveFormsModule, TuiDemo, TuiInput, TuiInputTime, TuiTimeFormat],
+    imports: [ReactiveFormsModule, TuiInput, TuiInputTime, TuiTimeFormat],
     templateUrl: './components-input-time-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected readonly routes = DemoRoute;
     protected readonly control = new FormControl(null);
     protected readonly examples = [
         'Mode',
@@ -48,6 +43,14 @@ export default class PageComponent {
     ] as const satisfies ReadonlyArray<readonly TuiTime[]>;
     protected mode: MaskitoTimeMode = this.modeVariants[0];
     protected accept: readonly TuiTime[] = this.acceptVariants[0];
-    protected prefix = '';
-    protected postfix = '';
+    @Input() protected prefix = '';
+    @Input() protected postfix = '';
+    @Input() invalid = false;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
+    }
 }

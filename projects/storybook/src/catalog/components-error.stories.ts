@@ -88,7 +88,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-error [error]="error" />\n        \n\n        <ng-template #errorContent>\n            Error with\n            <em>\n                <strong>HTML</strong>\n            </em>\n        </ng-template>',
+                code: '<tui-error [error]="error" />\n',
                 language: 'html',
             },
         },

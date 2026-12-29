@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Touchable — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива имитирует нативные касания iOS при взаимодействии с элементом.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её на карточках и кнопках, чтобы передать ощущение нативного нажатия на мобильных устройствах.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiTouchable',
+                    type: 'string',
+                    defaultValue: "''",
+                    description: 'Тип отклика на касание, по умолчанию — затемнение.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/touchable',
+            usageUrl: 'https://taiga-ui.dev/directives/touchable',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/touchable',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/touchable/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

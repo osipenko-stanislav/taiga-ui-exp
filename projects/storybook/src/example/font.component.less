@@ -1,0 +1,28 @@
+td {
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--tui-border-normal);
+    font: var(--tui-typography-body-s);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+:host([data-font='--tui-typography-heading-h1']) td:first-child,
+:host([data-font='--tui-typography-heading-h2']) td:first-child {
+    letter-spacing: -0.025em;
+}
+
+:host([data-font='--tui-typography-heading-h3']) td:first-child {
+    letter-spacing: -0.02em;
+}
+
+:host([data-font='--tui-typography-heading-h4']) td:first-child {
+    letter-spacing: -0.015em;
+}
+
+:host([data-font='--tui-typography-heading-h5']) td:first-child {
+    letter-spacing: -0.01em;
+}
+
+:host([data-font='--tui-typography-heading-h6']) td:first-child {
+    letter-spacing: -0.005em;
+}

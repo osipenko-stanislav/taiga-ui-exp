@@ -11,7 +11,7 @@ export const MotionGrid = effectStory(
     'motion-grid',
     'Motion Grid',
     'grid',
-    'Проводит волну по ячейкам сетки с задержкой по расстоянию.',
+    'В индикаторе синхронизации волна идёт от центра сетки к краям.',
     ['duration', 'delay', 'easing', 'stagger'],
 );
 
@@ -19,7 +19,7 @@ export const PageTransition = effectStory(
     'page-transition',
     'Page Transition',
     'page',
-    'Раскрывает новое содержимое области при смене страницы приложением.',
+    'Раскрывает новую страницу движением границы между двумя слоями. При быстром возврате граница меняет направление с текущей позиции.',
     ['duration', 'delay', 'easing'],
 );
 

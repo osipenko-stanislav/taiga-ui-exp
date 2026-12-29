@@ -108,7 +108,6 @@ export const ApiPreview: Story = {
         value: {control: 'number', description: 'ReadonlyArray<readonly number[]>'},
         collapsed: {control: 'boolean', description: 'boolean'},
         max: {control: 'number', description: 'number'},
-        documentationPropertyTapColumn: {control: false, action: 'tapColumn'},
     },
 
     parameters: {
@@ -119,7 +118,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-bar-chart\n                class="chart"\n                [collapsed]="collapsed"\n                [max]="max"\n                [size]="size"\n                [value]="value"\n                (tapColumn)="documentationPropertyTapColumn.emitEvent($event)"\n            />',
+                code: '<tui-bar-chart\n    class="chart"\n    [collapsed]="collapsed"\n    [max]="max"\n    [size]="size"\n    [value]="value"\n    (tapColumn)="column = $event"\n/>\n@if (column != null) { <output>Столбец: {{ column }}</output> }\n',
                 language: 'html',
             },
         },

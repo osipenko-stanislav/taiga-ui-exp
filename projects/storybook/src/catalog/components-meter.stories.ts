@@ -120,7 +120,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<meter\n                tuiMeter\n                [high]="high()"\n                [low]="low()"\n                [max]="max()"\n                [min]="min()"\n                [optimum]="optimum()"\n                [value]="value()"\n            ></meter>',
+                code: '<meter\n    tuiMeter\n    [high]="high()"\n    [low]="low()"\n    [max]="max()"\n    [min]="min()"\n    [optimum]="optimum()"\n    [value]="value()"\n></meter>\n',
                 language: 'html',
             },
         },

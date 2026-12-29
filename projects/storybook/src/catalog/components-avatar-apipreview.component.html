@@ -1,5 +1,5 @@
 <div
-    [appearance]="appearance.appearance"
+    [appearance]="appearance"
     [badge]="badge"
     [round]="round"
     [size]="size"
@@ -12,51 +12,3 @@
         />
     }
 </div>
-<div
-    context="true"
-    name="[tuiAvatar]"
-    tuiDocAPIItem
-    type="string"
-    [items]="srcVariants"
-    [(value)]="src"
->
-    icon or initials, for images, videos or longer text use
-    <code>ng-content</code>
-</div>
-
-<div
-    context="true"
-    name="[badge]"
-    tuiDocAPIItem
-    type="string"
-    [items]="badgeVariants"
-    [(value)]="badge"
->
-    color of the dot badge indicator
-</div>
-
-<div
-    context="true"
-    name="[round]"
-    tuiDocAPIItem
-    type="boolean"
-    [(value)]="round"
->
-    circle shape
-</div>
-
-<div
-    context="true"
-    name="[size]"
-    tuiDocAPIItem
-    type="TuiSizeS | TuiSizeL"
-    [items]="sizes"
-    [(value)]="size"
-></div>
-
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['focus', 'state', 'mode']"
-></div>

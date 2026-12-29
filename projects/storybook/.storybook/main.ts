@@ -54,6 +54,7 @@ const config: StorybookConfig = {
             to: '/assets/taiga-ui/icons/flags',
         },
         {from: '../../icons/src', to: '/assets/taiga-ui/icons'},
+        {from: '../../../node_modules/@taiga-ui/icons/src', to: '/assets/taiga-ui/icons'},
         {from: '../src/site-examples/assets', to: '/assets/univer-site'},
     ],
     core: {disableTelemetry: true},
@@ -61,7 +62,7 @@ const config: StorybookConfig = {
         <style>
             .sb-bar button:hover,
             .sb-bar [role='button']:hover {
-                color: #131315 !important;
+                color: #141414 !important;
             }
             .sb-bar button:hover svg,
             .sb-bar [role='button']:hover svg {

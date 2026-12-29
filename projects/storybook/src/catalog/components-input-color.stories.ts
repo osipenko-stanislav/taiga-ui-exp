@@ -79,6 +79,11 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         format: {
             control: 'select',
             options: ['hex', 'hexa'],
@@ -94,7 +99,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    @if (textfieldDoc.size !== \'s\') {\n                        <label tuiLabel>Choose color</label>\n                    }\n\n                    <input\n                        list="colors"\n                        tuiInputColor\n                        [align]="align"\n                        [format]="format"\n                        [formControl]="control"\n                        [placeholder]="textfieldDoc.size === \'s\' ? \'Choose color\' : \'\'"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n                    <datalist id="colors">\n                        <option value="#800000"></option>\n                        <option value="#8B0000"></option>\n                        <option value="#A52A2A"></option>\n                        <option value="#DC143C"></option>\n                    </datalist>\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Choose color</label>\n    }\n    <input\n        list="colors"\n        tuiInputColor\n        [align]="align"\n        [format]="format"\n        [formControl]="control"\n        [placeholder]="fieldSize === \'s\' ? \'Choose color\' : \'\'"\n        [readonly]="readonly"\n    />\n    <datalist id="colors">\n        <option value="#800000"></option>\n        <option value="#8B0000"></option>\n        <option value="#A52A2A"></option>\n        <option value="#DC143C"></option>\n    </datalist>\n</tui-textfield>\n',
                 language: 'html',
             },
         },

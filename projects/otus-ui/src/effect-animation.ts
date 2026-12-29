@@ -1,3 +1,4 @@
+import {calcGeneratorDuration, maxGeneratorDuration, spring} from 'motion-dom';
 import {type OtusMotionLevel} from './motion';
 
 export interface OtusMotionOptions {
@@ -30,7 +31,8 @@ export class EffectAnimation {
         readonly host: HTMLElement,
         readonly options: OtusMotionOptions,
         level: OtusMotionLevel,
-        pace: 'feedback' | 'transition',
+        pace: 'feedback' | 'transition' | 'stagger',
+        spring?: OtusMotionOptions,
     ) {
         const style = getComputedStyle(host);
         const amplitude = {minimal: 0.35, medium: 0.7, expressive: 1}[level];
@@ -40,6 +42,12 @@ export class EffectAnimation {
         const probe = host.ownerDocument.createElement('span');
         probe.style.cssText =
             'position:absolute;visibility:hidden;transition-delay:var(--otus-motion-stagger-step,0s);transition-duration:var(--otus-motion-stagger-limit,200ms)';
+
+        if (pace === 'stagger' && level === 'expressive') {
+            probe.style.transitionDelay =
+                'var(--otus-motion-stagger-expressive, var(--otus-motion-stagger-step, 0s))';
+        }
+
         probe.style.width = 'var(--otus-motion-distance-' + level + ', 12px)';
         host.append(probe);
         // A computed time property resolves inherited calc() tokens to seconds.
@@ -47,8 +55,26 @@ export class EffectAnimation {
             'var(--otus-motion-duration-' + level + ', 300ms)';
         const measured = getComputedStyle(probe);
         const profileDuration = parseFloat(measured.animationDuration) * 1000;
-        const durationFactor = pace === 'transition' ? 1.6 : 1;
-        this.duration = Math.max(0, options.duration ?? profileDuration * durationFactor);
+        const durationFactor = pace === 'feedback' ? 1 : 1.6;
+        const customSpring =
+            options.stiffness !== undefined ||
+            options.damping !== undefined ||
+            options.mass !== undefined;
+        const model =
+            spring && profileSpring({...spring, ...options}, level, customSpring);
+        const response = model && !options.easing ? sampleSpring(model) : undefined;
+        this.duration = Math.max(
+            0,
+            options.duration ??
+                (customSpring && response
+                    ? response.duration
+                    : profileDuration * durationFactor),
+        );
+        const easing =
+            response &&
+            'linear(' +
+                response.displacements.map((x) => (1 - x).toFixed(5)).join(',') +
+                ')';
         this.timing = {
             duration: this.duration,
             delay: Math.max(0, options.delay ?? 0),
@@ -56,7 +82,9 @@ export class EffectAnimation {
                 options.easing &&
                 CSS.supports('animation-timing-function', options.easing)
                     ? options.easing
-                    : curve || 'ease-in-out',
+                    : easing && CSS.supports('animation-timing-function', easing)
+                      ? easing
+                      : curve || 'ease-in-out',
             fill: 'backwards',
         };
         this.distance = options.distance ?? parseFloat(measured.width);
@@ -68,8 +96,11 @@ export class EffectAnimation {
         probe.remove();
     }
 
-    delay(index: number): number {
-        return (this.options.delay ?? 0) + Math.min(this.limit, this.step * index);
+    public delay(index: number, count: number): number {
+        // Compress the interval so the tail never starts as a single block.
+        const step = Math.min(this.step, this.limit / Math.max(1, count - 1));
+
+        return (this.options.delay ?? 0) + step * index;
     }
 
     play(
@@ -90,6 +121,20 @@ export class EffectAnimation {
         this.host.append(span);
         this.decorations.add(span);
         return span;
+    }
+
+    public async finishBurst(
+        layer: HTMLElement,
+        dots: readonly Animation[],
+    ): Promise<void> {
+        await Promise.allSettled(dots.map(async (dot) => dot.finished));
+
+        for (const dot of dots) {
+            this.animations.delete(dot);
+        }
+
+        this.decorations.delete(layer);
+        layer.remove();
     }
 
     after(run: () => void): void {
@@ -127,33 +172,43 @@ export class EffectAnimation {
     }
 }
 
-// Closed-form displacement of a damped oscillator released from rest.
-export function springFrames(
+export function profileSpring(
     options: OtusMotionOptions,
-    distance: number,
-): {frames: Keyframe[]; duration: number} {
-    const frequency = Math.sqrt(
-        Math.max(1, options.stiffness ?? 120) / Math.max(0.1, options.mass ?? 1),
-    );
-    const decay =
-        Math.max(0.1, options.damping ?? 13) / (2 * Math.max(0.1, options.mass ?? 1));
-    const delta = decay * decay - frequency * frequency;
-    const rate = Math.sqrt(Math.abs(delta));
-    const seconds = Math.min(6, 6 / (delta > 0 ? decay - rate : decay));
-    const frames = Array.from({length: 91}, (_, i) => {
-        const t = (seconds * i) / 90;
-        let x: number;
-        if (rate < 0.0001) x = Math.exp(-decay * t) * (1 + decay * t);
-        else if (delta < 0)
-            x =
-                Math.exp(-decay * t) *
-                (Math.cos(rate * t) + (decay / rate) * Math.sin(rate * t));
-        else
-            x =
-                ((decay + rate) * Math.exp((-decay + rate) * t) -
-                    (decay - rate) * Math.exp((-decay - rate) * t)) /
-                (2 * rate);
-        return {translate: (i === 90 ? 0 : distance * x) + 'px 0'};
+    level: OtusMotionLevel,
+    custom: boolean,
+): OtusMotionOptions {
+    if (custom || level === 'expressive') return options;
+    const critical = 2 * Math.sqrt((options.stiffness ?? 200) * (options.mass ?? 1));
+    return {
+        ...options,
+        damping: Math.max(
+            options.damping ?? 16,
+            critical * (level === 'minimal' ? 1 : 0.85),
+        ),
+    };
+}
+
+// Sample Motion's trajectory once; the browser interpolates it between frames.
+export function sampleSpring(options: OtusMotionOptions): {
+    displacements: number[];
+    duration: number;
+} {
+    const trajectory = spring({
+        keyframes: [1, 0],
+        stiffness: Math.max(1, options.stiffness ?? 200),
+        damping: Math.max(0.1, options.damping ?? 16),
+        mass: Math.max(0.1, options.mass ?? 1),
+        restSpeed: 0.01,
+        restDelta: 0.001,
     });
-    return {frames, duration: seconds * 1000};
+    const interval = 1000 / 120;
+    const duration = Math.min(
+        calcGeneratorDuration(trajectory, interval),
+        maxGeneratorDuration,
+    );
+    const steps = Math.max(1, Math.ceil(duration / interval));
+    const displacements = Array.from({length: steps + 1}, (_, step) =>
+        step === steps ? 0 : trajectory.next((step / steps) * duration).value,
+    );
+    return {displacements, duration};
 }

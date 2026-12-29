@@ -11,7 +11,35 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Pan — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива сообщает о перемещении указателя или касания относительно элемента.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для перетаскивания элементов и жестов, когда нужны координаты смещения.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiPan',
+                    type: '[number, number]',
+                    defaultValue: '—',
+                    description:
+                        'Событие с разницей координат между текущим и предыдущим положением.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/pan',
+            usageUrl: 'https://taiga-ui.dev/directives/pan',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/pan',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/pan/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

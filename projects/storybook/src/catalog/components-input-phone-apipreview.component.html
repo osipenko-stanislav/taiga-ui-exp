@@ -1,65 +1,16 @@
 <tui-textfield
     [filler]="filler"
-    [iconEnd]="icons.iconEnd"
-    [iconStart]="icons.iconStart"
-    [invalid]="controlDoc.invalid"
-    [tuiAppearanceFocus]="appearance.focus"
-    [tuiAppearanceState]="appearance.state"
-    [tuiTextfieldCleaner]="textfieldDoc.cleaner"
-    [tuiTextfieldSize]="textfieldDoc.size"
+    [iconEnd]="iconEnd"
+    [iconStart]="iconStart"
+    [invalid]="invalid"
+    [tuiTextfieldCleaner]="cleaner"
+    [tuiTextfieldSize]="fieldSize"
 >
     <label tuiLabel>Type a phone number</label>
-
     <input
         tuiInputPhone
         [formControl]="control"
         [mask]="phoneMask"
-        [readonly]="controlDoc.readonly"
-        [tuiDisabled]="controlDoc.disabled"
+        [readonly]="readonly"
     />
 </tui-textfield>
-<div
-    context="true"
-    name="[mask]"
-    tuiDocAPIItem
-    type="string"
-    [items]="phoneMasks"
-    [(value)]="phoneMask"
->
-    Text mask. You can use # , - , brackets and spaces as a template symbol
-</div>
-
-<div
-    #textfieldDoc
-    context="true"
-    tuiDocTextfield
->
-    <div
-        context="true"
-        name="[filler]"
-        tuiDocAPIItem
-        type="string"
-        [(value)]="filler"
-    >
-        grayed out guiding text
-    </div>
-</div>
-
-<div
-    #appearance
-    context="true"
-    tuiDocAppearance
-    [hiddenOptions]="['appearance', 'mode']"
-></div>
-
-<div
-    #icons
-    context="true"
-    tuiDocIcons
-></div>
-
-<div
-    #controlDoc
-    context="true"
-    tuiDocControl
-></div>

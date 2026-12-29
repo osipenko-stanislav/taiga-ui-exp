@@ -112,11 +112,9 @@ export const ApiPreview: Story = {
     },
     argTypes: {
         appearance: {control: 'text', description: 'string'},
-        closable: {control: 'boolean', description: 'boolean'},
-        dismissible: {control: 'boolean', description: 'boolean'},
+
         data: {control: 'text', description: 'string'},
         label: {control: 'text', description: 'string'},
-        required: {control: 'boolean', description: 'boolean'},
     },
 
     parameters: {
@@ -127,7 +125,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                size="m"\n                tuiButton\n                type="button"\n                (click)="showDialog(template)"\n            >\n                Show\n            </button>\n        \n        <ng-template\n            #template\n            let-completeWith="completeWith"\n            let-data="data"\n            let-observer\n        >\n            <form\n                tuiForm\n                (submit.prevent)="completeWith(input.value)"\n            >\n                <tui-textfield>\n                    <label tuiLabel>Your name</label>\n                    <input\n                        #input\n                        tuiAutoFocus\n                        tuiInput\n                        [value]="data"\n                    />\n                </tui-textfield>\n                <footer>\n                    <button\n                        appearance="secondary"\n                        tuiButton\n                        type="button"\n                        (click)="observer.complete()"\n                    >\n                        Cancel\n                    </button>\n                    <button\n                        tuiButton\n                        type="submit"\n                    >\n                        Submit\n                    </button>\n                </footer>\n            </form>\n        </ng-template>',
+                code: '<button\n    size="m"\n    tuiButton\n    type="button"\n    (click)="showDialog(template)"\n>\n    Show\n</button>\n<ng-template\n    #template\n    let-completeWith="completeWith"\n    let-data="data"\n    let-observer\n>\n    <form\n        tuiForm\n        (submit.prevent)="completeWith(input.value)"\n    >\n        <tui-textfield>\n            <label tuiLabel>Your name</label>\n            <input\n                #input\n                tuiAutoFocus\n                tuiInput\n                [value]="data"\n            />\n        </tui-textfield>\n        <footer>\n            <button\n                appearance="secondary"\n                tuiButton\n                type="button"\n                (click)="observer.complete()"\n            >\n                Cancel\n            </button>\n            <button\n                tuiButton\n                type="submit"\n            >\n                Submit\n            </button>\n        </footer>\n    </form>\n</ng-template>\n',
                 language: 'html',
             },
         },

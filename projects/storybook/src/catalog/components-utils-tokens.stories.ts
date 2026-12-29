@@ -10,8 +10,26 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Tokens — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Страница о DI-токенах Taiga UI и их значениях по умолчанию.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Изучите её, чтобы понять, какие токены можно переопределить для настройки поведения компонентов.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/utils/tokens',
+            usageUrl: 'https://taiga-ui.dev/utils/tokens',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/utils/tokens',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/utils/tokens/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

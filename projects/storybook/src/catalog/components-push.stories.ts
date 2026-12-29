@@ -136,7 +136,6 @@ export const ApiPreview: Story = {
         heading: {control: 'text', description: 'string'},
         type: {control: 'text', description: 'string'},
         lines: {control: 'number', description: 'number'},
-        close: {control: false, action: 'close'},
     },
 
     parameters: {
@@ -147,7 +146,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-push\n                [heading]="heading"\n                [lines]="lines"\n                [timestamp]="timestamp"\n                [type]="type"\n                (close)="close.emitEvent($event)"\n            >\n                <img\n                    alt=""\n                    src="assets/images/roy.jpg"\n                />\n                <tui-icon icon="@otus.outline.settings-01-lined" />\n                I\'ve seen things you people wouldn\'t believe. Attack ships on fire off The Shoulder Of Orion. I watched\n                C-Beams glitter in the dark near The Tannhauser Gate. All those moments will be lost in time, like tears\n                in rain.\n                <button\n                    tuiButton\n                    type="button"\n                >\n                    I want more life\n                </button>\n                <button\n                    tuiLink\n                    type="button"\n                >\n                    Time to die\n                </button>\n            </tui-push>',
+                code: '<tui-push\n    [heading]="heading"\n    [lines]="lines"\n    [timestamp]="timestamp"\n    [type]="type"\n    (close)="closed = $event"\n>\n    <img\n        alt=""\n        src="assets/images/roy.jpg"\n    />\n    <tui-icon icon="@otus.outline.settings-01-lined" />\n    I\'ve seen things you people wouldn\'t believe. Attack ships on fire off The Shoulder Of Orion. I watched C-Beams\n    glitter in the dark near The Tannhauser Gate. All those moments will be lost in time, like tears in rain.\n    <button\n        tuiButton\n        type="button"\n    >\n        I want more life\n    </button>\n    <button\n        tuiLink\n        type="button"\n    >\n        Time to die\n    </button>\n</tui-push>\n@if (closed != null) { <output>Закрытие: {{ closed }}</output> }\n',
                 language: 'html',
             },
         },

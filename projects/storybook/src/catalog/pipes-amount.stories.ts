@@ -10,8 +10,54 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Amount — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Пайп форматирует число как денежную сумму с символом валюты.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его для цен, остатков и других сумм, которые должны выглядеть единообразно в интерфейсе.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiAmount',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Форматирует число как денежную сумму.',
+                },
+                {
+                    name: 'currency',
+                    type: 'TuiCurrencyVariants',
+                    defaultValue: 'null',
+                    description: 'Код валюты, символ или null для значения по умолчанию.',
+                },
+                {
+                    name: 'currencyAlign',
+                    type: 'TuiHorizontalDirection',
+                    defaultValue: "'end'",
+                    description:
+                        'Расположение символа валюты: в начале или в конце суммы.',
+                },
+                {
+                    name: 'sign',
+                    type: 'TuiAmountSign',
+                    defaultValue: "'negative-only'",
+                    description:
+                        'Правило отображения знака: только для отрицательных чисел, всегда, принудительно или никогда.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/amount',
+            usageUrl: 'https://taiga-ui.dev/pipes/amount',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/amount',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/amount/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

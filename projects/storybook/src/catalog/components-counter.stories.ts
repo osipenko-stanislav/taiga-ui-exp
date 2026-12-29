@@ -116,7 +116,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-counter\n                [appearance]="appearance"\n                [max]="max"\n                [min]="min"\n                [size]="size"\n                [step]="step"\n                [(ngModel)]="value"\n            >\n                {{ content }}\n            </tui-counter>',
+                code: '<tui-counter\n    [appearance]="appearance"\n    [max]="max"\n    [min]="min"\n    [size]="size"\n    [step]="step"\n    [(ngModel)]="value"\n>\n    {{ content }}\n</tui-counter>\n',
                 language: 'html',
             },
         },

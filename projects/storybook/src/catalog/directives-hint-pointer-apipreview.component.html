@@ -1,42 +1,8 @@
 <div
     tuiHint="Some information"
     tuiHintPointer
-    [tuiHintAppearance]="hint.appearance"
-    [tuiHintDirection]="hint.direction"
     [tuiHintHideDelay]="hideDelay"
     [tuiHintShowDelay]="showDelay"
 >
     It is followed inside the block
 </div>
-<div
-    context="true"
-    name="[tuiHint]"
-    tuiDocAPIItem
-    type="PolymorpheusContent"
->
-    content of the hint
-</div>
-<div
-    context="true"
-    name="[tuiHintShowDelay]"
-    tuiDocAPIItem
-    type="number"
-    [(value)]="showDelay"
->
-    show delay in milliseconds
-</div>
-<div
-    context="true"
-    name="[tuiHintHideDelay]"
-    tuiDocAPIItem
-    type="number"
-    [(value)]="hideDelay"
->
-    hide delay in milliseconds
-</div>
-<div
-    #hint
-    context="true"
-    tuiDocHint
-    [hiddenOptions]="['centered']"
-></div>

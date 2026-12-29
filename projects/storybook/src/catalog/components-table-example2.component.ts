@@ -1,12 +1,7 @@
-// Generated from demo/src/pages/components/table/examples/2/index.ts. Edit the demo source instead.
-import {OtusMotionDirective} from '@otus-ui/core';
-import {Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {encapsulation} from '../example/compat';
 import {TuiTable, TuiTableControl} from '@taiga-ui/addon-table';
 import {
-    TuiButton,
     TuiCell,
     TuiCheckbox,
     TuiDropdown,
@@ -26,14 +21,13 @@ import {
     TuiStatus,
 } from '@taiga-ui/kit';
 import {TuiItemGroup} from '@taiga-ui/layout';
+
 @Component({
     imports: [
         FormsModule,
         TuiAutoColorPipe,
         TuiAvatar,
         TuiBadge,
-        OtusMotionDirective,
-        TuiButton,
         TuiCell,
         TuiCheckbox,
         TuiChip,
@@ -51,76 +45,58 @@ import {TuiItemGroup} from '@taiga-ui/layout';
         TuiTitle,
     ],
     templateUrl: './components-table-example2.component.html',
-    encapsulation,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class Example {
+export default class TuiTableExample2 {
     protected readonly sizes = ['l', 'm', 's'] as const;
     protected size = this.sizes[0];
-    protected selected = [];
+    protected selected: Array<{cell: {email: string}}> = [];
     protected readonly data = [
         {
-            checkbox: {
-                title: 'Data point 1',
-                subtitle: 'The first element',
-            },
-            title: {
-                icon: '@otus.outline.file-01-lined',
-                title: 'This is title',
-                chip: 'Chip',
-                subtitle: 'More information ・ Data',
-            },
-            cell: {
-                name: 'John Cleese',
-                email: 'silly@walk.uk',
-            },
-            status: {
-                value: 'Success',
-                color: 'var(--tui-status-positive)',
-            },
-            items: ['Some', 'items', 'displayed', 'here', 'and', 'can', 'overflow'],
-            progress: 78,
+            name: 'Алина Белова',
+            email: 'belova@example.org',
+            status: 'Сдано',
+            progress: 100,
+            topic: 'Поиск маршрута',
+            tags: ['Графы', 'Python'],
         },
         {
-            checkbox: {
-                title: 'Some title',
-                subtitle: 'Some more text',
-            },
-            title: {
-                icon: '@otus.outline.heart-lined',
-                title: 'More info',
-                chip: 'Chips can be here',
-            },
-            cell: {
-                name: 'Eric Idle',
-                email: 'cool@dude.com',
-            },
-            status: {
-                value: 'Failure',
-                color: 'var(--tui-status-negative)',
-            },
-            items: ['One', 'Item'],
-            progress: 91,
+            name: 'Лев Ким',
+            email: 'kim@example.org',
+            status: 'В работе',
+            progress: 60,
+            topic: 'Анализ расписания',
+            tags: ['SQL', 'Python', 'Статистика', 'Графы'],
         },
         {
-            checkbox: {
-                title: 'And now',
-                subtitle: 'Completely different',
-            },
-            title: {
-                icon: '@otus.outline.star-01-lined',
-                title: 'Wow',
-            },
-            cell: {
-                name: 'Michael Palin',
-                email: 'its@man.com',
-            },
-            status: {
-                value: 'Pending',
-                color: 'var(--tui-status-warning)',
-            },
-            items: [],
-            progress: 32,
+            name: 'Софья Ли',
+            email: 'li@example.org',
+            status: 'Не начато',
+            progress: 0,
+            topic: 'Прогноз посещаемости',
+            tags: ['Регрессия'],
         },
-    ];
+    ].map((student, i) => ({
+        cell: student,
+        checkbox: {title: `АБ-0${i + 1}`, subtitle: 'Группа 21'},
+        title: {
+            title: student.topic,
+            icon: '@tui.file',
+            chip: '',
+            subtitle: 'Курсовая работа',
+        },
+        items: student.tags,
+        status: {
+            value: student.status,
+            color:
+                student.progress === 100
+                    ? 'var(--tui-status-positive)'
+                    : 'var(--tui-text-secondary)',
+        },
+        progress: student.progress,
+    }));
+
+    protected get recipients(): string {
+        return this.selected.map((row) => row.cell.email).join(',');
+    }
 }

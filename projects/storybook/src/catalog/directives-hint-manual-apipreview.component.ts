@@ -1,18 +1,15 @@
-// Generated from demo/src/pages/directives/hint-manual/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
-import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, TuiHint} from '@taiga-ui/core';
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
-    imports: [OtusMotionDirective, TuiButton, TuiDemo, TuiHint],
+    imports: [OtusMotionDirective, TuiButton, TuiHint],
     templateUrl: './directives-hint-manual-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent {
-    protected show = false;
+    @Input() protected show = false;
     protected sayHi(): void {
         console.info('Hi all!');
     }

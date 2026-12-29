@@ -10,7 +10,7 @@ test('small field keeps an accessible label without overlapping its value', asyn
     const input = field.locator('input[tuiInput]');
     const label = field.locator('label[tuiLabel]');
 
-    await input.evaluate((element) => element.removeAttribute('aria-label'));
+    await expect(input).not.toHaveAttribute('aria-label');
     await expect(field).toHaveAttribute('data-size', 's');
     await expect(field).toHaveCSS('height', '32px');
     await expect(input).toHaveAccessibleName('Technology');
@@ -32,10 +32,12 @@ test('small empty multi field keeps its label visible until focus', async ({page
     const label = field.locator('label[tuiLabel]');
 
     await expect(field).toBeVisible();
-    await field.getByRole('button', {name: 'Очистить'}).click();
     await field.evaluate((element) => {
         element.setAttribute('data-size', 's');
     });
+    await expect(label).toHaveCSS('opacity', '0');
+    await field.getByRole('button', {name: /^(Clear|Очистить)$/}).click();
+    await field.locator('input[tuiInputChip]').blur();
     await expect(field).toHaveClass(/_empty/);
     await expect(label).toHaveCSS('opacity', '1');
 });

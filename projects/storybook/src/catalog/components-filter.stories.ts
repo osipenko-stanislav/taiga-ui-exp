@@ -119,7 +119,6 @@ export const ApiPreview: Story = {
             options: ['s', 'm', 'l'],
             description: 'TuiSizeS | TuiSizeL',
         },
-        itemToggle: {control: false, action: 'toggledItem'},
     },
 
     parameters: {
@@ -130,7 +129,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-filter\n                    [badgeHandler]="badgeHandler"\n                    [disabledItemHandler]="disabledItemHandler"\n                    [formControl]="control"\n                    [items]="items"\n                    [size]="size"\n                    (toggledItem)="itemToggle.emitEvent($event)"\n                />\n            </ng-template>',
+                code: '<tui-filter\n    [badgeHandler]="badgeHandler"\n    [disabledItemHandler]="disabledItemHandler"\n    [formControl]="control"\n    [items]="items"\n    [size]="size"\n    (toggledItem)="lastItem = $event"\n/>\n@if (lastItem != null) { <output>Выбор: {{ lastItem }}</output> }\n',
                 language: 'html',
             },
         },

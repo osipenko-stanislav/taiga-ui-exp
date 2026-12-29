@@ -9,9 +9,9 @@ GitHub Pages rebuilds from `main` using `storybook-pages.yml`. To build the same
 можно проверить глобальные и локальные настройки. Для разработки см. [проверки Motion](MOTION.md).
 
 The OTUS dimensions gallery documents the 38 Figma dimension primitives. `--otus-dimension-*` variables ship with the
-shared theme via `projects/styles/mixins/theme/otus-dimensions.less`. Values use exact rem conversions at a 16px root
-size; `--otus-dimension-1-5` is 1.5px and `--otus-dimension-infinite` preserves Figma's finite 100000px value. The
-shared theme maps radii, control heights and input padding through OTUS semantic roles, for example `--tui-height-m` →
+shared theme via `projects/otus-ui/styles/mapping.less`. Values use exact rem conversions at a 16px root size;
+`--otus-dimension-1-5` is 1.5px and `--otus-dimension-infinite` preserves Figma's finite 100000px value. The shared
+theme maps radii, control heights and input padding through OTUS semantic roles, for example `--tui-height-m` →
 `--otus-height-m` → `--otus-dimension-44`. Stroke width follows the same pattern through `--otus-stroke-width`.
 Component references keep the existing `--tui-*` names. `--tui-lh` remains relative to font line height. Override
 primitives, semantic roles or TUI aliases where the theme aliases are declared (for example `:root` or a scoped theme
@@ -28,9 +28,8 @@ Body tokens with their component weight (Medeo Medium 500; XS/S: 14/20px, M/L: 1
 tokens are defined. Font families and the Heading, Body and UI roles also have OTUS semantic counterparts: for example,
 `--tui-typography-body-m` resolves through `--otus-typography-body-m`. Set overrides at the theme boundary.
 
-Separate Nx application using Angular 19.2, Nx 22.1.1 and Storybook 10.0.0. Imports resolve to this repository's
-`projects/core`, `projects/kit` and `projects/cdk` through the inherited root TypeScript paths. No published Taiga
-component copy is used.
+Storybook использует официальные npm-пакеты Taiga UI, стили и публичный API собранного пакета OTUS. Шрифты поставляет
+OTUS, иконки — пакет `@taiga-ui/icons`.
 
 Run from the repository root with Node and npm matching `package.json`:
 
@@ -59,10 +58,7 @@ Button, Textfield and Checkbox expose controls for their supported inputs and st
 loading, checked and indeterminate states where applicable. Values in the Textfield and Checkbox controls initialize the
 reactive forms; changes made in the canvas remain interactive until the corresponding control is changed again.
 
-The sidebar groups stories under Начало работы, Обзор системы, Основы, Компоненты, Паттерны and Эксперименты. The
-catalog (overview-catalog--all) links to the generated demo pages. Navigation is read directly from the demo's
-`pages.ts`, `demo-routes.ts` and `app.routes.ts`. The sidebar uses localized groups and keeps stable story IDs for
-links.
+Навигация строится по метаданным локальных stories. Ссылки на Docs и Canvas используют стабильные story IDs.
 
 ## Component documentation rules
 
@@ -90,11 +86,7 @@ formatted dark code block, then actions below the code. Copy and visibility cont
 in a side column. Change the generator or `OtusDocsPage`, then regenerate the catalog. Never edit `src/generated` files
 directly.
 
-Numbered examples load the original standalone components on demand. API Preview stories retain the demo's live
-controls, template references, state and component styles. Generated API components extract the complete API tab while
-omitting documentation-only source imports. The generator adds explicit zero-argument constructors to Array-based pages
-for Angular JIT compatibility. Typography, Colors and Shadows also include the original visual galleries. Pages with no
-interface preview or no implemented route are omitted.
+Нумерованные примеры загружают локальные standalone-компоненты по мере открытия.
 
 Основы provides searchable color, gradient, typography, dimension, shadow, motion, CSS variable, injection token and
 icon references. Values and samples follow Light/Dark mode. Tokens not defined in the current theme are marked. Icons
@@ -106,22 +98,9 @@ has a fixed base URL pointing to the hosting root so lazy imports keep working a
 Demo images and SVGs are served locally. Medeo and the repository's customized palette and textfield styles apply
 throughout the previews.
 
-Serve and build regenerate the catalog automatically. To update the running development server after adding a new demo
-example or token, run:
-
-```sh
-npx nx run storybook:generate-catalog
-```
-
-Edit demo sources and `projects/storybook/scripts/generate-catalog.mjs`, rather than files in `src/generated`.
-Regeneration preserves unchanged files to avoid interrupting the running preview. Generated `src/component-styles.less`
-includes every version-scoped inline style import from the library.
-
-The preview uses `TuiRoot`, `provideTaiga`, zoneless change detection and HTTP providers as in the demo. The global LESS
-entry includes the repository theme, fonts and component styles. Angular's Webpack compiler leaves interpolated inline
-styles containing `TUI_VERSION` unprocessed, so those styles are compiled globally under the same `data-tui-version`
-scope. Nx prepares OTUS SVGs in `projects/icons/src` before serving or building. Storybook serves country flags
-separately from `@taiga-ui/design-tokens/icons/flags`.
+Перед запуском и сборкой задача `storybook:generate-catalog` проверяет состав `src/catalog` и импорты примеров. Тема,
+шрифты и маппинг подключаются из собранного пакета OTUS. Стили компонентов Taiga компилируются в области
+`data-tui-version`. Флаги поставляет `@taiga-ui/design-tokens`.
 
 ```sh
 npm run build:storybook
@@ -139,7 +118,12 @@ catalog links/search, token values and icon pagination. Catalog tests are split 
 npx playwright test --config projects/storybook/playwright.config.ts --workers 4
 ```
 
-Set `STORYBOOK_URL` to check a served static build instead of the development server.
+Set `STORYBOOK_URL` to check a served static build instead of the development server. Serve `dist/storybook` with a
+plain static server (for example `python3 -m http.server 6008 --directory dist/storybook`); `npx serve` redirects
+`/iframe.html` to `/iframe` and drops the `?id=` query, breaking story loading. Note that development mode compiles
+templates with JIT, where Taiga 5.27's `TuiNativeSelect` host binding `[readOnly]` fails with `NG0303` on native
+`<select tuiSelect>` examples; the production build (AOT) renders them without errors, so run `catalog.spec.ts` against
+the static build for a clean result.
 
 ## Experimental OTUS tabs
 
@@ -241,11 +225,12 @@ The source palette is `projects/styles/tokens/otus-global-colors.json`. The rule
 `projects/styles/scripts/generate-otus-colors.mjs` creates the shipped LESS aliases and runs before the styles build and
 Storybook catalog generation. Figma communication guides provide context only; their colors are not imported.
 
-Use the shared `@taiga-ui/styles/taiga-ui-theme.less` entry point, or `.taiga-ui-theme()` for scoped applications. Put
-the selected school and explicit theme on the same theme boundary, including nested theme boundaries:
+Import `@otus-ui/core/styles/otus-ui.less` once. Put the selected school and explicit theme on the same theme boundary,
+including nested theme boundaries:
 
 ```html
 <tui-root
+  data-design-system="otus"
   data-brand="otus-design"
   tuiTheme="dark"
 >

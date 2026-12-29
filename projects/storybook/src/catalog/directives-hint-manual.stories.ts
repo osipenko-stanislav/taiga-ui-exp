@@ -89,7 +89,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<button\n                tuiButton\n                tuiHint="It says \'Hi all!\' into console"\n                type="button"\n                [tuiHintAppearance]="hint.appearance"\n                [tuiHintCentered]="hint.centered"\n                [tuiHintDirection]="hint.direction"\n                [tuiHintManual]="show"\n                (click)="sayHi()"\n            >\n                A strange button\n            </button>',
+                code: '<button\n    tuiButton\n    tuiHint="It says \'Hi all!\' into console"\n    type="button"\n    [tuiHintManual]="show"\n    (click)="sayHi()"\n>\n    A strange button\n</button>\n',
                 language: 'html',
             },
         },

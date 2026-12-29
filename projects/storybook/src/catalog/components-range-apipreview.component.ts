@@ -1,31 +1,31 @@
-// Generated from demo/src/pages/components/range/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {type TuiKeySteps, TuiTitle} from '@taiga-ui/core';
 import {TuiRange} from '@taiga-ui/kit';
 @Component({
-    imports: [ReactiveFormsModule, TuiDemo, TuiRange, TuiTitle],
+    imports: [ReactiveFormsModule, TuiRange, TuiTitle],
     templateUrl: './components-range-apipreview.component.html',
     styles: `
-        :host tui-doc-example ::ng-deep tui-range {
+        :host {
+            display: block;
             max-inline-size: 19rem;
         }
     `,
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = ['Size', 'Segments', 'KeySteps'];
     protected readonly control = new FormControl([0, 0]);
     protected readonly limitVariants: readonly number[] = [Infinity, 100, 50, 10, 5, 1];
-    protected min = 0;
-    protected max = 100;
-    protected margin = 0;
-    protected limit = Infinity;
-    protected step = 1;
-    protected segments = 1;
-    protected thumbSize = 12;
+    @Input() protected min = 0;
+    @Input() protected max = 100;
+    @Input() protected margin = 0;
+    @Input() protected limit = Infinity;
+    @Input() protected step = 1;
+    @Input() protected segments = 1;
+    @Input() protected thumbSize = 12;
     protected readonly keyStepsVariants: readonly TuiKeySteps[] = [
         [
             [0, 0],

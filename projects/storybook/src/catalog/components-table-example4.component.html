@@ -1,142 +1,153 @@
-<p
-    tuiTextfieldSize="m"
-    class="filters"
+<div
+    aria-label="Заявки"
+    role="region"
+    style="max-width: 100%; overflow: auto"
+    tabindex="0"
 >
-    <tui-textfield class="input">
-        <label tuiLabel>Find on page</label>
-        <input
-            tuiInput
-            [(ngModel)]="search"
-        />
-    </tui-textfield>
-
-    <tui-textfield>
-        <label tuiLabel>Minimum age</label>
-        <input
-            tuiInputNumber
-            [formControl]="minAge"
-            [tuiNumberFormat]="{precision: 0}"
-        />
-    </tui-textfield>
-</p>
-<p class="filters">
-    <label tuiLabel>
-        <input
-            tuiCheckbox
-            type="checkbox"
-            [(ngModel)]="dob"
-        />
-        Enable sorting by DOB
-    </label>
-    <button
-        size="m"
-        tuiButton
-        tuiChevron
-        tuiDropdownAuto
-        type="button"
-        [tuiDropdown]="dropdown"
+    <p
+        style="display: flex; flex-wrap: wrap; gap: 1rem"
+        tuiTextfieldSize="m"
     >
-        Columns
-    </button>
-    <ng-template #dropdown>
-        <tui-reorder
-            class="columns"
-            [enabled]="enabled"
-            [(items)]="initial"
-            (enabledChange)="onEnabled($event)"
-        />
-    </ng-template>
-</p>
-<tui-loader
-    [loading]="!!(loading$ | async)"
-    [overlay]="true"
->
-    <p>
-        <b>Sort key:</b>
-        {{ sortKey$ | async }},
-        <b>direction:</b>
-        {{ direction$ | async }}
-    </p>
+        <tui-textfield class="input">
+            <label tuiLabel>Подсветить на странице</label>
+            <input
+                tuiInput
+                [(ngModel)]="search"
+            />
+        </tui-textfield>
 
-    @if (data$ | async; as data) {
-        <table
-            tuiTable
-            class="table"
-            [columns]="columns"
-            [direction]="(direction$ | async) ?? -1"
-            [tuiSortBy]="sortKey$ | async"
-            (tuiSortChange)="change($event)"
+        <tui-textfield>
+            <label tuiLabel>Минимальный возраст</label>
+            <input
+                tuiInputNumber
+                [formControl]="minAge"
+                [tuiNumberFormat]="{precision: 0}"
+            />
+        </tui-textfield>
+    </p>
+    <p style="display: flex; flex-wrap: wrap; gap: 1rem">
+        <label tuiLabel>
+            <input
+                tuiCheckbox
+                type="checkbox"
+                [(ngModel)]="dob"
+            />
+            Разрешить сортировку по дате рождения
+        </label>
+        <button
+            size="m"
+            tuiButton
+            tuiChevron
+            tuiDropdownAuto
+            type="button"
+            [tuiDropdown]="dropdown"
         >
-            <thead>
-                <tr tuiThGroup>
-                    <th
-                        *tuiHead="'name'"
-                        tuiSortable
-                        tuiTh
-                        [requiredSort]="true"
-                    >
-                        Name
-                    </th>
-                    <th
-                        *tuiHead="'dob'"
-                        tuiTh
-                        [tuiSortable]="dob"
-                    >
-                        Date of Birth
-                    </th>
-                    <th
-                        *tuiHead="'age'"
-                        tuiSortable
-                        tuiTh
-                        [requiredSort]="true"
-                    >
-                        Age
-                    </th>
-                </tr>
-            </thead>
-            @let sortedData = data | tuiTableSort;
-            <tbody
-                tuiTbody
-                [data]="sortedData"
+            Столбцы
+        </button>
+        <ng-template #dropdown>
+            <tui-reorder
+                class="columns"
+                [enabled]="enabled"
+                [(items)]="initial"
+                (enabledChange)="onEnabled($event)"
+            />
+        </ng-template>
+    </p>
+    <tui-loader
+        [loading]="!!(loading$ | async)"
+        [overlay]="true"
+    >
+        <p>
+            <b>Сортировка по полю</b>
+            {{
+                (sortKey$ | async) === 'name' ? 'Студент' : (sortKey$ | async) === 'dob' ? 'Дата рождения' : 'Возраст'
+            }},
+            <b>направление</b>
+            {{ (direction$ | async) === 1 ? 'по возрастанию' : 'по убыванию' }}
+        </p>
+
+        @if (data$ | async; as data) {
+            <table
+                aria-label="Заявки"
+                tuiTable
+                class="table"
+                [columns]="columns"
+                [direction]="(direction$ | async) ?? -1"
+                [tuiSortBy]="sortKey$ | async"
+                (tuiSortChange)="change($event)"
             >
-                @for (item of sortedData; track item) {
-                    <tr tuiTr>
-                        <td
-                            *tuiCell="'name'"
-                            tuiTd
-                            [class.match]="isMatch(item.name)"
+                <thead>
+                    <tr tuiThGroup>
+                        <th
+                            *tuiHead="'name'"
+                            tuiSortable
+                            tuiTh
+                            [requiredSort]="true"
                         >
-                            {{ item.name }}
-                        </td>
-                        <td
-                            *tuiCell="'dob'"
-                            tuiTd
-                            [class.match]="isMatch(item.dob)"
+                            Студент
+                        </th>
+                        <th
+                            *tuiHead="'dob'"
+                            tuiTh
+                            [tuiSortable]="dob"
                         >
-                            {{ item.dob }}
-                        </td>
-                        <td
-                            *tuiCell="'age'"
-                            tuiTd
-                            [class.match]="isMatch(item.age)"
+                            Дата рождения
+                        </th>
+                        <th
+                            *tuiHead="'age'"
+                            tuiSortable
+                            tuiTh
+                            [requiredSort]="true"
                         >
-                            {{ item.age }}
+                            Возраст
+                        </th>
+                    </tr>
+                </thead>
+                @let sortedData = data | tuiTableSort;
+                <tbody
+                    tuiTbody
+                    [data]="sortedData"
+                >
+                    @for (item of sortedData; track item) {
+                        <tr tuiTr>
+                            <td
+                                *tuiCell="'name'"
+                                tuiTd
+                                [style.background]="isMatch(item.name) ? 'var(--tui-background-accent-1)' : null"
+                                [style.color]="isMatch(item.name) ? 'var(--tui-text-primary-on-accent-1)' : null"
+                            >
+                                {{ item.name }}
+                            </td>
+                            <td
+                                *tuiCell="'dob'"
+                                tuiTd
+                                [style.font-weight]="isMatch(item.dob) ? 700 : null"
+                            >
+                                {{ item.dob }}
+                            </td>
+                            <td
+                                *tuiCell="'age'"
+                                tuiTd
+                                [style.font-weight]="isMatch(item.age) ? 700 : null"
+                            >
+                                {{ item.age }}
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td [colSpan]="columns.length">
+                            <tui-table-pagination
+                                class="tui-space_top-2"
+                                [page]="(page$ | async) || 0"
+                                [total]="(total$ | async) || 0"
+                                (paginationChange)="onPagination($event)"
+                            />
                         </td>
                     </tr>
-                }
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td [colSpan]="columns.length">
-                        <tui-table-pagination
-                            class="tui-space_top-2"
-                            [page]="(page$ | async) || 0"
-                            [total]="(total$ | async) || 0"
-                            (paginationChange)="onPagination($event)"
-                        />
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
-    }
-</tui-loader>
+                </tfoot>
+            </table>
+        }
+    </tui-loader>
+</div>

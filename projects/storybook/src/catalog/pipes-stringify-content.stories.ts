@@ -11,7 +11,41 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'StringifyContent — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп превращает функцию приведения к строке в контент, работающий с переменной $implicit.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его вместе с tuiStringify, когда шаблону нужен контент, зависящий от текущего элемента.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiStringifyContent',
+                    type: 'TuiStringHandler<TuiContext<T>>',
+                    defaultValue: '—',
+                    description:
+                        'Возвращает функцию, читающую значение из контекста $implicit.',
+                },
+                {
+                    name: 'stringify',
+                    type: 'TuiStringHandler<T>',
+                    defaultValue: '—',
+                    description: 'Функция приведения элемента к строке.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/stringify-content',
+            usageUrl: 'https://taiga-ui.dev/pipes/stringify-content',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/stringify-content',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/stringify-content/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

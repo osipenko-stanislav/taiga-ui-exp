@@ -1,16 +1,108 @@
-<table tuiTable>
-    <thead>
-        <tr>
-            <th tuiTh>Name</th>
-            <th tuiTh>Balance</th>
-        </tr>
-    </thead>
-    <tbody tuiTbody>
-        @for (item of data; track item) {
-            <tr>
-                <td tuiTd>{{ item.name }}</td>
-                <td tuiTd>{{ item.balance | tuiFormatNumber }}</td>
-            </tr>
+<div
+    aria-label="Оценки"
+    role="region"
+    style="max-width: 100%; overflow: auto"
+    tabindex="0"
+>
+    <div
+        aria-label="Сценарий загрузки ведомости"
+        role="group"
+        style="display: flex; flex-wrap: wrap; gap: 0.5rem"
+    >
+        @for (option of states; track option) {
+            <button
+                size="s"
+                tuiButton
+                type="button"
+                [appearance]="state() === option ? 'primary' : 'secondary'"
+                [attr.aria-pressed]="state() === option"
+                (click)="state.set(option)"
+            >
+                {{ option }}
+            </button>
         }
-    </tbody>
-</table>
+    </div>
+    <table
+        tuiTable
+        [attr.aria-busy]="state() === 'Загрузка'"
+    >
+        <caption>Контрольная работа по алгебре</caption>
+        <thead>
+            <tr>
+                <th
+                    scope="col"
+                    tuiTh
+                >
+                    Студент
+                </th>
+                <th
+                    scope="col"
+                    style="text-align: end"
+                    tuiTh
+                >
+                    Баллы из 10
+                </th>
+                <th
+                    scope="col"
+                    tuiTh
+                >
+                    Статус
+                </th>
+            </tr>
+        </thead>
+        <tbody tuiTbody>
+            @if (state() === 'Ведомость') {
+                @for (row of rows; track row.name) {
+                    <tr>
+                        <td tuiTd>{{ row.name }}</td>
+                        <td
+                            style="text-align: end"
+                            tuiTd
+                        >
+                            {{ row.score ?? '—' }}
+                        </td>
+                        <td tuiTd>{{ row.status }}</td>
+                    </tr>
+                }
+            } @else {
+                <tr>
+                    <td
+                        colspan="3"
+                        tuiTd
+                    >
+                        @switch (state()) {
+                            @case ('Загрузка') {
+                                Загружаем оценки…
+                            }
+                            @case ('Нет работ') {
+                                Студенты ещё не сдали работу.
+                            }
+                            @case ('Нет совпадений') {
+                                По запросу «Соколов» никого не нашли.
+                                <button
+                                    size="s"
+                                    tuiButton
+                                    type="button"
+                                    (click)="state.set('Ведомость')"
+                                >
+                                    Сбросить поиск
+                                </button>
+                            }
+                            @case ('Ошибка') {
+                                Не удалось загрузить оценки.
+                                <button
+                                    size="s"
+                                    tuiButton
+                                    type="button"
+                                    (click)="state.set('Ведомость')"
+                                >
+                                    Повторить
+                                </button>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

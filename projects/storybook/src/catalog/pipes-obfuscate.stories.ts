@@ -11,7 +11,47 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Obfuscate — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп маскирует чувствительные данные: номера карт, телефоны и другие строки.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его, когда нужно показать частично скрытые данные, например номер карты или телефон.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiObfuscate',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Возвращает замаскированную строку.',
+                },
+                {
+                    name: 'value',
+                    type: 'string',
+                    defaultValue: '—',
+                    description: 'Исходная строка для маскирования.',
+                },
+                {
+                    name: 'recipe',
+                    type: 'string',
+                    defaultValue: '—',
+                    description:
+                        'Название рецепта маскирования или символ для подстановки.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/obfuscate',
+            usageUrl: 'https://taiga-ui.dev/pipes/obfuscate',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/obfuscate',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/obfuscate/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

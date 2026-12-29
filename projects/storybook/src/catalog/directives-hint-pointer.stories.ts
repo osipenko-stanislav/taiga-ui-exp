@@ -96,7 +96,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                tuiHint="Some information"\n                tuiHintPointer\n                [tuiHintAppearance]="hint.appearance"\n                [tuiHintDirection]="hint.direction"\n                [tuiHintHideDelay]="hideDelay"\n                [tuiHintShowDelay]="showDelay"\n            >\n                It is followed inside the block\n            </div>',
+                code: '<div\n    tuiHint="Some information"\n    tuiHintPointer\n    [tuiHintHideDelay]="hideDelay"\n    [tuiHintShowDelay]="showDelay"\n>\n    It is followed inside the block\n</div>\n',
                 language: 'html',
             },
         },

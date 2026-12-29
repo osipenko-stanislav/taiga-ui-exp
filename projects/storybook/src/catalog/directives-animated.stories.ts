@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Animated — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива добавляет анимацию DOM-элементам как атрибут animate в Angular 19.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её для простых переходов свойств, когда подключение полноценного модуля анимаций избыточно.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiAnimated',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description: 'Включает анимацию при изменении значения.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/animated',
+            usageUrl: 'https://taiga-ui.dev/directives/animated',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/animated',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/animated/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

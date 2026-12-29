@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Viewport — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Страница о задании области, относительно которой выпадающие блоки рассчитывают свои границы.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Изучите её, когда нужно ограничить позиционирование выпадающих панелей рамками конкретного контейнера.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/viewport',
+            usageUrl: 'https://taiga-ui.dev/customization/viewport',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/customization/viewport',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/customization/viewport/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

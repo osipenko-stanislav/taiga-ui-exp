@@ -134,6 +134,10 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        invalid: {control: 'boolean'},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
         min: {control: 'number', description: 'number'},
         max: {control: 'number', description: 'number'},
         quantum: {control: 'number', description: 'number'},
@@ -150,7 +154,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-input-range\n                    [content]="content"\n                    [formControl]="control"\n                    [invalid]="controlDoc.invalid"\n                    [keySteps]="keySteps || undefined"\n                    [max]="max"\n                    [min]="min"\n                    [postfix]="postfix"\n                    [prefix]="prefix"\n                    [quantum]="quantum"\n                    [readonly]="controlDoc.readonly"\n                    [segments]="segments"\n                    [step]="step"\n                    [style.--tui-thumb-size.px]="thumbSize"\n                    [tuiDisabled]="controlDoc.disabled"\n                    [tuiNumberFormat]="{\n                        decimalMode: numberFormatDoc.decimalMode(),\n                        rounding: numberFormatDoc.rounding(),\n                        thousandSeparator: numberFormatDoc.thousandSeparator(),\n                        thousandSeparatorPattern: numberFormatDoc.thousandSeparatorPattern(),\n                        decimalSeparator: numberFormatDoc.decimalSeparator(),\n                        precision: numberFormatDoc.precision(),\n                        negativePattern: numberFormatDoc.negativePattern(),\n                    }"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                />\n            </ng-template>',
+                code: '<tui-input-range\n    [content]="content"\n    [formControl]="control"\n    [invalid]="invalid"\n    [keySteps]="keySteps || undefined"\n    [max]="max"\n    [min]="min"\n    [postfix]="postfix"\n    [prefix]="prefix"\n    [quantum]="quantum"\n    [readonly]="readonly"\n    [segments]="segments"\n    [step]="step"\n    [style.--tui-thumb-size.px]="thumbSize"\n    [tuiTextfieldSize]="fieldSize"\n/>\n',
                 language: 'html',
             },
         },

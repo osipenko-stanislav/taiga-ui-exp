@@ -1,14 +1,15 @@
-// Generated from demo/src/pages/components/loader/index.ts. Edit the demo source instead.
+import {RouterLink} from '@angular/router';
+import {TuiLink} from '@taiga-ui/core';
+import {Input} from '@angular/core';
 import {Component, viewChild} from '@angular/core';
-import {changeDetection} from '../example/compat';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
 import {TuiLoader, type TuiSizeXS, type TuiSizeXXL} from '@taiga-ui/core';
 import {type PolymorpheusContent} from '@taiga-ui/polymorpheus';
 @Component({
-    imports: [TuiDemo, TuiLoader],
+    imports: [RouterLink, TuiLink, TuiLoader],
     templateUrl: './components-loader-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly textTemplate = viewChild<PolymorpheusContent>('textTemplate');
@@ -20,9 +21,9 @@ export default class Page {
         'Custom stroke width',
         'Custom size',
     ];
-    protected loading = true;
-    protected inheritColor = false;
-    protected overlay = false;
+    @Input() protected loading = true;
+    @Input() protected inheritColor = false;
+    @Input() protected overlay = false;
     protected readonly sizeVariants: ReadonlyArray<TuiSizeXS | TuiSizeXXL> = [
         'xs',
         's',
@@ -31,8 +32,8 @@ export default class Page {
         'xl',
         'xxl',
     ];
-    protected size = this.sizeVariants[2]!;
-    protected selectedTemplate = '';
+    @Input() protected size = this.sizeVariants[2]!;
+    @Input() protected selectedTemplate = '';
     protected readonly textVariants = ['', 'template', 'string'];
     protected get template(): PolymorpheusContent {
         switch (this.selectedTemplate) {

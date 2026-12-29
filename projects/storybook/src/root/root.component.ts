@@ -68,7 +68,7 @@ export class TuiStorybookRoot {
 
     public readonly theme = input<'dark' | 'light'>('light');
     public readonly brand = input<
-        'otus-design' | 'otus-nature' | 'otus-tech' | 'otus-university'
+        'otus-business' | 'otus-design' | 'otus-nature' | 'otus-tech' | 'otus-university'
     >('otus-tech');
 
     public readonly motion = input<OtusMotionSetting | null>(null);

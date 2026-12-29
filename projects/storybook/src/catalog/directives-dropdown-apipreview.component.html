@@ -3,15 +3,7 @@
         tuiButton
         type="button"
         [tuiDropdown]="dropdownContent"
-        [tuiDropdownAlign]="dropdown.align"
-        [tuiDropdownDirection]="dropdown.direction"
-        [tuiDropdownLimitWidth]="dropdown.limitWidth"
         [tuiDropdownManual]="open"
-        [tuiDropdownMaxHeight]="dropdown.maxHeight"
-        [tuiDropdownMinHeight]="dropdown.minHeight"
-        [tuiDropdownOffset]="dropdown.offset"
-        [tuiDropdownSided]="dropdown.dropdownSided"
-        [tuiDropdownSidedOffset]="dropdown.dropdownSidedOffset"
         (click)="onClick()"
         (tuiObscured)="onObscured($event)"
     >
@@ -33,26 +25,3 @@
         </div>
     </ng-template>
 </span>
-<div
-    context="true"
-    name="[tuiDropdownManual]"
-    tuiDocAPIItem
-    type="boolean"
-    [(value)]="open"
->
-    show dropdown (basic manual implementation, see related pages for other options)
-</div>
-<div
-    context="true"
-    name="[tuiDropdown]"
-    tuiDocAPIItem
-    type="PolymorpheusContent"
->
-    content of the dropdown
-</div>
-<div
-    #dropdown
-    context="true"
-    tuiDocDropdown
-    [hiddenOptions]="['open', 'tuiDropdownEnabled']"
-></div>

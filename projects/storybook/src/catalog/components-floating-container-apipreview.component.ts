@@ -1,10 +1,8 @@
-// Generated from demo/src/pages/components/floating-container/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
 import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, TuiCell, TuiExpand, TuiLabel, TuiTitle} from '@taiga-ui/core';
 import {TuiAvatar, TuiSwitch} from '@taiga-ui/kit';
 import {TuiFloatingContainer} from '@taiga-ui/layout';
@@ -15,7 +13,6 @@ import {TuiFloatingContainer} from '@taiga-ui/layout';
         OtusMotionDirective,
         TuiButton,
         TuiCell,
-        TuiDemo,
         TuiExpand,
         TuiFloatingContainer,
         TuiLabel,
@@ -23,12 +20,11 @@ import {TuiFloatingContainer} from '@taiga-ui/layout';
         TuiTitle,
     ],
     templateUrl: './components-floating-container-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
     protected floating = true;
     protected secondAction = false;
-    protected readonly routes = DemoRoute;
     protected readonly examples = [
         'Basic',
         'Sheet',
@@ -47,5 +43,5 @@ export default class Example {
         '#8a8db5',
         'rgba(255, 221, 45, 0.8)',
     ];
-    protected color = this.colors[0]!;
+    @Input() protected color = this.colors[0]!;
 }

@@ -34,6 +34,7 @@ export function animateLabel(
     const range = host.ownerDocument.createRange();
     const old = Array.from(graphemes.segment(previous), (part) => part.segment);
     const parts = Array.from(graphemes.segment(node.data));
+    const count = kind === 'swapping' ? Math.max(old.length, parts.length) : parts.length;
     const previousPositions = new Map<string, number[]>();
     old.forEach((letter, i) => {
         const positions = previousPositions.get(letter) ?? [];
@@ -88,9 +89,29 @@ export function animateLabel(
         glyph.textContent = segment;
         cell.append(glyph);
         layer.append(cell);
-        const delay = run.delay(index);
-        const timing = {delay, fill: 'both'} as const;
+        const delay = run.delay(index, count);
+        const timing = {
+            delay:
+                kind === 'splitting' && run.options.stagger === undefined
+                    ? (run.options.delay ?? 0) +
+                      (index / Math.max(1, parts.length - 1)) * run.duration * 0.4
+                    : delay,
+            fill: 'both',
+        } as const;
+        if (kind === 'typing' || kind === 'shimmering') cell.style.overflow = 'visible';
         switch (kind) {
+            case 'shimmering':
+                run.play(
+                    glyph,
+                    [{color}, {color: 'var(--otus-background-accent-2)'}, {color}],
+                    {
+                        ...timing,
+                        delay:
+                            (run.options.delay ?? 0) +
+                            (run.duration * index) / parts.length,
+                    },
+                );
+                break;
             case 'typing': {
                 const interval = run.duration / parts.length;
                 run.play(glyph, [{opacity: 0}, {opacity: 1}], {
@@ -124,12 +145,12 @@ export function animateLabel(
                 break;
             }
             case 'splitting':
+                cell.style.overflow = 'visible';
                 run.play(
                     glyph,
                     [
                         {
-                            translate:
-                                '0 ' + (index % 2 ? '-' : '') + run.distance + 'px',
+                            translate: run.distance + 'px 0',
                             opacity: 0,
                         },
                         {translate: '0 0', opacity: 1},
@@ -140,34 +161,143 @@ export function animateLabel(
             case 'scrolling-number':
                 if (/\d/u.test(segment)) {
                     const digit = Number(segment);
+                    const prior = old[index];
+                    const start = prior && /\d/u.test(prior) ? Number(prior) : 0;
+                    const steps = (digit - start + 10) % 10;
+                    glyph.style.lineHeight = box.height + 'px';
                     glyph.textContent = Array.from(
-                        {length: 11},
-                        (_, n) => (digit + n) % 10,
+                        {length: steps + 1},
+                        (_, n) => (start + n) % 10,
                     ).join('\n');
                     run.play(
                         glyph,
-                        [{translate: '0 0'}, {translate: '0 -' + 10 * box.height + 'px'}],
+                        [
+                            {translate: '0 0'},
+                            {translate: '0 -' + steps * box.height + 'px'},
+                        ],
                         timing,
                     );
                 }
                 break;
-            default: {
+            case 'sliding-number': {
                 const prior = old[index];
-                if (prior === segment) break;
-                const horizontal = kind === 'swapping';
-                const offset = horizontal ? '100% 0' : '0 100%';
-                run.play(glyph, [{translate: offset}, {translate: '0 0'}], timing);
-                const outgoing = glyph.cloneNode(false) as HTMLElement;
-                outgoing.textContent = prior ?? '';
+                if (
+                    prior === segment ||
+                    !prior ||
+                    !/\d/u.test(prior) ||
+                    !/\d/u.test(segment)
+                )
+                    break;
+                const start = Number(prior);
+                const end = Number(segment);
+                const delta = ((end - start + 15) % 10) - 5;
+                const sign = Math.sign(delta);
+                const steps = Math.abs(delta);
+                // Keep each wheel in its own clipping cell; the original text still owns layout.
+                glyph.textContent = Array.from(
+                    {length: steps},
+                    (_, i) => (start + sign * (i + 1) + 10) % 10,
+                ).join('\n');
+                if (sign < 0)
+                    glyph.textContent = glyph.textContent
+                        .split('\n')
+                        .reverse()
+                        .join('\n');
+                glyph.style.lineHeight = box.height + 'px';
+                const outgoing = document.createElement('span');
+                outgoing.textContent = prior;
                 Object.assign(outgoing.style, {position: 'absolute', inset: '0'});
                 cell.append(outgoing);
                 run.play(
-                    outgoing,
-                    [{translate: '0 0'}, {translate: horizontal ? '-100% 0' : '0 -100%'}],
+                    glyph,
+                    [
+                        {
+                            translate:
+                                '0 ' +
+                                (sign > 0 ? box.height : -steps * box.height) +
+                                'px',
+                        },
+                        {
+                            translate:
+                                '0 ' + (sign > 0 ? -(steps - 1) * box.height : 0) + 'px',
+                        },
+                    ],
                     timing,
                 );
+                run.play(
+                    outgoing,
+                    [{translate: '0 0'}, {translate: '0 ' + -delta * box.height + 'px'}],
+                    timing,
+                );
+                break;
+            }
+            case 'swapping': {
+                if (old[index] !== segment) {
+                    run.play(
+                        glyph,
+                        [
+                            {translate: '0 0.5em', opacity: 0, filter: 'blur(2px)'},
+                            {translate: '0 0', opacity: 1, filter: 'blur(0)'},
+                        ],
+                        timing,
+                    );
+                }
+                break;
             }
         }
     });
+    if (kind === 'swapping') {
+        old.forEach((letter, index) => {
+            const box = priorBoxes[index];
+            if (!box || letter === parts[index]?.segment) return;
+            const outgoing = host.ownerDocument.createElement('span');
+            outgoing.textContent = letter;
+            Object.assign(outgoing.style, {
+                position: 'absolute',
+                left: box.left - bounds.left - host.clientLeft + host.scrollLeft + 'px',
+                top: box.top - bounds.top - host.clientTop + host.scrollTop + 'px',
+                whiteSpace: 'pre',
+                lineHeight: box.height + 'px',
+            });
+            layer.append(outgoing);
+            run.play(
+                outgoing,
+                [
+                    {translate: '0 0', opacity: 1, filter: 'blur(0)'},
+                    {translate: '0 -0.5em', opacity: 0, filter: 'blur(2px)'},
+                ],
+                {
+                    delay: run.delay(index, count),
+                    duration: run.duration * 0.55,
+                    fill: 'both',
+                },
+            );
+        });
+    }
+    if (kind === 'morphing') {
+        for (const [letter, indices] of previousPositions) {
+            for (const index of indices) {
+                const oldBox = priorBoxes[index];
+                if (!oldBox) continue;
+                const outgoing = document.createElement('span');
+                outgoing.textContent = letter;
+                Object.assign(outgoing.style, {
+                    position: 'absolute',
+                    left: oldBox.left - bounds.left + 'px',
+                    top: oldBox.top - bounds.top + 'px',
+                    lineHeight: oldBox.height + 'px',
+                });
+                layer.append(outgoing);
+                run.play(
+                    outgoing,
+                    [
+                        {opacity: 1, filter: 'blur(0)'},
+                        {opacity: 0, filter: 'blur(3px)'},
+                    ],
+                    {duration: run.duration * 0.4, fill: 'both'},
+                );
+            }
+        }
+    }
     return boxes;
 }

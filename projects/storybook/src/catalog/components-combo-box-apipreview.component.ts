@@ -1,10 +1,7 @@
-// Generated from demo/src/pages/components/combo-box/index.ts. Edit the demo source instead.
-import {NO_ERRORS_SCHEMA} from '@angular/core';
+import {Input} from '@angular/core';
 import {Component, computed, inject} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {WA_IS_MOBILE} from '@ng-web-apis/platform';
 import {TUI_STRICT_MATCHER, type TuiContext, type TuiStringMatcher} from '@taiga-ui/cdk';
 import {TuiDropdown, TuiFilterByInputPipe} from '@taiga-ui/core';
@@ -14,22 +11,19 @@ interface Country {
     name: string;
 }
 @Component({
-    schemas: [NO_ERRORS_SCHEMA],
     imports: [
         ReactiveFormsModule,
         TuiChevron,
         TuiComboBox,
         TuiDataListWrapper,
-        TuiDemo,
         TuiDropdown,
         TuiFilterByInputPipe,
     ],
     templateUrl: './components-combo-box-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PageComponent extends Array {
     private readonly countriesI18n = inject(TUI_COUNTRIES);
-    protected readonly routes = DemoRoute;
     protected readonly isMobile = inject(WA_IS_MOBILE);
     protected readonly examples = [
         'Basic',
@@ -66,10 +60,21 @@ export default class PageComponent extends Array {
         ({$implicit: x}: TuiContext<any>) =>
             x?.name.includes('i') ? `->${x.name}<-` : x?.name,
     ];
-    protected strict = true;
+    @Input() protected strict = true;
     protected readonly handler = (item: Country): boolean =>
         item.id.charCodeAt(1) % 3 === 0;
     constructor() {
         super();
+    }
+    @Input() iconStart = '';
+    @Input() invalid = false;
+    protected readonly countryName = (country: Country) => country.name;
+    @Input() cleaner = true;
+    @Input() fieldSize: 's' | 'm' | 'l' = 'l';
+    @Input() dropdownOpen = false;
+    @Input() readonly = false;
+    @Input() set disabled(value: boolean) {
+        if (value) this.control.disable();
+        else this.control.enable();
     }
 }

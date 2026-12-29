@@ -7,21 +7,18 @@
             {{ digit }}
         </button>
     }
-
     <button
         type="button"
         (click)="clear()"
     >
         C
     </button>
-
     <button
         type="button"
         (click)="append('0')"
     >
         0
     </button>
-
     <button
         aria-label="Backspace"
         type="button"
@@ -31,15 +28,4 @@
         <tui-icon icon="@otus.outline.delete-lined" />
     </button>
 </tui-keypad>
-
 <p>Value: {{ value() || '—' }}</p>
-<div
-    context="true"
-    name="[columns]"
-    tuiDocAPIItem
-    type="number"
-    [items]="columnsVariants"
-    [(value)]="columns"
->
-    Number of grid columns
-</div>

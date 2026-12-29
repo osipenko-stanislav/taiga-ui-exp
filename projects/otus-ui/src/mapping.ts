@@ -14,7 +14,7 @@ export const OTUS_TAIGA_MAPPING: OtusTaigaMapping = {
     },
     typography: {
         body: '--tui-typography-body-m',
-        heading: '--tui-typography-heading-5',
+        heading: '--tui-typography-heading-h5',
     },
     appearances: {
         primary: 'primary',

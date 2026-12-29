@@ -11,7 +11,52 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Filters an array — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Пайп фильтрует массив по функции-предикату с дополнительными аргументами.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его, когда фильтрация зависит от внешних данных, а не только от элемента массива.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiFilter',
+                    type: 'T[]',
+                    defaultValue: '—',
+                    description: 'Возвращает отфильтрованный массив.',
+                },
+                {
+                    name: 'items',
+                    type: 'readonly T[]',
+                    defaultValue: '—',
+                    description: 'Исходный массив для фильтрации.',
+                },
+                {
+                    name: 'matcher',
+                    type: 'TuiMatcher<[T, ...U]>',
+                    defaultValue: '—',
+                    description: 'Функция, возвращающая true для подходящих элементов.',
+                },
+                {
+                    name: 'args',
+                    type: 'U',
+                    defaultValue: '—',
+                    description: 'Дополнительные аргументы, передаваемые в matcher.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/filter',
+            usageUrl: 'https://taiga-ui.dev/pipes/filter',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/filter',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/filter/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

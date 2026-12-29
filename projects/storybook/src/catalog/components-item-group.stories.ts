@@ -90,7 +90,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<div\n                tuiItemGroup\n                [autoscroll]="autoscroll"\n                [horizontal]="horizontal"\n            >\n                @for (chip of chips; track chip) {\n                    <label\n                        tuiChip\n                        [appearance]="chip === selected ? \'accent\' : \'neutral\'"\n                    >\n                        {{ chip }}\n                        <input\n                            appearance=""\n                            name="radio"\n                            tuiChip\n                            type="radio"\n                            [value]="chip"\n                            [(ngModel)]="selected"\n                        />\n                    </label>\n                }\n            </div>',
+                code: '<div\n    tuiItemGroup\n    [autoscroll]="autoscroll"\n    [horizontal]="horizontal"\n>\n    @for (chip of chips; track chip) {\n        <label\n            tuiChip\n            [appearance]="chip === selected ? \'accent\' : \'neutral\'"\n        >\n            {{ chip }}\n            <input\n                appearance=""\n                name="radio"\n                tuiChip\n                type="radio"\n                [value]="chip"\n                [(ngModel)]="selected"\n            />\n        </label>\n    }\n</div>\n',
                 language: 'html',
             },
         },

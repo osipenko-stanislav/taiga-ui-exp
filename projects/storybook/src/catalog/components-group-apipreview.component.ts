@@ -1,18 +1,16 @@
-// Generated from demo/src/pages/components/group/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {DemoRoute} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, TuiGroup, type TuiOrientation, type TuiSizeL} from '@taiga-ui/core';
 @Component({
-    imports: [OtusMotionDirective, TuiButton, TuiDemo, TuiGroup],
+    imports: [OtusMotionDirective, TuiButton, TuiGroup],
     templateUrl: './components-group-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
-    protected rounded = true;
-    protected collapsed = false;
+    @Input() protected rounded = true;
+    @Input() protected collapsed = false;
     protected readonly examples = [
         'Inputs',
         'ButtonGroup',
@@ -23,8 +21,7 @@ export default class Page {
         'horizontal',
         'vertical',
     ];
-    protected orientation = this.orientationVariants[0]!;
+    @Input() protected orientation = this.orientationVariants[0]!;
     protected readonly sizeVariants: readonly TuiSizeL[] = ['m', 'l'];
-    protected size = this.sizeVariants[1]!;
-    protected readonly routes = DemoRoute;
+    @Input() protected size = this.sizeVariants[1]!;
 }

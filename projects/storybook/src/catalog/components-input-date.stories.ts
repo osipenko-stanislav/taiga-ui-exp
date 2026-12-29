@@ -62,6 +62,15 @@ export default meta;
 type Story = StoryObj<Record<string, unknown>>;
 
 export const ApiPreview: Story = {
+    argTypes: {
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        dropdownOpen: {control: 'boolean'},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
+    },
     name: 'Playground',
     loaders: [
         async () => ({
@@ -86,7 +95,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [disabledItemHandler]="itemsHandlers.disabledItemHandler()"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiDropdownAlign]="dropdown.align"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                    [(open)]="dropdown.open"\n                >\n                    @if (textfieldDoc.size !== \'s\') {\n                        <label tuiLabel>Choose date</label>\n                    }\n\n                    <input\n                        tuiInputDate\n                        [formControl]="control"\n                        [max]="max"\n                        [min]="min"\n                        [placeholder]="textfieldDoc.size === \'s\' ? \'Choose date\' : \'\'"\n                        [readonly]="controlDoc.readonly"\n                        [tuiDisabled]="controlDoc.disabled"\n                    />\n\n                    <tui-calendar *tuiDropdown />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n    [(open)]="dropdownOpen"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Choose date</label>\n    }\n    <input\n        tuiInputDate\n        [formControl]="control"\n        [max]="max"\n        [min]="min"\n        [placeholder]="fieldSize === \'s\' ? \'Choose date\' : \'\'"\n        [readonly]="readonly"\n    />\n    <tui-calendar *tuiDropdown />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

@@ -1,13 +1,11 @@
 @import '../../../dist/otus-ui/styles/otus-ui.less';
 
-@import '../../../dist/otus-ui/styles/themes.less';
-
 html,
 body {
     margin: 0;
     font: var(--tui-typography-body-m);
-    background: var(--otus-background-base);
-    color: var(--otus-text-primary);
+    background: var(--tui-background-base);
+    color: var(--tui-text-primary);
 }
 
 main {
@@ -21,12 +19,23 @@ main {
     box-sizing: border-box;
 }
 
-main > div {
+main > div,
+.t-course > div {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
-h2 {
+h2:not([tuiTitle]) {
     font: var(--tui-typography-body-m);
+}
+
+.t-course {
+    display: grid;
+    gap: var(--otus-dimension-12);
+    padding: var(--otus-dimension-16);
+    border-radius: var(--tui-radius-l);
+    max-inline-size: 24rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
 }

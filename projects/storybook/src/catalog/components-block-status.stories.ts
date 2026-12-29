@@ -92,7 +92,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-block-status\n                [card]="card"\n                [size]="size"\n            >\n                <img\n                    alt="hidden content"\n                    src="./assets/images/camping.svg"\n                    tuiSlot="top"\n                />\n                <h4>Title</h4>\n                Description\n                <button\n                    appearance="secondary"\n                    tuiButton\n                    type="button"\n                >\n                    Action\n                </button>\n            </tui-block-status>',
+                code: '<tui-block-status\n    [card]="card"\n    [size]="size"\n>\n    <img\n        alt="hidden content"\n        src="./assets/images/camping.svg"\n        tuiSlot="top"\n    />\n    <h4>Title</h4>\n    Description\n    <button\n        appearance="secondary"\n        tuiButton\n        type="button"\n    >\n        Action\n    </button>\n</tui-block-status>\n',
                 language: 'html',
             },
         },

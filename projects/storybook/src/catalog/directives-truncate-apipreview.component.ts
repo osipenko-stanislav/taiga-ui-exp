@@ -1,19 +1,18 @@
-// Generated from demo/src/pages/directives/truncate/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiTruncate} from '@taiga-ui/cdk';
 import {TuiTitle} from '@taiga-ui/core';
 @Component({
-    imports: [TuiDemo, TuiTitle, TuiTruncate],
+    imports: [TuiTitle, TuiTruncate],
     templateUrl: './directives-truncate-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
-    protected content = 'I am very very long text that gets truncated';
-    protected lines = 1;
-    protected padding = 16;
-    protected fontSize = 16;
+    @Input() protected content = 'I am very very long text that gets truncated';
+    @Input() protected lines = 1;
+    @Input() protected padding = 16;
+    @Input() protected fontSize = 16;
     protected wordBreakStyles = ['break-word', 'break-all', 'normal'];
-    protected wordBreak = this.wordBreakStyles[0];
+    @Input() protected wordBreak = this.wordBreakStyles[0];
 }

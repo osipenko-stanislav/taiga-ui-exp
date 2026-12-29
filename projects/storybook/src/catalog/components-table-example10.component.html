@@ -1,279 +1,293 @@
-<table
-    size="l"
-    tuiTable
-    class="table"
-    [columns]="columns"
+<div
+    aria-label="Бюджет"
+    role="region"
+    style="max-width: 100%; overflow: auto"
+    tabindex="0"
 >
-    <thead>
-        <tr tuiThGroup>
-            <th
-                *tuiHead="'action'"
-                tuiTh
-                [sorter]="null"
-            ></th>
-            <th
-                *tuiHead="'firstName'"
-                tuiTh
-                [sorter]="null"
-            >
-                First name
-            </th>
-            <th
-                *tuiHead="'lastName'"
-                tuiTh
-                class="last-name-col"
-                [sorter]="null"
-            >
-                Last name
-            </th>
-            <th
-                *tuiHead="'role'"
-                tuiTh
-                [sorter]="null"
-            >
-                Role
-            </th>
-            <th
-                *tuiHead="'balance'"
-                tuiTh
-                [sorter]="null"
-            >
-                Balance
-            </th>
-        </tr>
-    </thead>
-
-    <tbody tuiTbody>
-        <tr
-            tuiTr
-            class="expand-heading-row"
-            (click)="expand.toggle()"
-        >
-            <td
-                *tuiCell="'action'"
-                tuiTd
-            >
-                <button
-                    appearance="icon"
-                    size="xs"
-                    tuiIconButton
-                    type="button"
-                    [tuiChevron]="expand.expanded()"
-                >
-                    Toggle
-                </button>
-            </td>
-            <td
-                *tuiCell="'firstName'"
-                tuiTd
-                [colSpan]="2"
-            >
-                {{ basicData.length }}
-                Developers (basic usage)
-            </td>
-            <ng-container *tuiCell="'lastName'" />
-            <td
-                *tuiCell="'role'"
-                tuiTd
-            >
-                dev
-            </td>
-            <td
-                *tuiCell="'balance'"
-                tuiTd
-            >
-                {{ basicData | tuiMapper: getSumBalance | tuiFormatNumber }}
-            </td>
-        </tr>
-    </tbody>
-
-    <tbody
-        #expand
-        tuiTableExpand
-        [expanded]="true"
+    <table
+        aria-label="Бюджет"
+        size="l"
+        tuiTable
+        class="table"
+        [columns]="columns"
     >
-        @for (item of basicData; track item) {
-            <tr tuiTr>
+        <thead>
+            <tr tuiThGroup>
+                <th
+                    *tuiHead="'action'"
+                    tuiTh
+                    [sorter]="null"
+                ></th>
+                <th
+                    *tuiHead="'firstName'"
+                    tuiTh
+                    [sorter]="null"
+                >
+                    Имя
+                </th>
+                <th
+                    *tuiHead="'lastName'"
+                    tuiTh
+                    class="last-name-col"
+                    [sorter]="null"
+                >
+                    Фамилия
+                </th>
+                <th
+                    *tuiHead="'role'"
+                    tuiTh
+                    [sorter]="null"
+                >
+                    Направление
+                </th>
+                <th
+                    *tuiHead="'balance'"
+                    tuiTh
+                    [sorter]="null"
+                >
+                    Бюджет, ₽
+                </th>
+            </tr>
+        </thead>
+
+        <tbody tuiTbody>
+            <tr
+                tuiTr
+                class="expand-heading-row"
+                (click)="expand.toggle()"
+            >
                 <td
                     *tuiCell="'action'"
                     tuiTd
-                ></td>
+                >
+                    <button
+                        appearance="icon"
+                        aria-label="Разработка"
+                        size="xs"
+                        tuiIconButton
+                        type="button"
+                        [attr.aria-expanded]="expand.expanded()"
+                        [tuiChevron]="expand.expanded()"
+                    >
+                        Раскрыть
+                    </button>
+                </td>
                 <td
                     *tuiCell="'firstName'"
                     tuiTd
+                    [colSpan]="2"
                 >
-                    <div>
-                        <span
-                            size="s"
-                            tuiChip
-                            [appearance]="item.role === 'dev' ? 'primary' : 'secondary'"
-                        >
-                            {{ item.firstName }}
-                        </span>
-                    </div>
+                    {{ basicData.length }}
+                    Разработка
                 </td>
-                <td
-                    *tuiCell="'lastName'"
-                    tuiTd
-                >
-                    {{ item.lastName }}
-                </td>
+                <ng-container *tuiCell="'lastName'" />
                 <td
                     *tuiCell="'role'"
                     tuiTd
                 >
-                    {{ item.role }}
+                    Разработка
                 </td>
                 <td
                     *tuiCell="'balance'"
                     tuiTd
                 >
-                    {{ item.balance | tuiFormatNumber }}
+                    {{ basicData | tuiMapper: getSumBalance | tuiFormatNumber }}
                 </td>
             </tr>
-        }
-    </tbody>
+        </tbody>
 
-    <tbody tuiTbody>
-        <tr
-            tuiTr
-            class="expand-heading-row"
-            (click)="manualToggle()"
+        <tbody
+            #expand
+            tuiTableExpand
+            [expanded]="true"
         >
-            <td
-                *tuiCell="'action'"
-                tuiTd
-            >
-                <button
-                    appearance="icon"
-                    size="xs"
-                    tuiIconButton
-                    type="button"
-                    [tuiChevron]="manualOpen"
-                >
-                    Toggle
-                </button>
-            </td>
-            <td
-                *tuiCell="'firstName'"
-                tuiTd
-                [colSpan]="2"
-            >
-                {{ manualOpenData.length }}
-                Designers (manual handling)
-            </td>
-            <ng-container *tuiCell="'lastName'" />
-            <td
-                *tuiCell="'role'"
-                tuiTd
-            >
-                design
-            </td>
-            <td
-                *tuiCell="'balance'"
-                tuiTd
-            >
-                {{ manualOpenData | tuiMapper: getSumBalance | tuiFormatNumber }}
-            </td>
-        </tr>
-    </tbody>
-
-    <tbody
-        tuiTableExpand
-        [expanded]="manualOpen"
-    >
-        @for (item of manualOpenData; track item) {
-            <tr tuiTr>
-                <td
-                    *tuiCell="'action'"
-                    tuiTd
-                ></td>
-                <td
-                    *tuiCell="'firstName'"
-                    tuiTd
-                >
-                    {{ item.firstName }}
-                </td>
-                <td
-                    *tuiCell="'lastName'"
-                    tuiTd
-                >
-                    {{ item.lastName }}
-                </td>
-                <td
-                    *tuiCell="'role'"
-                    tuiTd
-                >
-                    {{ item.role }}
-                </td>
-                <td
-                    *tuiCell="'balance'"
-                    tuiTd
-                >
-                    {{ item.balance | tuiFormatNumber }}
-                </td>
-            </tr>
-        }
-    </tbody>
-
-    <tbody tuiTbody>
-        <tr tuiTr>
-            <td
-                *tuiCell="'action'"
-                tuiTd
-            >
-                <button
-                    appearance="flat-grayscale"
-                    size="xs"
-                    tuiIconButton
-                    type="button"
-                    [style.border-radius.%]="100"
-                    [tuiChevron]="customOpen"
-                    (click)="customToggle()"
-                >
-                    Toggle
-                </button>
-            </td>
-            <td
-                *tuiCell="'firstName'"
-                tuiTd
-                [colSpan]="2"
-            >
-                Custom content (click on chevron)
-            </td>
-            <ng-container *tuiCell="'lastName'" />
-            <td
-                *tuiCell="'role'"
-                tuiTd
-            >
-                all
-            </td>
-            <td
-                *tuiCell="'balance'"
-                tuiTd
-            >
-                {{ customContentData | tuiMapper: getSumBalance | tuiFormatNumber }}
-            </td>
-        </tr>
-
-        <tr>
-            <td [colSpan]="columns.length">
-                <tui-expand [expanded]="customOpen">
-                    <div class="chips">
-                        @for (item of customContentData; track item) {
+            @for (item of basicData; track item) {
+                <tr tuiTr>
+                    <td
+                        *tuiCell="'action'"
+                        tuiTd
+                    ></td>
+                    <td
+                        *tuiCell="'firstName'"
+                        tuiTd
+                    >
+                        <div>
                             <span
                                 size="s"
                                 tuiChip
-                                [appearance]="item.role === 'dev' ? 'primary' : 'secondary'"
-                                [tuiHint]="`Balance: ${item.balance}. Role: ${item.role}`"
+                                [appearance]="item.role === 'Разработка' ? 'primary' : 'secondary'"
                             >
                                 {{ item.firstName }}
-                                {{ item.lastName }}
                             </span>
-                        }
-                    </div>
-                </tui-expand>
-            </td>
-        </tr>
-    </tbody>
-</table>
+                        </div>
+                    </td>
+                    <td
+                        *tuiCell="'lastName'"
+                        tuiTd
+                    >
+                        {{ item.lastName }}
+                    </td>
+                    <td
+                        *tuiCell="'role'"
+                        tuiTd
+                    >
+                        {{ item.role }}
+                    </td>
+                    <td
+                        *tuiCell="'balance'"
+                        tuiTd
+                    >
+                        {{ item.balance | tuiFormatNumber }}
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+        <tbody tuiTbody>
+            <tr
+                tuiTr
+                class="expand-heading-row"
+                (click)="manualToggle()"
+            >
+                <td
+                    *tuiCell="'action'"
+                    tuiTd
+                >
+                    <button
+                        appearance="icon"
+                        aria-label="Дизайн"
+                        size="xs"
+                        tuiIconButton
+                        type="button"
+                        [attr.aria-expanded]="manualOpen"
+                        [tuiChevron]="manualOpen"
+                    >
+                        Раскрыть
+                    </button>
+                </td>
+                <td
+                    *tuiCell="'firstName'"
+                    tuiTd
+                    [colSpan]="2"
+                >
+                    {{ manualOpenData.length }}
+                    Дизайн
+                </td>
+                <ng-container *tuiCell="'lastName'" />
+                <td
+                    *tuiCell="'role'"
+                    tuiTd
+                >
+                    Дизайн
+                </td>
+                <td
+                    *tuiCell="'balance'"
+                    tuiTd
+                >
+                    {{ manualOpenData | tuiMapper: getSumBalance | tuiFormatNumber }}
+                </td>
+            </tr>
+        </tbody>
+
+        <tbody
+            tuiTableExpand
+            [expanded]="manualOpen"
+        >
+            @for (item of manualOpenData; track item) {
+                <tr tuiTr>
+                    <td
+                        *tuiCell="'action'"
+                        tuiTd
+                    ></td>
+                    <td
+                        *tuiCell="'firstName'"
+                        tuiTd
+                    >
+                        {{ item.firstName }}
+                    </td>
+                    <td
+                        *tuiCell="'lastName'"
+                        tuiTd
+                    >
+                        {{ item.lastName }}
+                    </td>
+                    <td
+                        *tuiCell="'role'"
+                        tuiTd
+                    >
+                        {{ item.role }}
+                    </td>
+                    <td
+                        *tuiCell="'balance'"
+                        tuiTd
+                    >
+                        {{ item.balance | tuiFormatNumber }}
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+        <tbody tuiTbody>
+            <tr tuiTr>
+                <td
+                    *tuiCell="'action'"
+                    tuiTd
+                >
+                    <button
+                        appearance="flat-grayscale"
+                        aria-label="Все участники"
+                        size="xs"
+                        tuiIconButton
+                        type="button"
+                        [attr.aria-expanded]="customOpen"
+                        [style.border-radius.%]="100"
+                        [tuiChevron]="customOpen"
+                        (click)="customToggle()"
+                    >
+                        Раскрыть
+                    </button>
+                </td>
+                <td
+                    *tuiCell="'firstName'"
+                    tuiTd
+                    [colSpan]="2"
+                >
+                    Все участники
+                </td>
+                <ng-container *tuiCell="'lastName'" />
+                <td
+                    *tuiCell="'role'"
+                    tuiTd
+                >
+                    all
+                </td>
+                <td
+                    *tuiCell="'balance'"
+                    tuiTd
+                >
+                    {{ customContentData | tuiMapper: getSumBalance | tuiFormatNumber }}
+                </td>
+            </tr>
+
+            <tr>
+                <td [colSpan]="columns.length">
+                    <tui-expand [expanded]="customOpen">
+                        <div class="chips">
+                            @for (item of customContentData; track item) {
+                                <span
+                                    size="s"
+                                    tuiChip
+                                    [appearance]="item.role === 'Разработка' ? 'primary' : 'secondary'"
+                                    [tuiHint]="'Бюджет, ₽: ' + item.balance + '. Направление: ' + item.role"
+                                >
+                                    {{ item.firstName }}
+                                    {{ item.lastName }}
+                                </span>
+                            }
+                        </div>
+                    </tui-expand>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

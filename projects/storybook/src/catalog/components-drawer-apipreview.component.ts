@@ -1,9 +1,8 @@
-// Generated from demo/src/pages/components/drawer/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
 import {Component, signal} from '@angular/core';
 import {ReactiveFormsModule} from '@angular/forms';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, type TuiHorizontalDirection, TuiPopup, TuiTitle} from '@taiga-ui/core';
 import {TuiDrawer} from '@taiga-ui/kit';
 import {TuiHeader} from '@taiga-ui/layout';
@@ -12,14 +11,13 @@ import {TuiHeader} from '@taiga-ui/layout';
         ReactiveFormsModule,
         OtusMotionDirective,
         TuiButton,
-        TuiDemo,
         TuiDrawer,
         TuiHeader,
         TuiPopup,
         TuiTitle,
     ],
     templateUrl: './components-drawer-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Page {
     protected readonly examples = ['Full', 'Modal'];
@@ -28,8 +26,8 @@ export default class Page {
         'end',
     ];
     protected readonly open = signal(false);
-    protected overlay = false;
-    protected direction: TuiHorizontalDirection = 'end';
+    @Input() protected overlay = false;
+    @Input() protected direction: TuiHorizontalDirection = 'end';
     public onClose(): void {
         this.open.set(false);
     }

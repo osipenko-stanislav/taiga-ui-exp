@@ -1,45 +1,56 @@
-<cdk-virtual-scroll-viewport
-    #viewport
-    appendOnly
-    tuiScrollRef
-    class="viewport"
-    [itemSize]="45"
-    [maxBufferPx]="500"
-    [minBufferPx]="400"
+<div
+    aria-label="Студенты"
+    role="region"
+    style="max-width: 100%; overflow: auto"
+    tabindex="0"
 >
-    <tui-scroll-controls />
-    <table tuiTable>
-        <thead>
-            <tr [style.inset-block-start.px]="-(viewport.getOffsetToRenderedContentStart() || 0)">
-                <th
-                    tuiTh
-                    [sorter]="'name' | tuiSorter"
-                    [sticky]="true"
-                >
-                    Name
-                </th>
-                <th
-                    tuiTh
-                    [sorter]="'dob' | tuiSorter"
-                    [sticky]="true"
-                >
-                    Date of Birth
-                </th>
-                <th
-                    tuiTh
-                    [sorter]="ageSorter"
-                    [sticky]="true"
-                >
-                    Age
-                </th>
-            </tr>
-        </thead>
-        <tbody tuiTbody>
-            <tr *cdkVirtualFor="let item of data | tuiTableSort">
-                <td tuiTd>{{ item.name }}</td>
-                <td tuiTd>{{ item.dob }}</td>
-                <td tuiTd>{{ getAge(item) }}</td>
-            </tr>
-        </tbody>
-    </table>
-</cdk-virtual-scroll-viewport>
+    <cdk-virtual-scroll-viewport
+        #viewport
+        appendOnly
+        style="height: 20rem"
+        tuiScrollRef
+        class="viewport"
+        [itemSize]="45"
+        [maxBufferPx]="500"
+        [minBufferPx]="400"
+    >
+        <tui-scroll-controls />
+        <table
+            aria-label="Студенты"
+            tuiTable
+        >
+            <thead>
+                <tr [style.inset-block-start.px]="-(viewport.getOffsetToRenderedContentStart() || 0)">
+                    <th
+                        tuiTh
+                        [sorter]="'name' | tuiSorter"
+                        [sticky]="true"
+                    >
+                        Студент
+                    </th>
+                    <th
+                        tuiTh
+                        [sorter]="'dob' | tuiSorter"
+                        [sticky]="true"
+                    >
+                        Дата рождения
+                    </th>
+                    <th
+                        tuiTh
+                        [sorter]="ageSorter"
+                        [sticky]="true"
+                    >
+                        Возраст
+                    </th>
+                </tr>
+            </thead>
+            <tbody tuiTbody>
+                <tr *cdkVirtualFor="let item of data | tuiTableSort">
+                    <td tuiTd>{{ item.name }}</td>
+                    <td tuiTd>{{ item.dob }}</td>
+                    <td tuiTd>{{ getAge(item) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </cdk-virtual-scroll-viewport>
+</div>

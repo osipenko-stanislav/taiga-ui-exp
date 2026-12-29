@@ -1,31 +1,4 @@
 <tui-icon
     [size]="size"
-    [tuiHintAppearance]="hint.appearance"
-    [tuiHintCentered]="hint.centered"
-    [tuiHintDirection]="hint.direction"
     [tuiTooltip]="content"
 />
-<div
-    context="true"
-    name="[tuiTooltip]"
-    tuiDocAPIItem
-    type="PolymorpheusContent"
-    [(value)]="content"
->
-    content of the hint
-</div>
-<div
-    context="true"
-    name="[size]"
-    tuiDocAPIItem
-    type="TuiSizeS"
-    [items]="sizeVariants"
-    [(value)]="size"
->
-    size of the icon
-</div>
-<div
-    #hint
-    context="true"
-    tuiDocHint
-></div>

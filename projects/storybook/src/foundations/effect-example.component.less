@@ -30,6 +30,29 @@
     font-family: var(--otus-typography-family-display);
 }
 
+.t-text.t-typing::after {
+    content: '';
+    display: inline-block;
+    inline-size: 0.075em;
+    block-size: 0.9em;
+    margin-inline-start: 0.06em;
+    vertical-align: -0.08em;
+    background: currentColor;
+    animation: otus-cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes otus-cursor-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .t-text.t-typing::after {
+        animation: none;
+    }
+}
+
 .t-numbers {
     font: var(--otus-typography-heading-h1);
     font-family: var(--otus-typography-family-display);
@@ -101,12 +124,83 @@
 
 .t-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1rem);
-    gap: 0.5rem;
+    grid-template-columns: repeat(7, 0.5rem);
+    gap: 0.25rem;
 }
 
 .t-grid i {
-    block-size: 1rem;
-    border-radius: var(--tui-radius-xs);
+    block-size: 0.5rem;
+    border-radius: 50%;
     background: var(--otus-background-accent-2);
+    opacity: 0.18;
+}
+
+.t-flip {
+    padding: 0;
+    border: 0;
+    border-radius: var(--tui-radius-m);
+    background: transparent;
+    cursor: pointer;
+}
+
+.t-faces {
+    display: grid;
+    perspective: 62.5rem;
+
+    > span {
+        grid-area: 1 / 1;
+        justify-content: center;
+    }
+
+    > [aria-hidden] {
+        opacity: 0;
+    }
+}
+
+.t-outgoing-icon {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.t-page {
+    display: grid;
+    overflow: clip;
+
+    > article {
+        grid-area: 1 / 1;
+    }
+
+    > article:first-child {
+        z-index: 1;
+    }
+
+    > [aria-hidden] {
+        opacity: 0;
+    }
+}
+
+.t-height,
+.t-page {
+    border-radius: var(--tui-radius-l);
+}
+
+.t-page > article {
+    background: var(--tui-background-base);
+}
+
+.t-grid-status[tuiChip] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    block-size: auto;
+    padding: 0.75rem 1rem;
+}
+
+.t-burst {
+    display: inline-flex;
+}
+
+.t-phrases {
+    min-inline-size: min(11ch, 100%);
 }

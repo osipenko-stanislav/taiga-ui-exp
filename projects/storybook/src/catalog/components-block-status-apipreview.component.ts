@@ -1,19 +1,18 @@
-// Generated from demo/src/pages/components/block-status/index.ts. Edit the demo source instead.
+import {Input} from '@angular/core';
 import {OtusMotionDirective} from '@otus-ui/core';
 import {Component} from '@angular/core';
-import {changeDetection} from '../example/compat';
-import {TuiDemo} from '../example/demo-utils';
+import {ChangeDetectionStrategy} from '@angular/core';
 import {TuiButton, type TuiSizeL} from '@taiga-ui/core';
 import {TuiBlockStatus} from '@taiga-ui/layout';
 @Component({
-    imports: [TuiBlockStatus, OtusMotionDirective, TuiButton, TuiDemo],
+    imports: [TuiBlockStatus, OtusMotionDirective, TuiButton],
     templateUrl: './components-block-status-apipreview.component.html',
-    changeDetection,
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Example {
-    protected card = false;
+    @Input() protected card = false;
     protected readonly sizes: TuiSizeL[] = ['l', 'm'];
-    protected size = this.sizes[0] || 'l';
+    @Input() protected size = this.sizes[0] || 'l';
     protected readonly examples = [
         'Basic',
         'With actions',

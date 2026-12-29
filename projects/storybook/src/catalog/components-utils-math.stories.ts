@@ -11,7 +11,26 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Math — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Утилиты для математических вычислений: округление, пропорции и ограничение значений диапазоном.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Используйте их для ограничения значений и расчёта пропорций вместо повторяющихся вычислений в коде.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/utils/math',
+            usageUrl: 'https://taiga-ui.dev/utils/math',
+            references: [
+                {
+                    title: 'Документация Taiga UI',
+                    href: 'https://taiga-ui.dev/utils/math',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/components/utils/math/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},

@@ -11,7 +11,34 @@ const meta = {
     parameters: {
         otus: {
             description:
-                'Shimmer — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+                'Директива реализует анимированный индикатор загрузки «Shimmer».',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте её, чтобы показать, что контент ещё загружается и скоро появится.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiShimmer',
+                    type: 'boolean',
+                    defaultValue: 'true',
+                    description: 'Включает и выключает состояние загрузки.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/shimmer',
+            usageUrl: 'https://taiga-ui.dev/directives/shimmer',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/directives/shimmer',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/directives/shimmer/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -43,9 +70,7 @@ export const ApiPreview: Story = {
         related: [],
         sections: ['overview', 'api', 'variations'],
     },
-    argTypes: {
-        shimmer: {control: 'boolean', description: 'boolean'},
-    },
+    argTypes: {shimmer: {control: 'boolean', description: 'boolean'}},
 
     parameters: {
         catalog: {
@@ -55,7 +80,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<section\n                appearance="floating"\n                tuiCardLarge\n            >\n                <header tuiHeader>\n                    <hgroup\n                        tuiTitle\n                        [tuiShimmer]="shimmer"\n                    >\n                        <h5>You got $237&nbsp;000,42 left</h5>\n                        <p tuiSubtitle>Where\'s the money, Lebowski?</p>\n                    </hgroup>\n\n                    <aside tuiAccessories>\n                        <div\n                            appearance="primary"\n                            tuiAvatar="@otus.outline.star-01-lined"\n                        ></div>\n                    </aside>\n                </header>\n                <tui-avatar-stack [tuiShimmer]="shimmer">\n                    @for (avatar of avatars; track $index) {\n                        <div tuiAvatar="@otus.outline.user-01-lined">\n                            <img\n                                alt=""\n                                [src]="avatar"\n                            />\n                        </div>\n                    }\n                </tui-avatar-stack>\n                <footer>\n                    <button\n                        appearance="secondary"\n                        size="m"\n                        tuiButton\n                        type="button"\n                    >\n                        It\'s down there\n                    </button>\n                    <button\n                        size="m"\n                        tuiButton\n                        type="button"\n                    >\n                        Take another look\n                    </button>\n                </footer>\n            </section>',
+                code: '<section\n    appearance="floating"\n    tuiCardLarge\n>\n    <header tuiHeader>\n        <hgroup\n            tuiTitle\n            [tuiShimmer]="shimmer"\n        >\n            <h5>You got $237&nbsp;000,42 left</h5>\n            <p tuiSubtitle>Where\'s the money, Lebowski?</p>\n        </hgroup>\n        <aside tuiAccessories>\n            <div\n                appearance="primary"\n                tuiAvatar="@otus.outline.star-01-lined"\n            ></div>\n        </aside>\n    </header>\n    <tui-avatar-stack [tuiShimmer]="shimmer">\n        @for (avatar of avatars; track $index) {\n            <div tuiAvatar="@otus.outline.user-01-lined">\n                <img\n                    alt=""\n                    [src]="avatar"\n                />\n            </div>\n        }\n    </tui-avatar-stack>\n    <footer>\n        <button\n            appearance="secondary"\n            size="m"\n            tuiButton\n            type="button"\n        >\n            It\'s down there\n        </button>\n        <button\n            size="m"\n            tuiButton\n            type="button"\n        >\n            Take another look\n        </button>\n    </footer>\n</section>\n',
                 language: 'html',
             },
         },

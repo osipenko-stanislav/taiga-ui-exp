@@ -10,8 +10,40 @@ const meta = {
     tags: ['autodocs'],
     parameters: {
         otus: {
-            description:
-                'Flag — интерактивный компонент Taiga UI для сборки интерфейсов. На странице собраны рабочий Playground, примеры использования, состояния и API с типами свойств.',
+            description: 'Пайп возвращает путь к изображению флага по коду страны.',
+            sections: [
+                {
+                    title: 'Когда использовать',
+                    body: 'Применяйте его, чтобы показать флаг рядом с названием страны или в списке выбора кода.',
+                },
+            ],
+            api: [
+                {
+                    name: 'tuiFlag',
+                    type: 'string | null',
+                    defaultValue: '—',
+                    description: 'Возвращает путь к изображению флага страны.',
+                },
+                {
+                    name: 'countryIsoCode',
+                    type: 'TuiCountryIsoCode | string',
+                    defaultValue: '—',
+                    description: 'ISO-код страны.',
+                },
+            ],
+            sourceUrl:
+                'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/flag',
+            usageUrl: 'https://taiga-ui.dev/pipes/flag',
+            references: [
+                {
+                    title: 'Примеры в Taiga UI',
+                    href: 'https://taiga-ui.dev/pipes/flag',
+                },
+                {
+                    title: 'Исходники примеров',
+                    href: 'https://github.com/taiga-family/taiga-ui/tree/main/projects/demo/src/pages/pipes/flag/index.ts',
+                },
+            ],
             figmaUrl: null,
             related: [
                 {title: 'Обзор системы', href: './?path=/story/обзор-системы--all'},
@@ -52,7 +84,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<img\n                alt=""\n                [src]="countryIsoCode | tuiFlag"\n            />',
+                code: '<img\n    alt=""\n    [src]="countryIsoCode | tuiFlag"\n/>\n',
                 language: 'html',
             },
         },

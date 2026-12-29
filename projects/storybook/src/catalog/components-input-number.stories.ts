@@ -107,6 +107,13 @@ export const ApiPreview: Story = {
         sections: ['overview', 'api', 'variations'],
     },
     argTypes: {
+        iconEnd: {control: 'text'},
+        iconStart: {control: 'text'},
+        invalid: {control: 'boolean'},
+        cleaner: {control: 'boolean'},
+        fieldSize: {control: 'select', options: ['s', 'm', 'l']},
+        readonly: {control: 'boolean'},
+        disabled: {control: 'boolean'},
         min: {control: 'number', description: 'number | bigint | null'},
         max: {control: 'number', description: 'number | bigint | null'},
         step: {control: 'number', description: 'number | bigint'},
@@ -123,7 +130,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<ng-template>\n                <tui-textfield\n                    [iconEnd]="icons.iconEnd"\n                    [iconStart]="icons.iconStart"\n                    [invalid]="controlDoc.invalid"\n                    [tuiAppearanceFocus]="appearance.focus"\n                    [tuiAppearanceState]="appearance.state"\n                    [tuiTextfieldCleaner]="textfieldDoc.cleaner"\n                    [tuiTextfieldSize]="textfieldDoc.size"\n                >\n                    @if (textfieldDoc.size !== \'s\') {\n                        <label tuiLabel>Enter a number</label>\n                    }\n\n                    <input\n                        tuiInputNumber\n                        [formControl]="control"\n                        [max]="max"\n                        [min]="min"\n                        [placeholder]="textfieldDoc.size === \'s\' ? \'Enter a number\' : \'\'"\n                        [postfix]="postfix"\n                        [prefix]="prefix"\n                        [quantum]="quantum"\n                        [readonly]="controlDoc.readonly"\n                        [step]="step"\n                        [tuiDisabled]="controlDoc.disabled"\n                        [tuiNumberFormat]="{\n                            thousandSeparator: numberFormatDoc.thousandSeparator(),\n                            thousandSeparatorPattern: numberFormatDoc.thousandSeparatorPattern(),\n                            decimalSeparator: numberFormatDoc.decimalSeparator(),\n                            precision: numberFormatDoc.precision(),\n                            decimalMode: numberFormatDoc.decimalMode(),\n                            rounding: numberFormatDoc.rounding(),\n                            negativePattern: numberFormatDoc.negativePattern(),\n                        }"\n                    />\n                </tui-textfield>\n            </ng-template>',
+                code: '<tui-textfield\n    [iconEnd]="iconEnd"\n    [iconStart]="iconStart"\n    [invalid]="invalid"\n    [tuiTextfieldCleaner]="cleaner"\n    [tuiTextfieldSize]="fieldSize"\n>\n    @if (fieldSize !== \'s\') {\n        <label tuiLabel>Enter a number</label>\n    }\n    <input\n        tuiInputNumber\n        [formControl]="control"\n        [max]="max"\n        [min]="min"\n        [placeholder]="fieldSize === \'s\' ? \'Enter a number\' : \'\'"\n        [postfix]="postfix"\n        [prefix]="prefix"\n        [quantum]="quantum"\n        [readonly]="readonly"\n        [step]="step"\n    />\n</tui-textfield>\n',
                 language: 'html',
             },
         },

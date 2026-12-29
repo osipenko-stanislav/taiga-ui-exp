@@ -98,7 +98,7 @@ export const ApiPreview: Story = {
         },
         docs: {
             source: {
-                code: '<tui-icon\n                [background]="background"\n                [badge]="badge"\n                [icon]="icon"\n                [style.background]="background ? \'var(--tui-status-info-pale-hover)\' : \'\'"\n            />',
+                code: '<tui-icon\n    [background]="background"\n    [badge]="badge"\n    [icon]="icon"\n    [style.background]="background ? \'var(--tui-status-info-pale-hover)\' : \'\'"\n/>\n',
                 language: 'html',
             },
         },
