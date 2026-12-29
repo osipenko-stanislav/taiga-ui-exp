@@ -2,6 +2,8 @@ import {expect, test} from '@playwright/test';
 
 import {CATALOG, ICON_NAMES, INJECTION_TOKENS} from '../src/catalog/manifest';
 
+const firstStoryId = CATALOG[0]!.storyId;
+
 for (const baseHref of ['/', '/taiga-ui-exp/']) {
     test(`catalog links preserve the deployment base ${baseHref}`, async ({page}) => {
         await page.goto('/iframe.html?id=overview-catalog--all&viewMode=story');
@@ -19,7 +21,7 @@ for (const baseHref of ['/', '/taiga-ui-exp/']) {
         }, baseHref);
         await expect(link).toHaveJSProperty(
             'href',
-            new URL(`${baseHref}?path=/story/${CATALOG[0].storyId}`, page.url()).href,
+            new URL(`${baseHref}?path=/story/${firstStoryId}`, page.url()).href,
         );
     });
 }
@@ -33,7 +35,7 @@ test('catalog overview links to every generated section and filters by name', as
     );
     const link = page.locator('tui-foundations-story tbody a').first();
 
-    await expect(link).toHaveAttribute('href', `./?path=/story/${CATALOG[0].storyId}`);
+    await expect(link).toHaveAttribute('href', `./?path=/story/${firstStoryId}`);
     await page.getByRole('searchbox').fill('Accordion');
     await expect(page.locator('tui-foundations-story tbody tr')).toHaveCount(1);
     await expect(page.locator('tui-foundations-story tbody')).toContainText('Accordion');
