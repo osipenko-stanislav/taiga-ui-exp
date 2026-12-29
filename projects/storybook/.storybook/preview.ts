@@ -1,5 +1,5 @@
 import {provideHttpClient, withFetch} from '@angular/common/http';
-import {provideExperimentalZonelessChangeDetection} from '@angular/core';
+import {inject, provideExperimentalZonelessChangeDetection} from '@angular/core';
 import {provideRouter, withDisabledInitialNavigation} from '@angular/router';
 import {
     applicationConfig,
@@ -7,7 +7,7 @@ import {
     moduleMetadata,
     type Preview,
 } from '@storybook/angular';
-import {provideTaiga} from '@taiga-ui/core';
+import {provideTaiga, TUI_ASSETS_PATH, TUI_ICON_RESOLVER} from '@taiga-ui/core';
 import {TUI_POPOUT_CONFIG} from '@taiga-ui/experimental';
 import {
     TUI_DEFAULT_LANGUAGE,
@@ -16,7 +16,7 @@ import {
     tuiLanguageSwitcher,
 } from '@taiga-ui/i18n';
 import {provideHighlightOptions} from 'ngx-highlightjs';
-import {provideOtusMotion} from '@otus-ui/core';
+import {provideOtusMotion, tuiResolveOtusIcon} from '@otus-ui/core';
 
 import {OtusDocsContainer} from '../src/docs/otus-docs-container';
 import {OtusDocsPage} from '../src/docs/otus-docs-page';
@@ -36,6 +36,14 @@ const preview: Preview = {
                 }),
                 provideRouter(STORYBOOK_ROUTES, withDisabledInitialNavigation()),
                 provideTaiga({mode: 'light'}),
+                {
+                    provide: TUI_ICON_RESOLVER,
+                    useFactory: () => {
+                        const path = inject(TUI_ASSETS_PATH);
+
+                        return (icon: string) => tuiResolveOtusIcon(icon, path);
+                    },
+                },
                 provideOtusMotion({level: 'medium'}),
                 {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_ENGLISH_LANGUAGE},
                 {
