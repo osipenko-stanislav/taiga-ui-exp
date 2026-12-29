@@ -2,9 +2,9 @@
 
 Published: <https://osipenko-stanislav.github.io/taiga-ui-exp/>.
 
-После push в `main` или `otus-extension` процесс `storybook-pages.yml` обновляет один сайт GitHub Pages. Для pull
-request в эти ветки выполняются только проверки. На сайте доступна последняя успешно опубликованная сборка. Для
-локальной сборки с тем же путём выполните `STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
+После push в `main` процесс `storybook-pages.yml` обновляет Storybook на GitHub Pages. Для pull request в `main`
+выполняются только проверки. На сайте доступна последняя успешно опубликованная сборка. Для локальной сборки с тем же
+путём выполните `STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
 
 Запустите `npx nx run storybook:storybook` из корня проекта. Начните с раздела «Начало работы». В Directives → Motion
 можно проверить глобальные и локальные настройки. Для разработки см. [проверки Motion](MOTION.md).

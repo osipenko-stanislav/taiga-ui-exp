@@ -2,9 +2,9 @@ name: Publish OTUS Storybook
 
 on:
   push:
-    branches: [main, otus-extension]
+    branches: [main]
   pull_request:
-    branches: [main, otus-extension]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

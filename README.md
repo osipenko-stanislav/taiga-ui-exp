@@ -1,4 +1,4 @@
-## OTUS UI · otus-extension
+## OTUS UI
 
 ## Документация OTUS
 
