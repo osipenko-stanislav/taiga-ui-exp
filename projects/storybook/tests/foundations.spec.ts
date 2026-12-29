@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-import {CATALOG, ICON_NAMES, INJECTION_TOKENS} from '../src/generated/catalog';
+import {CATALOG, ICON_NAMES, INJECTION_TOKENS} from '../src/catalog/catalog';
 
 for (const baseHref of ['/', '/taiga-ui-exp/']) {
     test(`catalog links preserve the deployment base ${baseHref}`, async ({page}) => {

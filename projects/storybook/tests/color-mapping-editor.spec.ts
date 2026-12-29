@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {expect, test} from '@playwright/test';
 
 import {applyColorOverrides} from '../../styles/scripts/otus-color-overrides.mjs';
-import {OTUS_COLOR_MAPPING} from '../src/generated/catalog';
+import {OTUS_COLOR_MAPPING} from '../src/catalog/catalog';
 
 const story =
     '/iframe.html?id=documentation-styles-colors-taiga-to-otus-mapping--table&viewMode=story&globals=theme:light;brand:otus-tech';

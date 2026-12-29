@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-import {OTUS_COLOR_MAPPING} from '../src/generated/catalog';
+import {OTUS_COLOR_MAPPING} from '../src/catalog/catalog';
 
 for (const theme of ['light', 'dark'] as const) {
     test(`library aliases follow school and direction modes in ${theme}`, async ({

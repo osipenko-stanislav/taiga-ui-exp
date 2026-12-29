@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-import {CATALOG} from '../src/generated/catalog';
+import {CATALOG} from '../src/catalog/catalog';
 
 test('renders native multi-select without unsupported readonly property bindings', async ({
     page,
