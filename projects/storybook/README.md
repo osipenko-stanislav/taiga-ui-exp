@@ -74,7 +74,7 @@ without an API Preview receive a Playground based on the first standalone exampl
 into one story row when separate stories make the page easier to scan.
 
 All component descriptions belong to `projects/storybook/src/docs/page-metadata.ts` when they need product-specific
-wording. The catalog fallback in `scripts/catalog-metadata.mjs` must still provide a useful description for every
+wording. The tracked catalog in `src/catalog/` must still provide a useful description for every
 generated component. Descriptions explain the component's purpose and the scenarios covered by the page. Avoid empty,
 placeholder or implementation-only descriptions.
 

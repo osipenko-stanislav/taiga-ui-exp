@@ -319,8 +319,8 @@ By following these updated guidelines you will build modern Angular applications
   installation.
 - Keep public package code free from university-only services, authorization, CDN requirements, product logic, secrets,
   and internal data.
-- Do not choose the OTUS source license until it is approved. Preserve separate notices and conditions for Taiga, fonts,
-  icons, and brand assets.
+- The OTUS source license is Apache-2.0. Preserve separate notices and conditions for Taiga, fonts, icons, and brand
+  assets.
 
 ## Resources
 

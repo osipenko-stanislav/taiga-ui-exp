@@ -2,7 +2,7 @@
     "name": "@otus-ui/core",
     "version": "0.1.0",
     "description": "OTUS UI design system for Angular applications",
-    "license": "UNLICENSED",
+    "license": "Apache-2.0",
     "sideEffects": [
         "styles/*.less"
     ],

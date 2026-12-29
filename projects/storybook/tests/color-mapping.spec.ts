@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 
 import {expect, test} from '@playwright/test';
 
-import {OTUS_COLOR_MAPPING} from '../src/catalog/catalog';
+import {OTUS_COLOR_MAPPING} from '../src/catalog/manifest';
 
 const story =
     '/iframe.html?id=documentation-styles-colors-taiga-to-otus-mapping--table&viewMode=story';

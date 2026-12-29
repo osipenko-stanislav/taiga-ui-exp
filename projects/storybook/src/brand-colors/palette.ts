@@ -1,4 +1,4 @@
-import {OTUS_COLOR_MAPPING} from '../catalog/catalog';
+import {OTUS_COLOR_MAPPING} from '../catalog/manifest';
 
 const groups = new Map<string, Array<{name: string; hex: string}>>();
 

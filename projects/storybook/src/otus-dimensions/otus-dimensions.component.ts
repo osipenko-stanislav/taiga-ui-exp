@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/core';
 
-import {OTUS_DIMENSION_TOKENS} from '../catalog/catalog';
+import {OTUS_DIMENSION_TOKENS} from '../catalog/manifest';
 
 @Component({
     selector: 'otus-dimensions',
