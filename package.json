@@ -28,7 +28,8 @@
     "workspaces": [
         "projects/otus-ui",
         "projects/otus-consumer",
-        "projects/storybook"
+        "projects/storybook",
+        "projects/styles"
     ],
     "scripts": {
         "build:demo": "nx build demo",
