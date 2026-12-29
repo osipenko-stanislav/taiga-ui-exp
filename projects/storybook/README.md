@@ -2,7 +2,8 @@
 
 Published: <https://osipenko-stanislav.github.io/taiga-ui-exp/>.
 
-GitHub Pages rebuilds from `main` using `storybook-pages.yml`. To build the same project path locally, run
+После push в `main` или `otus-extension` процесс `storybook-pages.yml` обновляет один сайт GitHub Pages. На сайте
+доступна последняя успешно опубликованная сборка. Для локальной сборки с тем же путём выполните
 `STORYBOOK_BASE_HREF=/taiga-ui-exp/ npm run build:storybook`.
 
 Запустите `npx nx run storybook:storybook` из корня проекта. Начните с раздела «Начало работы». В Directives → Motion
